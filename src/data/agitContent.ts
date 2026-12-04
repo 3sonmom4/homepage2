@@ -189,8 +189,7 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
   description: '',
   track: {
     title: '그때의 내가 있었기에',
-    audioUrl:
-      '/assets/aistudio/_EA_B7_B8_EB_95_8C_EC_9D_98_20_EB_82_B4_EA_B0_80_20_EC_9E_88_EC_97_88_EA_B8_B0_EC_97_90_bbeb62c8.mp3',
+    audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
   },
 };
 

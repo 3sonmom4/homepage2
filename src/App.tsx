@@ -8,7 +8,6 @@ import {
   Clapperboard,
   Coffee,
   Disc3,
-  Download,
   ExternalLink,
   Film,
   LampDesk,
@@ -95,8 +94,6 @@ function formatAudioTime(seconds: number): string {
 
 export default function App() {
   const [imageError, setImageError] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [downloadError, setDownloadError] = useState<string | null>(null);
   const [activePendingSlot, setActivePendingSlot] = useState<string | null>(
     null,
   );
@@ -167,38 +164,6 @@ export default function App() {
   const progressPercent =
     duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
   const effectiveVolume = isMuted ? 0 : volume;
-
-  async function handleDownloadProject() {
-    if (isDownloading) {
-      return;
-    }
-
-    setIsDownloading(true);
-    setDownloadError(null);
-
-    try {
-      const response = await fetch('/api/download-project');
-      if (!response.ok) {
-        throw new Error('Download failed');
-      }
-
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = objectUrl;
-      anchor.download = 'gimbap-family-intro-project.zip';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      URL.revokeObjectURL(objectUrl);
-    } catch {
-      setDownloadError(
-        '압축 파일을 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.',
-      );
-    } finally {
-      setIsDownloading(false);
-    }
-  }
 
   return (
     <div className="relative min-h-screen text-[#4a3222]">
@@ -1060,38 +1025,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 하단 문구 및 ZIP 다운로드: 밝고 따뜻한 크림-베이지 푸터 */}
+        {/* 하단 문구: 밝고 따뜻한 크림-베이지 푸터 */}
         <footer className="mt-14 rounded-[2rem] border border-[#d6be9c] bg-[#fffaf0]/95 px-6 py-10 text-center shadow-[0_16px_40px_-22px_rgba(92,63,43,0.18)] sm:px-10">
           <p className="font-[family-name:var(--font-display)] text-2xl tracking-wide text-[#6b4831] sm:text-3xl">
             {SITE_INFO.footerQuote}
           </p>
-
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={handleDownloadProject}
-              disabled={isDownloading}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-2xl border border-[#3f5234] bg-[#4a5e3d] px-6 py-3 text-base font-semibold text-[#fffdf8] shadow-[0_8px_20px_-8px_rgba(63,82,52,0.5)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#3f5234] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f5234] disabled:cursor-wait disabled:opacity-75 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <Download
-                className="h-5 w-5 shrink-0 text-[#f3dfb8]"
-                aria-hidden="true"
-              />
-              <span className="whitespace-nowrap">
-                {isDownloading
-                  ? '압축 파일 준비 중...'
-                  : '전체 파일 압축(.zip) 다운로드'}
-              </span>
-            </button>
-            <p className="text-sm text-[#6b4c35]">
-              빌드 파일(dist)과 전체 소스 파일이 함께 저장됩니다.
-            </p>
-            {downloadError && (
-              <p role="alert" className="text-sm font-medium text-[#b91c1c]">
-                {downloadError}
-              </p>
-            )}
-          </div>
         </footer>
       </main>
     </div>

@@ -175,6 +175,15 @@ export const GIMBAP_THEATER_CONTENT: GimbapTheaterContent = {
       youtubeUrl: 'https://youtu.be/s2RAZNUoLv8',
       instagramUrl: 'https://www.instagram.com/gimbap.family/reel/Df8VxR_gU_m/',
     },
+    {
+      slotNumber: '상영작 04',
+      title: '세계 어디서든 얼마예요?',
+      description:
+        '24개국 화폐 단위와 그 나라 말로 묻는 \'얼마예요?\'를 신나게 따라 부르는 세계 여행 암기송입니다.',
+      thumbnailUrl: '/assets/aistudio/howmuch_cover.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/_qxK44Q6OcU',
+      instagramUrl: 'https://www.instagram.com/p/DgqWFvpBDiT/',
+    },
   ],
 };
 

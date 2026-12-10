@@ -25,11 +25,6 @@ export interface MenuCardMeta {
   shortTitle?: string;
 }
 
-export interface StrengthItem {
-  title: string;
-  description: string;
-}
-
 export interface RomanticFmTrack {
   title: string;
   audioUrl: string;
@@ -78,7 +73,7 @@ export const MENU_CARDS: MenuCardMeta[] = [
     id: 'manual',
     number: '01',
     title: '낭만쟁이 사용설명서',
-    subtitle: '자기소개, 잘하는 일, 하고 싶은 일',
+    subtitle: '자기소개와 하고 싶은 일',
     shortTitle: '사용설명서',
   },
   {
@@ -118,22 +113,6 @@ export const ORIGINAL_INTRO = {
   oneLinerLabel: '한마디',
   oneLiner:
     '노트 속 꿈을 하나씩 현실로 꺼내고 있습니다. 배우는 설렘으로 오늘도 씩씩하게 나아갑니다!',
-  strengthsTitle: '잘하는 일',
-  strengthsSubtitle: '세 가지 강점',
-  strengths: [
-    {
-      title: '도전하는 실행력',
-      description: '낯선 도구도 직접 다루며 끝까지 완성하기',
-    },
-    {
-      title: '기획·작사 감각',
-      description: '일상에서 재미와 이야기를 발견하기',
-    },
-    {
-      title: '정리와 소통',
-      description: '사람과 공간을 꼼꼼하게 챙기기',
-    },
-  ] as StrengthItem[],
   aspirationTitle: '하고 싶은 일',
   aspiration: '상상은 현실로, 아이디어는 작품으로.',
 } as const;

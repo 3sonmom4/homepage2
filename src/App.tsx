@@ -82,12 +82,6 @@ const MENU_CARD_THEMES: Record<
   },
 };
 
-const STRENGTH_CARD_THEMES = [
-  'border-[#d6be9c] bg-[#fffdf7]',
-  'border-[#d6b37c] bg-[#fbf1de]',
-  'border-[#b3c2a4] bg-[#f3f6ec]',
-];
-
 function formatAudioTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) {
     return '0:00';
@@ -432,39 +426,6 @@ export default function App() {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* 잘하는 일 3가지 (따뜻한 파스텔 크림 톤의 개성 있는 카드 3개) */}
-          <div>
-            <div className="mb-5 flex items-baseline justify-between px-1">
-              <h3 className="font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#3f5234]">
-                {ORIGINAL_INTRO.strengthsTitle}
-              </h3>
-              <span className="text-sm font-semibold text-[#7a5229]">
-                {ORIGINAL_INTRO.strengthsSubtitle}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {ORIGINAL_INTRO.strengths.map((item, idx) => (
-                <article
-                  key={item.title}
-                  className={`flex flex-col justify-between rounded-3xl border p-7 shadow-[0_14px_32px_-20px_rgba(92,63,43,0.2)] transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${STRENGTH_CARD_THEMES[idx]}`}
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-[#8c5d23] tabular-nums">
-                      0{idx + 1}
-                    </p>
-                    <h4 className="mt-2 font-[family-name:var(--font-display)] text-2xl tracking-tight text-[#3f5234] [text-wrap:balance]">
-                      {item.title}
-                    </h4>
-                  </div>
-                  <p className="mt-4 text-base leading-relaxed text-[#4a3222] sm:text-[1.0625rem]">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
             </div>
           </div>
 

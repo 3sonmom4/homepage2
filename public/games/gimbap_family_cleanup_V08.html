@@ -246,38 +246,8 @@
             padding: 12px 14px 14px;
         }
 
-        /* 세로가 짧은 휴대폰에서도 시작 버튼이 한 화면에 보이도록 압축 */
-        @media (max-height: 820px) {
-            #overlay-gameover .modal-card,
-            #overlay-board .modal-card { padding: 16px; }
-            .modal-title { font-size: 24px; }
-            .modal-sub { margin-bottom: 10px; font-size: 12px; }
-            .final-score-num { font-size: 38px; }
-            .score-box { padding: 10px; margin-bottom: 8px; }
-            .stats-row { padding: 7px; margin-bottom: 10px; }
-            .board-card { padding: 8px; margin-bottom: 10px; }
-            .register-card { padding: 8px; margin-bottom: 8px; }
-            .board-list { max-height: 148px; }
-            .btn-start-main { padding: 11px; font-size: 20px; }
-            .game-title { font-size: 30px; }
-            .game-title span { font-size: 25px; }
-            .game-desc { margin-top: 6px; padding: 6px 10px; font-size: 11px; }
-            .guide-card { margin: 6px 0; padding: 9px; }
-            .guide-grid { gap: 4px; font-size: 10px; }
-            .guide-item { padding: 4px 5px; }
-            .guide-emoji { font-size: 14px; }
-            .guide-title { margin-bottom: 6px; padding-bottom: 4px; font-size: 13px; }
-            .start-footer { gap: 5px; }
-            .btn-start-main { padding: 11px; font-size: 20px; }
-        }
-
-        @media (max-height: 700px) {
-            .game-title { font-size: 26px; }
-            .game-title span { font-size: 21px; }
-            .guide-grid { font-size: 9px; }
-            .btn-start-main { padding: 9px; font-size: 18px; }
-            .highscore-banner { font-size: 13px; }
-        }
+        /* 화면 높이별 압축 규칙은 스타일시트 맨 끝(기본 규칙 뒤)에 모아 두었습니다.
+           같은 선택자의 규칙이 뒤에 있으면 앞의 미디어 쿼리가 무시되기 때문입니다. */
 
         .badge-top {
             display: inline-block;
@@ -791,6 +761,61 @@
             0%, 100% { transform: translateY(0px) rotate(-1deg); }
             50% { transform: translateY(-6px) rotate(1deg); }
         }
+
+        /* ── 화면 높이에 맞춘 압축 (반드시 기본 규칙 뒤) ──────────────────
+           안드로이드 폰은 주소창·아지트 헤더를 빼면 실제 게임 화면이
+           545px 안팎이라, 제목·설명·버튼·점수표를 함께 줄여
+           '게임 시작하기!' 버튼과 점수표 9칸이 스크롤 없이 다 보이게 합니다. */
+        @media (max-height: 820px) {
+            /* 내용이 화면보다 짧으면 가운데, 넘치면 위에서부터(잘리지 않게) 시작합니다. */
+            #overlay-start { padding: 10px 12px 12px; gap: 5px; justify-content: safe center; }
+            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 4px; }
+            .game-title { font-size: 27px; }
+            .game-title span { font-size: 22px; }
+            .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 11px; line-height: 1.4; }
+            .highscore-banner { font-size: 13px; }
+            .start-top1 { font-size: 10px; }
+            .start-footer { gap: 5px; }
+            .btn-start-main { padding: 10px; font-size: 19px; }
+            .btn-secondary-row { margin-top: 5px; }
+            .btn-backup { padding: 6px 9px; font-size: 11px; }
+            #overlay-start .guide-card { margin: 5px 0 8px; padding: 9px; }
+            .guide-title { font-size: 12px; margin-bottom: 5px; padding-bottom: 3px; }
+            .guide-grid { gap: 4px; font-size: 10px; }
+            .guide-item { padding: 3px 4px; gap: 4px; border-radius: 6px; }
+            .guide-emoji { font-size: 13px; }
+            .guide-controls { margin-top: 5px; padding-top: 4px; font-size: 10px; }
+
+            /* 일시정지·게임종료·순위표 모달도 짧은 화면에 맞춰 압축 */
+            #overlay-gameover .modal-card,
+            #overlay-board .modal-card { padding: 16px; }
+            .modal-title { font-size: 24px; }
+            .modal-sub { margin-bottom: 10px; font-size: 12px; }
+            .final-score-num { font-size: 38px; }
+            .score-box { padding: 10px; margin-bottom: 8px; }
+            .stats-row { padding: 7px; margin-bottom: 10px; }
+            .board-card { padding: 8px; margin-bottom: 10px; }
+            .register-card { padding: 8px; margin-bottom: 8px; }
+            .board-list { max-height: 148px; }
+        }
+
+        @media (max-height: 640px) {
+            #overlay-start { padding: 8px 10px 10px; gap: 5px; }
+            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 4px; }
+            .game-title { font-size: 25px; }
+            .game-title span { font-size: 20px; }
+            .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 10.5px; line-height: 1.42; }
+            .highscore-banner { font-size: 12.5px; }
+            .start-top1 { font-size: 10px; }
+            .btn-start-main { padding: 9px; font-size: 18px; }
+            .btn-secondary-row { margin-top: 5px; }
+            #overlay-start .guide-card { margin: 5px 0 7px; padding: 9px; }
+            .guide-title { font-size: 11.5px; margin-bottom: 4px; padding-bottom: 3px; }
+            .guide-grid { gap: 4px; font-size: 10.5px; }
+            .guide-item { padding: 3px 4px; }
+            .guide-emoji { font-size: 13px; }
+            .guide-controls { margin-top: 4px; padding-top: 4px; font-size: 9.5px; }
+        }
     </style>
 </head>
 <body>
@@ -859,16 +884,17 @@
         <!-- 아이템 점수표: 시작 버튼 아래에 두어 첫 화면에서 버튼을 가리지 않게 합니다 -->
         <div class="guide-card">
             <h2 class="font-comic guide-title">📋 아이템 점수표 (작을수록 고득점!)</h2>
+            <!-- 가장 중요한 세 가지(아빠팬티·휴대폰·머리카락)를 맨 윗줄에, 그 아래로 점수 높은 순서대로 -->
             <div class="guide-grid">
-                <div class="guide-item"><span class="guide-emoji">👕</span><div><div class="guide-name">티셔츠</div><div class="pts-green">+10점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">👖</span><div><div class="guide-name">바지</div><div class="pts-green">+10점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">🍿</span><div><div class="guide-name">과자봉지</div><div class="pts-green">+20점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">🧦</span><div><div class="guide-name">양말</div><div class="pts-green">+30점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">🍬</span><div><div class="guide-name">사탕껍질</div><div class="pts-blue">+50점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">📄</span><div><div class="guide-name">종이조각</div><div class="pts-blue">+70점</div></div></div>
-                <div class="guide-item"><span class="guide-emoji">🧶</span><div><div class="guide-name">머리카락</div><div class="pts-purple">+100점</div></div></div>
                 <div class="guide-item bonus"><span class="guide-emoji">🩲</span><div><div class="guide-name">아빠팬티</div><div class="pts-gold">+150점</div></div></div>
                 <div class="guide-item danger"><span class="guide-emoji">📱</span><div><div class="guide-name">휴대폰</div><div class="pts-red">-100점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">🧶</span><div><div class="guide-name">머리카락</div><div class="pts-purple">+100점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">📄</span><div><div class="guide-name">종이조각</div><div class="pts-blue">+70점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">🍬</span><div><div class="guide-name">사탕껍질</div><div class="pts-blue">+50점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">🧦</span><div><div class="guide-name">양말</div><div class="pts-green">+30점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">🍿</span><div><div class="guide-name">과자봉지</div><div class="pts-green">+20점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">👖</span><div><div class="guide-name">바지</div><div class="pts-green">+10점</div></div></div>
+                <div class="guide-item"><span class="guide-emoji">👕</span><div><div class="guide-name">티셔츠</div><div class="pts-green">+10점</div></div></div>
             </div>
             <div class="guide-controls">
                 <span>💻 PC: ◀ ▶ 방향키</span>

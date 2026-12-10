@@ -35,7 +35,7 @@ function formatTimeLimit(timeLimit: number): string {
  * 게임 HTML을 새로 배포할 때마다 이 값을 올립니다.
  * 휴대폰 브라우저에 남은 옛 게임 화면(캐시) 대신 새 파일을 불러오게 하는 표시입니다.
  */
-const GAME_ASSET_VERSION = '20261210-v08b';
+const GAME_ASSET_VERSION = '20261210-v08c';
 
 function withCacheBust(path: string): string {
   const separator = path.includes('?') ? '&' : '?';
@@ -286,10 +286,14 @@ export default function ArcadeSection() {
             role="dialog"
             aria-modal="true"
             aria-label={`${activeGame.title} 플레이 화면`}
-            className="fixed inset-0 z-[100] flex flex-col bg-[#181310]/95 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex flex-col backdrop-blur-sm"
+            style={{
+              background:
+                'linear-gradient(155deg, rgba(224,244,255,0.97) 0%, rgba(226,250,242,0.96) 55%, rgba(255,235,244,0.96) 100%)',
+            }}
           >
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#3d3128] px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-            <p className="truncate font-[family-name:var(--font-display)] text-[13px] text-[#f2c46a] sm:text-base">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#bfe6f8] bg-white/70 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+            <p className="truncate font-[family-name:var(--font-display)] text-[13px] text-[#1e3a5f] sm:text-base">
               🕹️ {activeGame.title}
             </p>
 
@@ -299,7 +303,7 @@ export default function ArcadeSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${activeGame.title} 새 창에서 크게 열기`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#d9c6a4] transition-colors hover:bg-[#2c2520] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#31597d] transition-colors hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -307,7 +311,7 @@ export default function ArcadeSection() {
                 type="button"
                 onClick={handleToggleExpand}
                 aria-label={isExpanded ? '전체화면 닫기' : '게임 전체화면'}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#d9c6a4] transition-colors hover:bg-[#2c2520] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#31597d] transition-colors hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
               >
                 {isExpanded ? (
                   <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -318,7 +322,7 @@ export default function ArcadeSection() {
               <button
                 type="button"
                 onClick={handleCloseGame}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#6b5330] px-3 py-1.5 text-xs font-semibold text-[#f0dfc0] transition-colors hover:border-[#c79b52] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#9bd3f0] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#1e3a5f] transition-colors hover:border-[#5cc0e8] hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 <span>닫기</span>
@@ -329,10 +333,10 @@ export default function ArcadeSection() {
           <div className="flex min-h-0 flex-1 items-stretch justify-center px-1.5 py-1.5 sm:px-4 sm:py-4">
             <div
               ref={playerRef}
-              className="relative h-full w-full max-w-[430px] overflow-hidden rounded-xl border-[4px] border-[#14110e] bg-[#2c2520] sm:rounded-2xl sm:border-[5px]"
+              className="relative h-full w-full max-w-[430px] overflow-hidden rounded-xl border-[4px] border-[#a9d9f0] bg-white shadow-[0_18px_40px_-18px_rgba(48,116,156,0.45)] sm:rounded-2xl sm:border-[5px]"
             >
               {isFrameLoading && (
-                <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#2c2520] text-[#d9c6a4]">
+                <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#f4fbff] text-[#40617f]">
                   <span className="animate-pulse text-2xl" aria-hidden="true">
                     🧺
                   </span>
@@ -346,12 +350,12 @@ export default function ArcadeSection() {
                 title={`${activeGame.title} 게임`}
                 onLoad={() => setIsFrameLoading(false)}
                 allow="autoplay; fullscreen"
-                className="block h-full w-full border-0 bg-[#2c2520]"
+                className="block h-full w-full border-0 bg-white"
               />
             </div>
           </div>
 
-          <p className="shrink-0 px-3 pb-2 text-center text-[10px] leading-snug text-[#b9a684] sm:pb-3 sm:text-[11px]">
+          <p className="shrink-0 px-3 pb-2 text-center text-[10px] leading-snug text-[#40617f] sm:pb-3 sm:text-[11px]">
             <span className="sm:hidden">📱 게임 화면을 누른 채 좌우로 드래그!</span>
             <span className="hidden sm:inline">
               PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다. 게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.

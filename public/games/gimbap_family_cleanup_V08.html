@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 안드로이드 브라우저의 '강제 다크(어두운 화면으로 반전)'를 막아 항상 밝은 화면으로 보이게 합니다. -->
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
     <title>김밥 패밀리 - 방 좀 치워라! (V08)</title>
     <style>
         :root {
-            --bg-outer: #2c2520;
-            --bg-paper: #fff8eb;
+            /* 이 게임은 밝은 테마만 사용합니다 (다크모드 강제 반전 방지) */
+            color-scheme: only light;
+            --bg-outer: #dcefff;
+            --bg-paper: #fffdf8;
             --amber-50: #fffbeb;
             --amber-100: #fef3c7;
             --amber-200: #fde68a;
@@ -24,6 +29,23 @@
             --emerald-600: #059669;
             --font-main: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
             --font-comic: "Jua", "CookieRun", "BM JUA", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+
+            /* ── 산뜻한 파랑 · 민트 · 파스텔 핑크 테마 ─────────────────── */
+            --ink: #1e3a5f;            /* 제목·본문 진한 네이비 */
+            --ink-soft: #40617f;       /* 보조 글자 */
+            --ink-sky: #1a6f9c;        /* 포인트 파랑 */
+            --sky-100: #e0f4ff;
+            --sky-200: #bfe6f8;
+            --sky-400: #5cc0e8;
+            --mint-100: #dffaf1;
+            --mint-200: #b8efdf;
+            --mint-400: #4fd2b4;
+            --pink-100: #ffe8f2;
+            --pink-200: #ffd0e2;
+            --pink-400: #ff8fb4;
+            --pink-600: #e0457b;
+            --outline: #2a5b85;        /* 버튼 외곽선(칙칙한 갈색 대신 맑은 네이비) */
+            --page-gradient: linear-gradient(155deg, rgba(224, 244, 255, 0.97) 0%, rgba(222, 250, 240, 0.96) 55%, rgba(255, 232, 242, 0.96) 100%);
         }
 
         * {
@@ -33,6 +55,10 @@
             user-select: none;
             -webkit-user-select: none;
             touch-action: none;
+        }
+
+        html, body {
+            color-scheme: only light;
         }
 
         body {
@@ -65,7 +91,7 @@
             max-width: 480px;
             max-height: 880px;
             background: var(--bg-paper);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 20px 50px rgba(60, 120, 160, 0.35);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -75,7 +101,7 @@
             #game-wrapper {
                 height: 94vh;
                 border-radius: 28px;
-                border: 8px solid #4a3b32;
+                border: 8px solid var(--sky-200);
             }
         }
 
@@ -96,7 +122,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(120, 53, 15, 0.88), rgba(120, 53, 15, 0.55), transparent);
+            background: linear-gradient(to bottom, rgba(30, 58, 95, 0.88), rgba(30, 58, 95, 0.5), transparent);
             color: #ffffff;
             pointer-events: none;
         }
@@ -104,8 +130,8 @@
         .hud-box {
             display: flex;
             flex-direction: column;
-            background: rgba(69, 26, 3, 0.85);
-            border: 2px solid rgba(251, 191, 36, 0.75);
+            background: rgba(30, 58, 95, 0.85);
+            border: 2px solid rgba(120, 224, 196, 0.85);
             border-radius: 12px;
             padding: 3px 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
@@ -118,7 +144,7 @@
 
         .hud-label {
             font-size: 10px;
-            color: var(--amber-300);
+            color: #a9ecd9;
             font-weight: 700;
         }
 
@@ -138,7 +164,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: rgba(220, 38, 38, 0.92);
+            background: rgba(240, 110, 160, 0.94);
             border: 2px solid #ffffff;
             border-radius: 16px;
             padding: 3px 13px;
@@ -147,7 +173,7 @@
 
         .hud-timer-label {
             font-size: 10px;
-            color: #fee2e2;
+            color: #ffe6f0;
             font-weight: 700;
         }
 
@@ -173,11 +199,11 @@
         .btn-icon {
             width: 34px;
             height: 34px;
-            background: var(--amber-400);
-            color: var(--amber-950);
-            border: 2px solid var(--amber-950);
+            background: var(--mint-200);
+            color: var(--ink);
+            border: 2px solid var(--outline);
             border-radius: 12px;
-            box-shadow: 0 3px 0 var(--amber-950);
+            box-shadow: 0 3px 0 var(--outline);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -188,7 +214,7 @@
 
         .btn-icon:active {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 var(--amber-950);
+            box-shadow: 0 1px 0 var(--outline);
         }
 
         /* 공통 오버레이 */
@@ -205,37 +231,36 @@
 
         #overlay-countdown {
             z-index: 30;
-            background: rgba(255, 244, 214, 0.55);
+            background: rgba(224, 244, 255, 0.62);
             pointer-events: none;
         }
 
         .countdown-card {
-            background: var(--amber-100);
-            border: 4px solid var(--amber-900);
+            background: #ffffff;
+            border: 4px solid var(--sky-400);
             border-radius: 24px;
             padding: 24px 36px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 15px 30px rgba(46, 116, 163, 0.35);
         }
 
         .countdown-sub {
             font-size: 20px;
-            color: var(--amber-800);
+            color: var(--ink-sky);
             margin-bottom: 4px;
         }
 
         #countdown-number {
             font-size: 72px;
-            color: var(--red-600);
-            text-shadow: 0 4px 0 #3d2c1e;
+            color: var(--pink-600);
+            text-shadow: 0 4px 0 #cfe9f6;
             line-height: 1;
         }
 
         /* 시작 화면 오버레이 */
         #overlay-start {
             z-index: 40;
-            color: #7c2d12;
-            background:
-                radial-gradient(120% 85% at 50% 0%, rgba(255, 253, 246, 0.97) 0%, rgba(255, 246, 219, 0.95) 45%, rgba(255, 232, 185, 0.95) 100%);
+            color: var(--ink);
+            background: var(--page-gradient);
             -webkit-backdrop-filter: blur(7px) saturate(115%);
             backdrop-filter: blur(7px) saturate(115%);
             /* 내용이 화면보다 짧으면 가운데, 길면 위에서부터(잘리지 않게) 시작 */
@@ -253,62 +278,63 @@
 
         .badge-top {
             display: inline-block;
-            background: var(--red-500);
+            background: linear-gradient(135deg, var(--sky-400) 0%, var(--mint-400) 100%);
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 999px;
-            border: 2px solid var(--amber-950);
+            border: 2px solid #ffffff;
+            box-shadow: 0 3px 8px rgba(46, 140, 180, 0.28);
             /* 제목 글자가 둥실둥실 움직여도 배지와 겹치지 않을 만큼만 띄웁니다 */
             margin-bottom: 12px;
         }
 
         .game-title {
             font-size: 36px;
-            color: #c2410c;
-            text-shadow: 0 3px 0 #fffdf6, 0 6px 14px rgba(146, 64, 14, 0.18);
+            color: var(--ink);
+            text-shadow: 0 3px 0 #ffffff, 0 6px 14px rgba(60, 120, 160, 0.2);
             line-height: 1.15;
             animation: float 2.5s ease-in-out infinite;
         }
 
         .game-title span {
             display: block;
-            color: #7c2d12;
+            color: var(--pink-600);
             font-size: 30px;
         }
 
         .game-desc {
-            color: #7c2d12;
+            color: var(--ink);
             font-size: 12px;
             line-height: 1.5;
             margin-top: 8px;
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.82);
             padding: 8px 12px;
             border-radius: 12px;
-            border: 1px solid rgba(217, 119, 6, 0.45);
-            box-shadow: 0 4px 10px rgba(180, 83, 9, 0.08);
+            border: 1px solid rgba(124, 201, 235, 0.7);
+            box-shadow: 0 4px 10px rgba(70, 150, 190, 0.1);
         }
 
         .game-desc strong {
-            color: #dc2626;
+            color: var(--pink-600);
         }
 
         /* 아이템 점수표 카드 */
         .guide-card {
             width: 100%;
-            background: var(--amber-50);
-            border: 4px solid var(--amber-900);
+            background: linear-gradient(180deg, #ffffff 0%, #f4fbff 100%);
+            border: 3px solid var(--sky-200);
             border-radius: 18px;
             padding: 12px;
             margin: 10px 0;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 20px rgba(64, 132, 170, 0.18);
         }
 
         .guide-title {
             font-size: 15px;
-            color: var(--amber-950);
-            border-bottom: 2px solid var(--amber-200);
+            color: var(--ink);
+            border-bottom: 2px solid var(--sky-200);
             padding-bottom: 6px;
             margin-bottom: 8px;
         }
@@ -322,23 +348,23 @@
         }
 
         .guide-item {
-            background: #ffffff;
+            background: #f8fdff;
             padding: 5px 6px;
             border-radius: 8px;
-            border: 1px solid var(--amber-200);
+            border: 1px solid #d5eefa;
             display: flex;
             align-items: center;
             gap: 5px;
         }
 
         .guide-item.bonus {
-            background: var(--amber-100);
-            border: 2px solid var(--amber-400);
+            background: var(--mint-100);
+            border: 2px solid var(--mint-400);
         }
 
         .guide-item.danger {
-            background: #fee2e2;
-            border: 2px solid #f87171;
+            background: var(--pink-100);
+            border: 2px solid var(--pink-400);
         }
 
         .guide-emoji {
@@ -347,21 +373,21 @@
 
         .guide-name {
             font-weight: 700;
-            color: #1f2937;
+            color: var(--ink);
         }
 
-        .pts-green { color: var(--emerald-600); font-weight: 700; }
-        .pts-blue { color: #2563eb; font-weight: 700; }
-        .pts-purple { color: #7c3aed; font-weight: 700; }
-        .pts-gold { color: #d97706; font-weight: 900; }
-        .pts-red { color: var(--red-600); font-weight: 900; }
+        .pts-green { color: #0e9f7d; font-weight: 700; }
+        .pts-blue { color: #1d7fd1; font-weight: 700; }
+        .pts-purple { color: #7c4fd6; font-weight: 700; }
+        .pts-gold { color: #d97b06; font-weight: 900; }
+        .pts-red { color: var(--pink-600); font-weight: 900; }
 
         .guide-controls {
             margin-top: 8px;
             padding-top: 6px;
-            border-top: 1px solid var(--amber-200);
+            border-top: 1px solid #d5eefa;
             font-size: 11px;
-            color: var(--amber-800);
+            color: var(--ink-soft);
             display: flex;
             justify-content: space-around;
             font-weight: 700;
@@ -372,8 +398,8 @@
             width: 100%;
             font-family: var(--font-comic);
             font-weight: 900;
-            border: 3px solid #3d2c1e;
-            box-shadow: 0 5px 0 #3d2c1e;
+            border: 3px solid var(--outline);
+            box-shadow: 0 5px 0 var(--outline);
             border-radius: 16px;
             cursor: pointer;
             transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -381,14 +407,20 @@
 
         .btn-comic:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #3d2c1e;
+            box-shadow: 0 1px 0 var(--outline);
         }
 
         .btn-start-main {
             padding: 14px;
-            background: linear-gradient(to bottom, #fde047, #f59e0b);
-            color: var(--amber-950);
+            background: linear-gradient(to bottom, #ffc9dc 0%, #ffa3c2 55%, #ff8bb2 100%);
+            color: #5b1236;
             font-size: 22px;
+            border-color: #d4517f;
+            box-shadow: 0 5px 0 #d4517f;
+        }
+
+        .btn-start-main:active {
+            box-shadow: 0 1px 0 #d4517f;
         }
 
         .btn-secondary-row {
@@ -399,11 +431,11 @@
 
         .btn-backup {
             padding: 8px 10px;
-            background: #fef3c7;
-            color: var(--amber-950);
+            background: var(--mint-100);
+            color: var(--ink);
             font-size: 12px;
             border-radius: 12px;
-            box-shadow: 0 3px 0 #3d2c1e;
+            box-shadow: 0 3px 0 var(--outline);
         }
 
         /* 시작 화면의 파일 저장 버튼은 자리를 적게 차지하도록 작게 */
@@ -429,32 +461,31 @@
         /* 일시정지 & 게임종료·순위표 모달: 시작 화면과 같은 산뜻한 톤 */
         #overlay-pause, #overlay-gameover, #overlay-board {
             z-index: 40;
-            background:
-                radial-gradient(120% 85% at 50% 0%, rgba(255, 253, 246, 0.96) 0%, rgba(255, 246, 219, 0.94) 45%, rgba(255, 232, 185, 0.94) 100%);
+            background: var(--page-gradient);
             -webkit-backdrop-filter: blur(7px) saturate(115%);
             backdrop-filter: blur(7px) saturate(115%);
         }
 
         .modal-card {
             position: relative;
-            background: var(--amber-50);
-            border: 4px solid var(--amber-900);
+            background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+            border: 3px solid var(--sky-200);
             border-radius: 24px;
             padding: 24px;
             width: 100%;
             max-width: 340px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(48, 116, 156, 0.28);
         }
 
         .modal-title {
             font-size: 28px;
-            color: var(--amber-950);
+            color: var(--ink);
             margin-bottom: 6px;
         }
 
         .modal-sub {
             font-size: 13px;
-            color: var(--amber-800);
+            color: var(--ink-soft);
             margin-bottom: 18px;
         }
 
@@ -466,15 +497,15 @@
 
         .btn-resume {
             padding: 12px;
-            background: var(--emerald-400);
-            color: var(--amber-950);
+            background: linear-gradient(to bottom, #b2f2e0 0%, #74e0c4 100%);
+            color: #0e4437;
             font-size: 19px;
         }
 
         .btn-restart-alt {
             padding: 12px;
-            background: var(--amber-300);
-            color: var(--amber-950);
+            background: linear-gradient(to bottom, #c7ebfb 0%, #94d4f1 100%);
+            color: var(--ink);
             font-size: 19px;
         }
 
@@ -483,18 +514,19 @@
             top: -16px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--red-600);
+            background: var(--pink-400);
             color: #ffffff;
             font-size: 13px;
             padding: 4px 14px;
             border-radius: 999px;
-            border: 2px solid var(--amber-950);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(224, 69, 123, 0.35);
             white-space: nowrap;
         }
 
         .score-box {
             background: #ffffff;
-            border: 2px solid var(--amber-300);
+            border: 2px solid var(--sky-200);
             border-radius: 16px;
             padding: 14px;
             margin-bottom: 12px;
@@ -502,7 +534,7 @@
 
         .final-score-num {
             font-size: 46px;
-            color: #d97706;
+            color: var(--pink-600);
             line-height: 1.1;
             margin: 4px 0;
         }
@@ -510,16 +542,16 @@
         .final-high-row {
             font-size: 12px;
             font-weight: 700;
-            color: var(--amber-900);
+            color: var(--ink-soft);
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px solid var(--amber-100);
+            border-top: 1px solid #e2f3fb;
         }
 
         .stats-row {
             font-size: 12px;
-            color: var(--amber-900);
-            background: rgba(254, 243, 199, 0.85);
+            color: #1d5a4c;
+            background: rgba(223, 250, 241, 0.9);
             border-radius: 12px;
             padding: 10px;
             margin-bottom: 16px;
@@ -534,11 +566,11 @@
             max-width: 100%;
             padding: 3px 12px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.72);
-            border: 2px solid rgba(217, 119, 6, 0.35);
+            background: rgba(255, 255, 255, 0.82);
+            border: 2px solid rgba(124, 201, 235, 0.7);
             font-size: 13px;
             font-weight: 800;
-            color: #a16207;
+            color: var(--ink-sky);
             text-align: center;
             white-space: nowrap;
             overflow: hidden;
@@ -564,8 +596,8 @@
             margin: 0 0 14px;
             padding: 10px;
             text-align: left;
-            background: var(--amber-50);
-            border: 3px solid var(--amber-700);
+            background: linear-gradient(180deg, #ffffff 0%, #f5fdfa 100%);
+            border: 3px solid var(--mint-200);
             border-radius: 16px;
         }
 
@@ -576,22 +608,22 @@
             gap: 8px;
             padding-bottom: 6px;
             margin-bottom: 7px;
-            border-bottom: 2px dashed var(--amber-300);
+            border-bottom: 2px dashed var(--mint-200);
         }
 
         .board-title {
             font-size: 15px;
-            color: var(--amber-900);
+            color: var(--ink);
         }
 
         .board-refresh {
             flex-shrink: 0;
             width: 28px;
             height: 28px;
-            border: 2px solid var(--amber-800);
+            border: 2px solid #57c8ab;
             border-radius: 9px;
-            background: var(--amber-300);
-            color: var(--amber-950);
+            background: var(--mint-100);
+            color: #14513f;
             font-size: 14px;
             font-weight: 900;
             line-height: 1;
@@ -615,50 +647,50 @@
             padding: 5px 7px;
             font-size: 12px;
             background: #ffffff;
-            border: 1px solid var(--amber-200);
+            border: 1px solid #d5eefa;
             border-radius: 10px;
         }
 
         .board-row.is-mine {
-            background: #fef2f2;
-            border-color: var(--red-500);
-            box-shadow: inset 0 0 0 2px #fecaca;
+            background: #fff2f7;
+            border-color: var(--pink-400);
+            box-shadow: inset 0 0 0 2px #ffd6e5;
         }
 
         .board-rank {
             font-size: 13px;
             font-weight: 900;
-            color: var(--amber-700);
+            color: var(--ink-sky);
             text-align: center;
         }
 
         .board-name {
             overflow: hidden;
             font-weight: 800;
-            color: #1f2937;
+            color: var(--ink);
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .board-score {
             font-weight: 900;
-            color: var(--red-600);
+            color: var(--pink-600);
             font-variant-numeric: tabular-nums;
         }
 
         .board-time {
             font-size: 9px;
-            color: var(--amber-700);
+            color: #7593ab;
             text-align: right;
         }
 
         .board-empty {
             padding: 10px;
             font-size: 11px;
-            color: var(--amber-800);
+            color: var(--ink-soft);
             text-align: center;
             background: #ffffff;
-            border: 1px dashed var(--amber-300);
+            border: 1px dashed #bfe6f8;
             border-radius: 10px;
         }
 
@@ -666,7 +698,7 @@
             margin-top: 6px;
             font-size: 10px;
             font-weight: 700;
-            color: var(--amber-800);
+            color: var(--ink-soft);
             min-height: 13px;
         }
 
@@ -677,14 +709,14 @@
             padding: 10px;
             text-align: left;
             background: #ffffff;
-            border: 3px solid var(--amber-700);
+            border: 3px solid var(--sky-200);
             border-radius: 16px;
         }
 
         .board-label {
             font-size: 11px;
             font-weight: 800;
-            color: var(--amber-900);
+            color: var(--ink);
         }
 
         .register-label {
@@ -718,9 +750,9 @@
             -webkit-user-select: text;
             touch-action: manipulation;
             font-weight: 800;
-            color: var(--amber-950);
+            color: var(--ink);
             background: #ffffff;
-            border: 2px solid var(--amber-800);
+            border: 2px solid #8fcfea;
             border-radius: 10px;
         }
 
@@ -731,10 +763,10 @@
             padding: 8px 12px;
             word-break: keep-all;
             font-size: 13px;
-            color: var(--amber-950);
-            background: linear-gradient(to bottom, #fde047, #f59e0b);
+            color: #0e4437;
+            background: linear-gradient(to bottom, #b2f2e0 0%, #74e0c4 100%);
             border-radius: 10px;
-            box-shadow: 0 3px 0 #3d2c1e;
+            box-shadow: 0 3px 0 var(--outline);
             white-space: nowrap;
         }
 
@@ -905,16 +937,16 @@
             <p id="gameover-comment" class="modal-sub" style="font-weight:700;">"휴~ 오늘도 전쟁 같은 하루였다!"</p>
 
             <div class="score-box">
-                <div style="font-size:12px; color:#6b7280; font-weight:700;">최종 점수</div>
+                <div style="font-size:12px; color:#40617f; font-weight:700;">최종 점수</div>
                 <div id="final-score" class="font-comic final-score-num">0</div>
                 <div class="final-high-row">
-                    최고 기록: <span id="final-highscore" style="color:#dc2626;">0</span>점
+                    최고 기록: <span id="final-highscore" style="color:#e0457b;">0</span>점
                 </div>
             </div>
 
             <div class="stats-row">
                 <div>받은 물건: <strong id="stat-caught">0</strong>개</div>
-                <div>휴대폰 실수: <strong id="stat-phones" style="color:#dc2626;">0</strong>회</div>
+                <div>휴대폰 실수: <strong id="stat-phones" style="color:#e0457b;">0</strong>회</div>
             </div>
 
             <!-- 내 점수 등록: 모바일 키보드가 올라와도 가려지지 않도록 점수 바로 아래에 배치 -->

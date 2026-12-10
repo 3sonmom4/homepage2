@@ -1,0 +1,307 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { Gamepad2, Maximize2, Minimize2, Play, Timer, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ARCADE_GAMES,
+  ARCADE_SECTION,
+  type ArcadeGame,
+} from '../data/arcadeGames';
+
+/**
+ * 김밥 오락실: 등록된 미니게임 목록을 카드로 보여 주고,
+ * 고른 게임을 설치 없이 iframe 플레이 화면에서 바로 실행합니다.
+ * 게임을 추가하려면 src/data/arcadeGames.ts 의 ARCADE_GAMES 배열에만 넣으면 됩니다.
+ */
+
+function formatTimeLimit(timeLimit: number): string {
+  return timeLimit > 0 ? `제한시간 ${timeLimit}초` : '시간 제한 없음';
+}
+
+export default function ArcadeSection() {
+  const [activeGameId, setActiveGameId] = useState<string | null>(null);
+  const [isFrameLoading, setIsFrameLoading] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const playerRef = useRef<HTMLDivElement | null>(null);
+
+  const activeGame = ARCADE_GAMES.find((game) => game.id === activeGameId) ?? null;
+
+  function handleStartGame(game: ArcadeGame) {
+    setActiveGameId(game.id);
+    setIsFrameLoading(true);
+    setIsExpanded(false);
+  }
+
+  function handleCloseGame() {
+    setActiveGameId(null);
+    setIsExpanded(false);
+  }
+
+  // PC에서 게임 화면을 한 번도 누르지 않고 방향키만 눌러도 게임이 움직이도록,
+  // 아지트 페이지에서 눌린 좌우 방향키를 게임 화면으로 넘겨 줍니다.
+  useEffect(() => {
+    if (!activeGame) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+        return;
+      }
+      const frame = frameRef.current;
+      if (!frame) {
+        return;
+      }
+      event.preventDefault();
+      frame.contentWindow?.focus();
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeGame]);
+
+  async function handleToggleExpand() {
+    const player = playerRef.current;
+    if (!player) {
+      return;
+    }
+
+    try {
+      if (!document.fullscreenElement) {
+        await player.requestFullscreen();
+        setIsExpanded(true);
+      } else {
+        await document.exitFullscreen();
+        setIsExpanded(false);
+      }
+    } catch {
+      // 전체화면을 지원하지 않는 브라우저(일부 모바일)에서는 그냥 플레이 화면을 유지합니다.
+      setIsExpanded(false);
+    }
+  }
+
+  useEffect(() => {
+    function handleFullscreenChange() {
+      setIsExpanded(Boolean(document.fullscreenElement));
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () =>
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  return (
+    <section
+      id={ARCADE_SECTION.id}
+      aria-labelledby="gimbap-arcade-heading"
+      className="mt-12 scroll-mt-24"
+    >
+      <div className="overflow-hidden rounded-[2rem] border border-[#5d4630] bg-[#332a22] p-7 text-[#fff6e4] shadow-[0_20px_46px_-24px_rgba(44,37,32,0.55)] sm:p-10">
+        <div className="flex flex-col gap-4 border-b border-[#5d4630]/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold text-[#f2c46a] tabular-nums sm:text-sm">
+              {ARCADE_SECTION.number} · 미니게임 놀이터
+            </p>
+            <h2
+              id="gimbap-arcade-heading"
+              className="mt-1 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#fff3d6] sm:text-4xl"
+            >
+              {ARCADE_SECTION.title}
+            </h2>
+            <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#f2c46a] sm:text-2xl">
+              {ARCADE_SECTION.subtitle}
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#6b5330] bg-[#241d17] text-[#f2c46a]"
+          >
+            <Gamepad2 className="h-6 w-6" />
+          </div>
+        </div>
+
+        <p className="mt-5 text-base leading-relaxed text-[#f0dfc0]">
+          {ARCADE_SECTION.description}
+        </p>
+
+        <div className="mt-7 grid grid-cols-1 gap-5">
+          {ARCADE_GAMES.map((game) => {
+            const isActive = activeGame?.id === game.id;
+
+            return (
+              <article
+                key={game.id}
+                className={`rounded-3xl border bg-[#241d17] p-6 shadow-[0_14px_32px_-22px_rgba(0,0,0,0.6)] transition-colors ${
+                  isActive
+                    ? 'border-[#f2c46a]'
+                    : 'border-[#6b5330] hover:border-[#c79b52]'
+                }`}
+              >
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-4">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#6b5330] bg-[#332a22] text-2xl"
+                    >
+                      {game.emoji}
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <h3 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#fff3d6] sm:text-[1.7rem]">
+                          {game.title}
+                        </h3>
+                        {game.version && (
+                          <span className="rounded-full border border-[#6b5330] px-2 py-0.5 text-[11px] font-semibold text-[#f2c46a]">
+                            {game.version}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#f0dfc0] sm:text-[0.95rem]">
+                        {game.description}
+                      </p>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#3d3128] px-2.5 py-1 text-[11px] font-semibold text-[#f2c46a] tabular-nums">
+                          <Timer className="h-3 w-3" aria-hidden="true" />
+                          {formatTimeLimit(game.timeLimit)}
+                        </span>
+                        {game.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-[#4f3f2f] px-2.5 py-1 text-[11px] font-medium text-[#d9c6a4]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <dl className="mt-3 space-y-1 text-xs leading-relaxed text-[#d9c6a4] sm:text-[0.8rem]">
+                        <div className="flex gap-2">
+                          <dt className="shrink-0 font-semibold text-[#f2c46a]">
+                            💻 PC
+                          </dt>
+                          <dd>{game.controls.pc}</dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="shrink-0 font-semibold text-[#f2c46a]">
+                            📱 모바일
+                          </dt>
+                          <dd>{game.controls.mobile}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      isActive ? handleCloseGame() : handleStartGame(game)
+                    }
+                    className={`inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a] sm:w-auto ${
+                      isActive
+                        ? 'border border-[#6b5330] bg-[#332a22] text-[#f0dfc0] hover:bg-[#3d3128]'
+                        : 'border border-[#f2c46a] bg-[#e0b75f] text-[#2c2520] hover:bg-[#f2c46a]'
+                    }`}
+                  >
+                    {isActive ? (
+                      <>
+                        <X className="h-4 w-4" aria-hidden="true" />
+                        <span>게임 화면 닫기</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-4 w-4" aria-hidden="true" />
+                        <span>지금 플레이</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {game.note && (
+                  <p className="mt-4 border-t border-[#4f3f2f] pt-3 text-[11px] leading-relaxed text-[#b9a684]">
+                    {game.note}
+                  </p>
+                )}
+
+                {isActive && (
+                  <div className="mt-5 border-t border-[#4f3f2f] pt-5">
+                    <div className="mx-auto w-full max-w-[430px]">
+                      {/* 휴대폰 화면 비율의 게임기 프레임 */}
+                      <div
+                        ref={playerRef}
+                        className="relative overflow-hidden rounded-[26px] border-[6px] border-[#14110e] bg-[#2c2520] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
+                      >
+                        <div className="flex items-center justify-between gap-2 bg-[#14110e] px-3 py-2">
+                          <p className="truncate font-[family-name:var(--font-display)] text-sm text-[#f2c46a]">
+                            🕹️ {game.title}
+                          </p>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={handleToggleExpand}
+                              aria-label={
+                                isExpanded ? '전체화면 닫기' : '게임 전체화면'
+                              }
+                              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#d9c6a4] transition-colors hover:bg-[#332a22] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+                            >
+                              {isExpanded ? (
+                                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                              ) : (
+                                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div
+                          className="relative w-full"
+                          style={{
+                            height: 'min(78vh, 760px)',
+                            minHeight: '460px',
+                          }}
+                        >
+                          {isFrameLoading && (
+                            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#2c2520] text-[#d9c6a4]">
+                              <span className="animate-pulse text-2xl" aria-hidden="true">
+                                🧺
+                              </span>
+                              <p className="text-xs font-medium">
+                                게임을 불러오는 중…
+                              </p>
+                            </div>
+                          )}
+
+                          <iframe
+                            ref={frameRef}
+                            src={game.path}
+                            title={`${game.title} 게임`}
+                            onLoad={() => setIsFrameLoading(false)}
+                            allow="autoplay; fullscreen"
+                            className="block h-full w-full border-0 bg-[#2c2520]"
+                          />
+                        </div>
+                      </div>
+
+                      <p className="mt-3 text-center text-[11px] leading-relaxed text-[#b9a684]">
+                        게임 화면을 한 번 눌러 주세요. 그다음부터 방향키(← →)로
+                        조작할 수 있어요. 휴대폰은 화면을 누르고 좌우로 드래그하면
+                        됩니다.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

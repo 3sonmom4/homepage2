@@ -10,6 +10,7 @@ import {
   Disc3,
   ExternalLink,
   Film,
+  Gamepad2,
   LampDesk,
   Pause,
   Play,
@@ -18,6 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
+import ArcadeSection from './components/ArcadeSection';
 import WinterCafeBackground from './components/WinterCafeBackground';
 import {
   EDITABLE_SECTIONS,
@@ -34,11 +36,18 @@ const MENU_ICON_MAP: Record<MenuCardMeta['id'], LucideIcon> = {
   'romantic-fm': Disc3,
   'gimbap-theater': Clapperboard,
   'imagination-lab': LampDesk,
+  'gimbap-arcade': Gamepad2,
 };
 
 const MENU_CARD_THEMES: Record<
   MenuCardMeta['id'],
-  { card: string; iconWrap: string; iconMotion: string; badgeText: string }
+  {
+    card: string;
+    iconWrap: string;
+    iconMotion: string;
+    badgeText: string;
+    isDark?: boolean;
+  }
 > = {
   manual: {
     card: 'border-[#d6be9c] bg-[#fffdf7] hover:border-[#8f6a46]',
@@ -63,6 +72,13 @@ const MENU_CARD_THEMES: Record<
     iconWrap: 'bg-[#e3ead8] text-[#3f5234]',
     iconMotion: 'group-hover:scale-110',
     badgeText: '아이디어 공방',
+  },
+  'gimbap-arcade': {
+    card: 'border-[#5d4630] bg-[#332a22] hover:border-[#e0b75f]',
+    iconWrap: 'bg-[#241d17] text-[#f2c46a]',
+    iconMotion: 'group-hover:-rotate-6',
+    badgeText: '미니게임 놀이터',
+    isDark: true,
   },
 };
 
@@ -181,7 +197,7 @@ export default function App() {
 
           <nav
             aria-label="아지트 메뉴"
-            className="hidden items-center gap-6 md:flex"
+            className="hidden items-center gap-4 lg:flex xl:gap-6"
           >
             {MENU_CARDS.map((menu) => (
               <a
@@ -189,12 +205,12 @@ export default function App() {
                 href={`#${menu.id}`}
                 className="text-sm font-medium whitespace-nowrap shrink-0 text-[#5c3f2b] underline-offset-4 transition-colors hover:text-[#3f5234] hover:underline"
               >
-                {menu.title}
+                {menu.shortTitle ?? menu.title}
               </a>
             ))}
           </nav>
 
-          <p className="text-xs font-semibold whitespace-nowrap shrink-0 text-[#7a5229] sm:text-sm">
+          <p className="hidden text-xs font-semibold whitespace-nowrap shrink-0 text-[#7a5229] sm:text-sm xl:block">
             {SITE_INFO.statusText}
           </p>
         </div>
@@ -254,17 +270,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4개 메뉴 카드: 메뉴별 개성과 위트가 살아있는 디자인 */}
+        {/* 메뉴 카드: 메뉴별 개성과 위트가 살아있는 디자인 */}
         <nav aria-label="아지트 주요 메뉴" className="mt-8">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MENU_CARDS.map((menu) => {
               const Icon = MENU_ICON_MAP[menu.id];
               const theme = MENU_CARD_THEMES[menu.id];
+              const isArcade = menu.id === 'gimbap-arcade';
               return (
                 <a
                   key={menu.id}
                   href={`#${menu.id}`}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-6 shadow-[0_12px_30px_-18px_rgba(92,63,43,0.2)] transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4a5e3d] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${theme.card}`}
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-6 shadow-[0_12px_30px_-18px_rgba(92,63,43,0.2)] transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4a5e3d] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${isArcade ? 'sm:col-span-2 lg:col-span-4' : ''} ${theme.card}`}
                 >
                   {/* 낭만 FM 전용 은은한 LP 레코드 링 장식 */}
                   {menu.id === 'romantic-fm' && (
@@ -284,8 +301,20 @@ export default function App() {
                     />
                   )}
 
+                  {/* 김밥 오락실 전용 은은한 금빛 조명 */}
+                  {isArcade && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-24 -right-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(242,196,106,0.22),transparent_70%)]"
+                    />
+                  )}
+
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#7a5229] tabular-nums">
+                    <span
+                      className={`text-xs font-semibold tabular-nums ${
+                        theme.isDark ? 'text-[#f2c46a]' : 'text-[#7a5229]'
+                      }`}
+                    >
                       {menu.number} · {theme.badgeText}
                     </span>
                     <div
@@ -295,13 +324,35 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 mt-6">
-                    <h2 className="font-[family-name:var(--font-display)] text-2xl text-[#3f5234] sm:text-[1.65rem]">
-                      {menu.title}
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#5c3f2b]">
-                      {menu.subtitle}
-                    </p>
+                  <div
+                    className={`relative z-10 mt-6 ${
+                      isArcade
+                        ? 'sm:flex sm:items-end sm:justify-between sm:gap-6'
+                        : ''
+                    }`}
+                  >
+                    <div>
+                      <h2
+                        className={`font-[family-name:var(--font-display)] text-2xl sm:text-[1.65rem] ${
+                          theme.isDark ? 'text-[#fff3d6]' : 'text-[#3f5234]'
+                        }`}
+                      >
+                        {menu.title}
+                      </h2>
+                      <p
+                        className={`mt-1.5 text-sm leading-relaxed ${
+                          theme.isDark ? 'text-[#f0dfc0]' : 'text-[#5c3f2b]'
+                        }`}
+                      >
+                        {menu.subtitle}
+                      </p>
+                    </div>
+
+                    {isArcade && (
+                      <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#6b5330] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[#f2c46a] sm:mt-0">
+                        🕹️ 지금 플레이 →
+                      </span>
+                    )}
                   </div>
                 </a>
               );
@@ -1024,6 +1075,9 @@ export default function App() {
             })}
           </div>
         </section>
+
+        {/* 섹션 05: 김밥 오락실 (미니게임 놀이터) */}
+        <ArcadeSection />
 
         {/* 하단 문구: 밝고 따뜻한 크림-베이지 푸터 */}
         <footer className="mt-14 rounded-[2rem] border border-[#d6be9c] bg-[#fffaf0]/95 px-6 py-10 text-center shadow-[0_16px_40px_-22px_rgba(92,63,43,0.18)] sm:px-10">

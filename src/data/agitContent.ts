@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { ARCADE_SECTION } from './arcadeGames';
+
 /**
  * 아지트 메뉴 콘텐츠 설정 파일입니다.
  * 이후 '낭만 FM', '김밥 극장', '상상력 작업실'에 실제 음원, 영상, 작업물 내용을
@@ -10,10 +12,17 @@
  */
 
 export interface MenuCardMeta {
-  id: 'manual' | 'romantic-fm' | 'gimbap-theater' | 'imagination-lab';
+  id:
+    | 'manual'
+    | 'romantic-fm'
+    | 'gimbap-theater'
+    | 'imagination-lab'
+    | 'gimbap-arcade';
   number: string;
   title: string;
   subtitle: string;
+  /** 상단 메뉴(헤더)에서만 쓰는 짧은 이름 (없으면 title 그대로) */
+  shortTitle?: string;
 }
 
 export interface StrengthItem {
@@ -83,6 +92,7 @@ export const MENU_CARDS: MenuCardMeta[] = [
     number: '01',
     title: '낭만쟁이 사용설명서',
     subtitle: '자기소개, 잘하는 일, 하고 싶은 일',
+    shortTitle: '사용설명서',
   },
   {
     id: 'romantic-fm',
@@ -101,6 +111,12 @@ export const MENU_CARDS: MenuCardMeta[] = [
     number: '04',
     title: '상상력 작업실',
     subtitle: '아이디어를 현실로 만드는 작업실',
+  },
+  {
+    id: 'gimbap-arcade',
+    number: ARCADE_SECTION.number,
+    title: ARCADE_SECTION.title,
+    subtitle: '김밥패밀리 미니게임 놀이터',
   },
 ];
 

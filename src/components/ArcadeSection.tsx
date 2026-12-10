@@ -47,11 +47,14 @@ export default function ArcadeSection() {
     }
     setActiveGameId(requestedId);
     setIsFrameLoading(true);
-    requestAnimationFrame(() => {
-      document
-        .getElementById(ARCADE_SECTION.id)
-        ?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    });
+    // 화면이 그려진 뒤 게임 화면이 한눈에 들어오는 위치로 이동합니다.
+    window.setTimeout(() => {
+      const target =
+        playerRef.current ?? document.getElementById(ARCADE_SECTION.id);
+      if (target?.scrollIntoView) {
+        target.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    }, 300);
   }, []);
 
   // 게임 화면이 어떤 이유로 로딩 표시를 못 지우더라도, 잠시 뒤에는 직접 조작할 수 있게 합니다.

@@ -142,24 +142,6 @@ export const GIMBAP_THEATER_CONTENT: GimbapTheaterContent = {
     },
     {
       slotNumber: '상영작 02',
-      title: '주방독립선언문 (돌밥세끼)',
-      description:
-        '끝나지 않는 삼형제 삼시세끼 밥상 앞에서 엄마가 외치는 유쾌한 주방 독립 선언!',
-      thumbnailUrl: '/assets/aistudio/25313_fda55345.png',
-      youtubeUrl: 'https://youtu.be/K1Le_IEjKXI',
-      instagramUrl: 'https://www.instagram.com/gimbap.family/reel/Df6vYO8AHux/',
-    },
-    {
-      slotNumber: '상영작 03',
-      title: '못 본 척 (안 본 눈 삽니다)',
-      description:
-        '한파경보에도 반바지와 슬리퍼를 고집하는 아들을 모른 척하고 싶은 엄마의 유쾌한 현실 육아 이야기입니다.',
-      thumbnailUrl: '/assets/aistudio/25563_dfff0067.png',
-      youtubeUrl: 'https://youtu.be/s2RAZNUoLv8',
-      instagramUrl: 'https://www.instagram.com/gimbap.family/reel/Df8VxR_gU_m/',
-    },
-    {
-      slotNumber: '상영작 04',
       title: '세계 어디서든 얼마예요?',
       description:
         '24개국 화폐 단위와 그 나라 말로 묻는 \'얼마예요?\'를 신나게 따라 부르는 세계 여행 암기송입니다.',

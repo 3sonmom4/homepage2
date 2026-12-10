@@ -821,7 +821,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              GIMBAP_THEATER_CONTENT.videos.length === 2
+                ? 'md:mx-auto md:max-w-4xl md:grid-cols-2'
+                : 'md:grid-cols-3'
+            }`}
+          >
             {GIMBAP_THEATER_CONTENT.videos.map((video) => {
               const hasYoutubeLink = video.youtubeUrl.trim().length > 0;
               const hasInstagramLink =

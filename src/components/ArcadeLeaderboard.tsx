@@ -121,20 +121,22 @@ export default function ArcadeLeaderboard() {
         {scores.map((entry, index) => (
           <li
             key={entry.id}
-            className="flex items-center gap-3 rounded-xl border border-[#f0e6cc] bg-[#fffaf0] px-4 py-2.5"
+            className="flex items-center gap-2.5 rounded-xl border border-[#f0e6cc] bg-[#fffaf0] px-3.5 py-2.5"
           >
-            <span className="w-6 shrink-0 text-center text-sm font-bold text-[#a97b1f]">
+            <span className="w-5 shrink-0 text-center text-sm font-bold text-[#a97b1f]">
               {MEDALS[index] ?? index + 1}
             </span>
-            <span className="flex min-w-0 flex-1 items-center gap-1.5">
-              {index === 0 && <Crown className="h-3.5 w-3.5 shrink-0 text-[#d4a338]" aria-hidden="true" />}
-              <span className="truncate text-sm font-semibold text-[#3f5234]">{entry.name}</span>
-            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                {index === 0 && <Crown className="h-3.5 w-3.5 shrink-0 text-[#d4a338]" aria-hidden="true" />}
+                <span className="truncate text-sm font-semibold text-[#3f5234]">{entry.name}</span>
+              </div>
+              <p className="mt-0.5 text-[10px] text-[#a2916f] tabular-nums">
+                {formatWhen(entry.at)}
+              </p>
+            </div>
             <span className="shrink-0 text-sm font-bold text-[#a97b1f] tabular-nums">
               {Number(entry.score).toLocaleString()}점
-            </span>
-            <span className="w-16 shrink-0 text-right text-[10px] text-[#a2916f] tabular-nums">
-              {formatWhen(entry.at)}
             </span>
           </li>
         ))}

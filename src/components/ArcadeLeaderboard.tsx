@@ -70,20 +70,20 @@ export default function ArcadeLeaderboard() {
   }, [load]);
 
   return (
-    <div className="mt-6 rounded-3xl border border-[#6b5330] bg-[#241d17] p-6 shadow-[0_14px_32px_-22px_rgba(0,0,0,0.6)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#4f3f2f] pb-4">
+    <div className="mt-6 rounded-3xl border border-[#e7d6ab] bg-[#fffdf5] p-6 shadow-[0_14px_32px_-22px_rgba(176,133,23,0.4)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efe3c6] pb-4">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#6b5330] bg-[#332a22] text-[#f2c46a]"
+            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e2c478] bg-[#fbf3d9] text-[#b08517]"
           >
             <Trophy className="h-5 w-5" />
           </span>
           <div>
-            <h3 className="font-[family-name:var(--font-display)] text-xl text-[#fff3d6] sm:text-2xl">
+            <h3 className="font-[family-name:var(--font-display)] text-xl text-[#3f5234] sm:text-2xl">
               울트라 슈퍼 파워짱!! 순위표
             </h3>
-            <p className="mt-0.5 text-xs text-[#d9c6a4]">
+            <p className="mt-0.5 text-xs text-[#8a7a5e]">
               TOP 5 · 게임이 끝나면 자동으로 열리고, 닉네임으로 점수를 남길 수 있어요.
             </p>
           </div>
@@ -92,7 +92,7 @@ export default function ArcadeLeaderboard() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#6b5330] px-3 py-2 text-xs font-semibold text-[#f0dfc0] transition-colors hover:border-[#c79b52] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#e2c478] px-3 py-2 text-xs font-semibold text-[#7a6446] transition-colors hover:border-[#d4a338] hover:bg-[#fdf6e3] hover:text-[#a97b1f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a338]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
           새로고침
@@ -101,19 +101,19 @@ export default function ArcadeLeaderboard() {
 
       <ol className="mt-4 space-y-2">
         {isLoading && scores.length === 0 && (
-          <li className="rounded-xl border border-dashed border-[#4f3f2f] px-4 py-3 text-center text-xs text-[#b9a684]">
+          <li className="rounded-xl border border-dashed border-[#e5d3a8] px-4 py-3 text-center text-xs text-[#8a7a5e]">
             순위표를 불러오는 중…
           </li>
         )}
 
         {!isLoading && error && (
-          <li className="rounded-xl border border-dashed border-[#6b5330] px-4 py-3 text-center text-xs text-[#e7b9a6]">
+          <li className="rounded-xl border border-dashed border-[#e7c3b0] bg-[#fdf1ea] px-4 py-3 text-center text-xs text-[#a34f34]">
             {error}
           </li>
         )}
 
         {!isLoading && !error && scores.length === 0 && (
-          <li className="rounded-xl border border-dashed border-[#4f3f2f] px-4 py-3 text-center text-xs text-[#b9a684]">
+          <li className="rounded-xl border border-dashed border-[#e5d3a8] px-4 py-3 text-center text-xs text-[#8a7a5e]">
             아직 기록이 없어요. 《방 좀 치워라!》 첫 기록의 주인공이 되어 보세요!
           </li>
         )}
@@ -121,19 +121,19 @@ export default function ArcadeLeaderboard() {
         {scores.map((entry, index) => (
           <li
             key={entry.id}
-            className="flex items-center gap-3 rounded-xl border border-[#3d3128] bg-[#2c2520] px-4 py-2.5"
+            className="flex items-center gap-3 rounded-xl border border-[#f0e6cc] bg-[#fffaf0] px-4 py-2.5"
           >
-            <span className="w-6 shrink-0 text-center text-sm font-bold text-[#f2c46a]">
+            <span className="w-6 shrink-0 text-center text-sm font-bold text-[#a97b1f]">
               {MEDALS[index] ?? index + 1}
             </span>
             <span className="flex min-w-0 flex-1 items-center gap-1.5">
-              {index === 0 && <Crown className="h-3.5 w-3.5 shrink-0 text-[#f2c46a]" aria-hidden="true" />}
-              <span className="truncate text-sm font-semibold text-[#fff3d6]">{entry.name}</span>
+              {index === 0 && <Crown className="h-3.5 w-3.5 shrink-0 text-[#d4a338]" aria-hidden="true" />}
+              <span className="truncate text-sm font-semibold text-[#3f5234]">{entry.name}</span>
             </span>
-            <span className="shrink-0 text-sm font-bold text-[#f2c46a] tabular-nums">
+            <span className="shrink-0 text-sm font-bold text-[#a97b1f] tabular-nums">
               {Number(entry.score).toLocaleString()}점
             </span>
-            <span className="w-16 shrink-0 text-right text-[10px] text-[#b9a684] tabular-nums">
+            <span className="w-16 shrink-0 text-right text-[10px] text-[#a2916f] tabular-nums">
               {formatWhen(entry.at)}
             </span>
           </li>
@@ -141,7 +141,7 @@ export default function ArcadeLeaderboard() {
       </ol>
 
       {updatedAt && !error && (
-        <p className="mt-3 text-right text-[10px] text-[#8f7d63]">
+        <p className="mt-3 text-right text-[10px] text-[#b3a488]">
           최근 확인 {formatWhen(updatedAt)}
         </p>
       )}

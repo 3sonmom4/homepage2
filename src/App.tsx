@@ -74,11 +74,10 @@ const MENU_CARD_THEMES: Record<
     badgeText: '무료 자료실',
   },
   'gimbap-arcade': {
-    card: 'border-[#5d4630] bg-[#332a22] hover:border-[#e0b75f]',
-    iconWrap: 'bg-[#241d17] text-[#f2c46a]',
+    card: 'border-[#e2c478] bg-[linear-gradient(120deg,#fffdf5,#fdf6e3_58%,#fbf0d6)] hover:border-[#d4a338]',
+    iconWrap: 'bg-[#f9ecc9] text-[#b08517]',
     iconMotion: 'group-hover:-rotate-6',
     badgeText: '미니게임 놀이터',
-    isDark: true,
   },
 };
 
@@ -309,12 +308,20 @@ export default function App() {
                     />
                   )}
 
-                  {/* 김밥 오락실 전용 은은한 금빛 조명 */}
+                  {/* 김밥 오락실 전용 은은한 금빛 조명과 동전 링 장식 */}
                   {isArcade && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-24 -right-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(242,196,106,0.22),transparent_70%)]"
-                    />
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-24 -right-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(233,196,106,0.5),transparent_70%)]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-7 -bottom-12 h-36 w-36 rounded-full border border-dashed border-[#d4a338]/35"
+                      >
+                        <div className="m-5 h-24 w-24 rounded-full border border-[#d4a338]/25" />
+                      </div>
+                    </>
                   )}
 
                   <div className="relative z-10 flex items-center justify-between">
@@ -357,7 +364,7 @@ export default function App() {
                     </div>
 
                     {isArcade && (
-                      <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#6b5330] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[#f2c46a] sm:mt-0">
+                      <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d4a338] bg-[#e9c46a] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[#4a3b22] shadow-[0_6px_14px_-8px_rgba(176,133,23,0.8)] transition-colors group-hover:bg-[#f2d488] sm:mt-0">
                         🕹️ 지금 플레이 →
                       </span>
                     )}

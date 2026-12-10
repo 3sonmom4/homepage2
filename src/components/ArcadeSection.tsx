@@ -163,32 +163,32 @@ export default function ArcadeSection() {
         aria-labelledby="gimbap-arcade-heading"
         className="mt-12 scroll-mt-24"
       >
-        <div className="overflow-hidden rounded-[2rem] border border-[#5d4630] bg-[#332a22] p-7 text-[#fff6e4] shadow-[0_20px_46px_-24px_rgba(44,37,32,0.55)] sm:p-10">
-          <div className="flex flex-col gap-4 border-b border-[#5d4630]/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="overflow-hidden rounded-[2rem] border border-[#e2c478] bg-[linear-gradient(165deg,#fffdf5,#fdf6e3_62%,#fbf3da)] p-7 text-[#4a3b22] shadow-[0_20px_46px_-24px_rgba(176,133,23,0.35)] sm:p-10">
+          <div className="flex flex-col gap-4 border-b border-[#eadfbf] pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#f2c46a] tabular-nums sm:text-sm">
+              <p className="text-xs font-semibold text-[#a97b1f] tabular-nums sm:text-sm">
                 {ARCADE_SECTION.number} · 미니게임 놀이터
               </p>
               <h2
                 id="gimbap-arcade-heading"
-                className="mt-1 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#fff3d6] sm:text-4xl"
+                className="mt-1 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#3f5234] sm:text-4xl"
               >
                 {ARCADE_SECTION.title}
               </h2>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#f2c46a] sm:text-2xl">
+              <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#8c5d23] sm:text-2xl">
                 {ARCADE_SECTION.subtitle}
               </p>
             </div>
 
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#6b5330] bg-[#241d17] text-[#f2c46a]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#e2c478] bg-[#fbf1d8] text-[#b08517]"
             >
               <Gamepad2 className="h-6 w-6" />
             </div>
           </div>
 
-          <p className="mt-5 text-base leading-relaxed text-[#f0dfc0]">
+          <p className="mt-5 text-base leading-relaxed text-[#5c3f2b]">
             {ARCADE_SECTION.description}
           </p>
 
@@ -196,57 +196,57 @@ export default function ArcadeSection() {
             {ARCADE_GAMES.map((game) => (
               <article
                 key={game.id}
-                className="rounded-3xl border border-[#6b5330] bg-[#241d17] p-6 shadow-[0_14px_32px_-22px_rgba(0,0,0,0.6)] transition-colors hover:border-[#c79b52]"
+                className="rounded-3xl border border-[#e7d6ab] bg-[#fffefb] p-6 shadow-[0_14px_32px_-22px_rgba(176,133,23,0.4)] transition-colors hover:border-[#d4a338]"
               >
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-4">
                     <div
                       aria-hidden="true"
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#6b5330] bg-[#332a22] text-2xl"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#e9d9b2] bg-[#fbf3d9] text-2xl"
                     >
                       {game.emoji}
                     </div>
 
                     <div>
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <h3 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#fff3d6] sm:text-[1.7rem]">
+                        <h3 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#3f5234] sm:text-[1.7rem]">
                           {game.title}
                         </h3>
                         {game.version && (
-                          <span className="rounded-full border border-[#6b5330] px-2 py-0.5 text-[11px] font-semibold text-[#f2c46a]">
+                          <span className="rounded-full border border-[#e2c478] bg-[#fdf6e3] px-2 py-0.5 text-[11px] font-semibold text-[#a97b1f]">
                             {game.version}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#f0dfc0] sm:text-[0.95rem]">
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5c3f2b] sm:text-[0.95rem]">
                         {game.description}
                       </p>
 
                       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#3d3128] px-2.5 py-1 text-[11px] font-semibold text-[#f2c46a] tabular-nums">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f7ecc9] px-2.5 py-1 text-[11px] font-semibold text-[#8a5a12] tabular-nums">
                           <Timer className="h-3 w-3" aria-hidden="true" />
                           {formatTimeLimit(game.timeLimit)}
                         </span>
                         {game.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-[#4f3f2f] px-2.5 py-1 text-[11px] font-medium text-[#d9c6a4]"
+                            className="rounded-full border border-[#e5d3a8] px-2.5 py-1 text-[11px] font-medium text-[#7a6446]"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <dl className="mt-3 space-y-1 text-xs leading-relaxed text-[#d9c6a4] sm:text-[0.8rem]">
+                      <dl className="mt-3 space-y-1 text-xs leading-relaxed text-[#7a6446] sm:text-[0.8rem]">
                         <div className="flex gap-2">
-                          <dt className="shrink-0 font-semibold text-[#f2c46a]">
+                          <dt className="shrink-0 font-semibold text-[#a97b1f]">
                             💻 PC
                           </dt>
                           <dd>{game.controls.pc}</dd>
                         </div>
                         <div className="flex gap-2">
-                          <dt className="shrink-0 font-semibold text-[#f2c46a]">
+                          <dt className="shrink-0 font-semibold text-[#a97b1f]">
                             📱 모바일
                           </dt>
                           <dd>{game.controls.mobile}</dd>
@@ -258,7 +258,7 @@ export default function ArcadeSection() {
                   <button
                     type="button"
                     onClick={() => handleStartGame(game)}
-                    className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#f2c46a] bg-[#e0b75f] px-5 py-3 text-sm font-semibold whitespace-nowrap text-[#2c2520] transition-colors hover:bg-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a] sm:w-auto"
+                    className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#d4a338] bg-[#e9c46a] px-5 py-3 text-sm font-semibold whitespace-nowrap text-[#4a3b22] shadow-[0_10px_22px_-14px_rgba(176,133,23,0.9)] transition-colors hover:bg-[#f2d488] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a338] sm:w-auto"
                   >
                     <Play className="h-4 w-4" aria-hidden="true" />
                     <span>지금 플레이</span>
@@ -266,7 +266,7 @@ export default function ArcadeSection() {
                 </div>
 
                 {game.note && (
-                  <p className="mt-4 border-t border-[#4f3f2f] pt-3 text-[11px] leading-relaxed text-[#b9a684]">
+                  <p className="mt-4 border-t border-[#efe3c6] pt-3 text-[11px] leading-relaxed text-[#8a7a5e]">
                     {game.note}
                   </p>
                 )}

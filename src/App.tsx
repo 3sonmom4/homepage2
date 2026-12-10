@@ -11,18 +11,18 @@ import {
   ExternalLink,
   Film,
   Gamepad2,
-  LampDesk,
+  Palette,
   Pause,
   Play,
   Volume2,
   VolumeX,
   type LucideIcon,
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ArcadeSection from './components/ArcadeSection';
+import ColoringBookSection from './components/ColoringBookSection';
 import WinterCafeBackground from './components/WinterCafeBackground';
 import {
-  EDITABLE_SECTIONS,
   GIMBAP_THEATER_CONTENT,
   MENU_CARDS,
   ORIGINAL_INTRO,
@@ -35,7 +35,7 @@ const MENU_ICON_MAP: Record<MenuCardMeta['id'], LucideIcon> = {
   manual: BookOpenText,
   'romantic-fm': Disc3,
   'gimbap-theater': Clapperboard,
-  'imagination-lab': LampDesk,
+  'coloring-book': Palette,
   'gimbap-arcade': Gamepad2,
 };
 
@@ -67,11 +67,11 @@ const MENU_CARD_THEMES: Record<
     iconMotion: 'group-hover:-rotate-12',
     badgeText: '작은 상영관',
   },
-  'imagination-lab': {
-    card: 'border-[#b3c2a4] bg-[#f3f6ec] hover:border-[#556b46]',
-    iconWrap: 'bg-[#e3ead8] text-[#3f5234]',
-    iconMotion: 'group-hover:scale-110',
-    badgeText: '아이디어 공방',
+  'coloring-book': {
+    card: 'border-[#a9c3cf] bg-[#f0f6f8] hover:border-[#2f5a70]',
+    iconWrap: 'bg-[#dcebf2] text-[#2f5a70]',
+    iconMotion: 'group-hover:-rotate-6',
+    badgeText: '무료 자료실',
   },
   'gimbap-arcade': {
     card: 'border-[#5d4630] bg-[#332a22] hover:border-[#e0b75f]',
@@ -87,17 +87,6 @@ const STRENGTH_CARD_THEMES = [
   'border-[#d6b37c] bg-[#fbf1de]',
   'border-[#b3c2a4] bg-[#f3f6ec]',
 ];
-
-const SECTION_THEMES: Record<
-  'imagination-lab',
-  { card: string; accent: string; noteLabel: string }
-> = {
-  'imagination-lab': {
-    card: 'border-[#b3c2a4] bg-[#f3f6ec]/95',
-    accent: 'text-[#425736]',
-    noteLabel: '작은 창작 갤러리',
-  },
-};
 
 function formatAudioTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) {
@@ -123,6 +112,26 @@ export default function App() {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
   const [isMuted, setIsMuted] = useState(false);
+
+  // 바로가기 주소(?section=coloring 같은 쿼리)로 들어와도 해당 방으로 이동합니다.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get('section') ?? '').trim().toLowerCase();
+    if (!raw) {
+      return;
+    }
+    const targetId =
+      raw === 'coloring' || raw === 'color' || raw === 'coloring-book'
+        ? 'coloring-book'
+        : raw;
+    const target = document.getElementById(targetId);
+    if (!target) {
+      return;
+    }
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
 
   async function handleTogglePlayPause() {
     const audio = audioRef.current;
@@ -465,398 +474,327 @@ export default function App() {
           </div>
         </section>
 
-        {/* 섹션 02 & 04: 낭만 FM / 상상력 작업실 */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* 섹션 02: 낭만 FM (따뜻한 레트로 음악다방) */}
-          <section
-            id={ROMANTIC_FM_CONTENT.id}
-            aria-labelledby="romantic-fm-heading"
-            className="flex scroll-mt-24 flex-col justify-between rounded-[2rem] border border-[#d6b37c] bg-[#fbf1de]/95 p-8 shadow-[0_16px_38px_-22px_rgba(92,63,43,0.2)] transition-transform duration-200 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b border-[#d6be9c]/60 pb-4">
-                <span className="text-xs font-semibold text-[#8c5d23] tabular-nums">
-                  {ROMANTIC_FM_CONTENT.number} · 레트로 음악다방
-                </span>
-                <Disc3
-                  className="h-5 w-5 text-[#8c5d23]"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <h2
-                id="romantic-fm-heading"
-                className="mt-5 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#3f5234]"
-              >
-                {ROMANTIC_FM_CONTENT.title}
-              </h2>
-
-              <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#8c5d23] sm:text-2xl">
-                {ROMANTIC_FM_CONTENT.subtitle}
-              </p>
-
-              {ROMANTIC_FM_CONTENT.description && (
-                <p className="mt-3 text-base leading-relaxed text-[#5c3f2b]">
-                  {ROMANTIC_FM_CONTENT.description}
-                </p>
-              )}
-
-              {/* 낭만 FM 오디오 플레이어 (자동 재생 없음) */}
-              <div className="mt-5 border-t border-[#d6be9c]/60 pt-5">
-                <audio
-                  ref={audioRef}
-                  src={ROMANTIC_FM_CONTENT.track.audioUrl}
-                  preload="metadata"
-                  onLoadedMetadata={(event) => {
-                    const nextDuration = event.currentTarget.duration;
-                    if (Number.isFinite(nextDuration)) {
-                      setDuration(nextDuration);
-                    }
-                    event.currentTarget.volume = volume;
-                    event.currentTarget.muted = isMuted;
-                  }}
-                  onDurationChange={(event) => {
-                    const nextDuration = event.currentTarget.duration;
-                    if (Number.isFinite(nextDuration)) {
-                      setDuration(nextDuration);
-                    }
-                  }}
-                  onTimeUpdate={(event) => {
-                    setCurrentTime(event.currentTarget.currentTime);
-                  }}
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                  onEnded={() => setIsPlaying(false)}
-                />
-
-                <div className="flex items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={handleTogglePlayPause}
-                    aria-label={
-                      isPlaying
-                        ? `${ROMANTIC_FM_CONTENT.track.title} 일시정지`
-                        : `${ROMANTIC_FM_CONTENT.track.title} 재생`
-                    }
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#3f5234] bg-[#4a5e3d] text-[#fffdf8] shadow-[0_6px_14px_-6px_rgba(63,82,52,0.55)] transition-colors duration-150 hover:bg-[#3f5234] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f5234]"
-                  >
-                    {isPlaying ? (
-                      <Pause className="h-5 w-5" aria-hidden="true" />
-                    ) : (
-                      <Play className="ml-0.5 h-5 w-5" aria-hidden="true" />
-                    )}
-                  </button>
-
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#3f5234] sm:text-2xl">
-                      {ROMANTIC_FM_CONTENT.track.title}
-                    </p>
-                  </div>
-
-                  <span className="shrink-0 text-xs font-semibold text-[#7a5229] tabular-nums sm:text-sm">
-                    {formatAudioTime(currentTime)} / {formatAudioTime(duration)}
-                  </span>
-                </div>
-
-                <div className="mt-3.5">
-                  <input
-                    type="range"
-                    min={0}
-                    max={duration > 0 ? duration : 0}
-                    step={0.1}
-                    value={Math.min(currentTime, duration > 0 ? duration : 0)}
-                    disabled={duration <= 0}
-                    onChange={(event) =>
-                      handleSeekChange(Number(event.currentTarget.value))
-                    }
-                    aria-label="재생 진행 바"
-                    className="h-2 w-full cursor-pointer appearance-none rounded-full accent-[#4a5e3d] disabled:cursor-default"
-                    style={{
-                      background: `linear-gradient(to right, #4a5e3d ${progressPercent}%, #e5cfa9 ${progressPercent}%)`,
-                    }}
-                  />
-                </div>
-
-                <div className="mt-3 flex items-center justify-end gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleToggleMute}
-                    aria-label={isMuted ? '음소거 해제' : '음소거'}
-                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7a5229] transition-colors hover:bg-[#f2dec0] hover:text-[#3f5234] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f5234]"
-                  >
-                    {effectiveVolume === 0 ? (
-                      <VolumeX className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Volume2 className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </button>
-
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.01}
-                    value={effectiveVolume}
-                    onChange={(event) =>
-                      handleVolumeChange(Number(event.currentTarget.value))
-                    }
-                    aria-label="볼륨 조절"
-                    className="h-1.5 w-24 cursor-pointer appearance-none rounded-full accent-[#8c5d23]"
-                    style={{
-                      background: `linear-gradient(to right, #8c5d23 ${effectiveVolume * 100}%, #e5cfa9 ${effectiveVolume * 100}%)`,
-                    }}
-                  />
-                </div>
-              </div>
+        {/* 섹션 02: 낭만 FM (따뜻한 레트로 음악다방) */}
+        <section
+          id={ROMANTIC_FM_CONTENT.id}
+          aria-labelledby="romantic-fm-heading"
+          className="mt-12 scroll-mt-24 rounded-[2rem] border border-[#d6b37c] bg-[#fbf1de]/95 p-8 shadow-[0_16px_38px_-22px_rgba(92,63,43,0.2)] transition-transform duration-200 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-10"
+        >
+          <div>
+            <div className="flex items-center justify-between border-b border-[#d6be9c]/60 pb-4">
+              <span className="text-xs font-semibold text-[#8c5d23] tabular-nums">
+                {ROMANTIC_FM_CONTENT.number} · 레트로 음악다방
+              </span>
+              <Disc3
+                className="h-5 w-5 text-[#8c5d23]"
+                aria-hidden="true"
+              />
             </div>
 
-            {/* LP판 · 턴테이블 · 따뜻한 커피잔 장식 일러스트 */}
-            <div
-              aria-hidden="true"
-              className="mt-6 flex items-center justify-center border-t border-[#d6be9c]/60 pt-5"
+            <h2
+              id="romantic-fm-heading"
+              className="mt-5 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#3f5234]"
             >
-              <svg
-                className="w-full max-w-[330px]"
-                viewBox="0 0 340 132"
-                fill="none"
-              >
-                {/* 음표 장식 */}
-                <text
-                  x="26"
-                  y="32"
-                  fill="#8c5d23"
-                  fontSize="18"
-                  fontWeight="700"
-                  opacity="0.75"
+              {ROMANTIC_FM_CONTENT.title}
+            </h2>
+
+            <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#8c5d23] sm:text-2xl">
+              {ROMANTIC_FM_CONTENT.subtitle}
+            </p>
+
+            {ROMANTIC_FM_CONTENT.description && (
+              <p className="mt-3 text-base leading-relaxed text-[#5c3f2b]">
+                {ROMANTIC_FM_CONTENT.description}
+              </p>
+            )}
+
+            {/* 낭만 FM 오디오 플레이어 (자동 재생 없음) */}
+            <div className="mt-5 border-t border-[#d6be9c]/60 pt-5">
+              <audio
+                ref={audioRef}
+                src={ROMANTIC_FM_CONTENT.track.audioUrl}
+                preload="metadata"
+                onLoadedMetadata={(event) => {
+                  const nextDuration = event.currentTarget.duration;
+                  if (Number.isFinite(nextDuration)) {
+                    setDuration(nextDuration);
+                  }
+                  event.currentTarget.volume = volume;
+                  event.currentTarget.muted = isMuted;
+                }}
+                onDurationChange={(event) => {
+                  const nextDuration = event.currentTarget.duration;
+                  if (Number.isFinite(nextDuration)) {
+                    setDuration(nextDuration);
+                  }
+                }}
+                onTimeUpdate={(event) => {
+                  setCurrentTime(event.currentTarget.currentTime);
+                }}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => setIsPlaying(false)}
+              />
+
+              <div className="flex items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={handleTogglePlayPause}
+                  aria-label={
+                    isPlaying
+                      ? `${ROMANTIC_FM_CONTENT.track.title} 일시정지`
+                      : `${ROMANTIC_FM_CONTENT.track.title} 재생`
+                  }
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#3f5234] bg-[#4a5e3d] text-[#fffdf8] shadow-[0_6px_14px_-6px_rgba(63,82,52,0.55)] transition-colors duration-150 hover:bg-[#3f5234] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f5234]"
                 >
-                  ♪
-                </text>
-                <text
-                  x="202"
-                  y="24"
-                  fill="#8c5d23"
-                  fontSize="16"
-                  fontWeight="700"
-                  opacity="0.65"
-                >
-                  ♫
-                </text>
+                  {isPlaying ? (
+                    <Pause className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <Play className="ml-0.5 h-5 w-5" aria-hidden="true" />
+                  )}
+                </button>
 
-                {/* 레트로 턴테이블 본체 */}
-                <rect
-                  x="22"
-                  y="34"
-                  width="172"
-                  height="84"
-                  rx="14"
-                  fill="#e6c89a"
-                  stroke="#8c6244"
-                  strokeWidth="2.5"
-                />
-                <rect
-                  x="30"
-                  y="42"
-                  width="156"
-                  height="68"
-                  rx="10"
-                  fill="#f4dfc0"
-                  stroke="#cfa17c"
-                  strokeWidth="1.5"
-                />
-
-                {/* 회전하는 LP판 */}
-                <g
-                  className="animate-vinyl-spin"
-                  style={{
-                    transformOrigin: '94px 76px',
-                    animationPlayState: isPlaying ? 'running' : 'paused',
-                  }}
-                >
-                  <circle
-                    cx="94"
-                    cy="76"
-                    r="29"
-                    fill="#4a3222"
-                    stroke="#2f1e13"
-                    strokeWidth="2"
-                  />
-                  <circle
-                    cx="94"
-                    cy="76"
-                    r="23"
-                    stroke="#c79b52"
-                    strokeOpacity="0.4"
-                    strokeWidth="1.2"
-                  />
-                  <circle
-                    cx="94"
-                    cy="76"
-                    r="17"
-                    stroke="#c79b52"
-                    strokeOpacity="0.35"
-                    strokeWidth="1"
-                  />
-                  <circle
-                    cx="94"
-                    cy="76"
-                    r="10.5"
-                    fill="#4a5e3d"
-                    stroke="#faf4e8"
-                    strokeWidth="1.5"
-                  />
-                  <circle cx="94" cy="76" r="2.6" fill="#faf4e8" />
-                  <circle cx="101" cy="72" r="1.4" fill="#dfbc7c" />
-                </g>
-
-                {/* 턴테이블 톤암 & 노브 */}
-                <circle
-                  cx="162"
-                  cy="54"
-                  r="6"
-                  fill="#8c6244"
-                  stroke="#5c3f2b"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M162 54 L144 82 L126 86"
-                  stroke="#b5853b"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect
-                  x="120"
-                  y="83"
-                  width="9"
-                  height="6"
-                  rx="2"
-                  transform="rotate(-14 120 83)"
-                  fill="#4a3222"
-                />
-                <circle cx="164" cy="96" r="4" fill="#8c6244" />
-                <circle cx="149" cy="96" r="3" fill="#b5853b" />
-
-                {/* 테이블 위 따뜻한 커피잔 & 피어오르는 김 */}
-                <path
-                  d="M254 44 C248 34, 260 26, 254 16"
-                  stroke="#a87c38"
-                  strokeOpacity="0.55"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M270 42 C264 32, 276 24, 270 14"
-                  stroke="#a87c38"
-                  strokeOpacity="0.45"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                {/* 받침 */}
-                <ellipse
-                  cx="264"
-                  cy="112"
-                  rx="36"
-                  ry="7"
-                  fill="#4a5e3d"
-                  fillOpacity="0.88"
-                />
-                {/* 컵 손잡이 */}
-                <path
-                  d="M291 66 H298 C304 66 308 71 308 77 C308 83 304 88 298 88 H291"
-                  stroke="#8c6244"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                {/* 컵 본체 */}
-                <path
-                  d="M237 58 H291 V86 C291 100 280 109 264 109 C248 109 237 100 237 86 V58 Z"
-                  fill="#fffdf8"
-                  stroke="#8c6244"
-                  strokeWidth="2.5"
-                />
-                {/* 커피 수면 */}
-                <ellipse cx="264" cy="58" rx="27" ry="6" fill="#7c4f31" />
-                <ellipse
-                  cx="264"
-                  cy="58"
-                  rx="15"
-                  ry="2.8"
-                  fill="#d7b281"
-                  fillOpacity="0.5"
-                />
-              </svg>
-            </div>
-          </section>
-
-          {EDITABLE_SECTIONS.map((section) => {
-            const Icon = MENU_ICON_MAP[section.id];
-            const sectionTheme = SECTION_THEMES[section.id];
-            return (
-              <section
-                key={section.id}
-                id={section.id}
-                aria-labelledby={`${section.id}-heading`}
-                className={`flex scroll-mt-24 flex-col justify-between rounded-[2rem] border p-8 shadow-[0_16px_38px_-22px_rgba(92,63,43,0.2)] transition-transform duration-200 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${sectionTheme.card}`}
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-[#d6be9c]/60 pb-4">
-                    <span
-                      className={`text-xs font-semibold tabular-nums ${sectionTheme.accent}`}
-                    >
-                      {section.number} · {sectionTheme.noteLabel}
-                    </span>
-                    <Icon
-                      className={`h-5 w-5 ${sectionTheme.accent}`}
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h2
-                    id={`${section.id}-heading`}
-                    className="mt-5 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[#3f5234]"
-                  >
-                    {section.title}
-                  </h2>
-                  <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#425736] sm:text-2xl">
-                    {section.tagline}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#3f5234] sm:text-2xl">
+                    {ROMANTIC_FM_CONTENT.track.title}
                   </p>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-5 border-t border-[#d6be9c]/60 pt-5 sm:grid-cols-2">
-                  {section.items.map((entry) => (
-                    <figure key={entry.title} className="w-full">
-                      <div className="overflow-hidden rounded-2xl border border-[#b3c2a4] bg-[#e9efe0] shadow-[0_10px_22px_-14px_rgba(63,82,52,0.28)]">
-                        {!failedThumbnails[`gallery-${entry.title}`] ? (
-                          <img
-                            src={entry.imageUrl}
-                            alt={entry.title}
-                            referrerPolicy="no-referrer"
-                            onError={() =>
-                              setFailedThumbnails((prev) => ({
-                                ...prev,
-                                [`gallery-${entry.title}`]: true,
-                              }))
-                            }
-                            className="block h-auto w-full"
-                          />
-                        ) : (
-                          <div className="flex aspect-video w-full items-center justify-center">
-                            <span className="text-sm font-medium text-[#425736]">
-                              {entry.title}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      <figcaption className="mt-2.5 text-center font-[family-name:var(--font-display)] text-lg leading-snug text-[#3f5234] sm:text-xl">
-                        {entry.title}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                <span className="shrink-0 text-xs font-semibold text-[#7a5229] tabular-nums sm:text-sm">
+                  {formatAudioTime(currentTime)} / {formatAudioTime(duration)}
+                </span>
+              </div>
+
+              <div className="mt-3.5">
+                <input
+                  type="range"
+                  min={0}
+                  max={duration > 0 ? duration : 0}
+                  step={0.1}
+                  value={Math.min(currentTime, duration > 0 ? duration : 0)}
+                  disabled={duration <= 0}
+                  onChange={(event) =>
+                    handleSeekChange(Number(event.currentTarget.value))
+                  }
+                  aria-label="재생 진행 바"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-full accent-[#4a5e3d] disabled:cursor-default"
+                  style={{
+                    background: `linear-gradient(to right, #4a5e3d ${progressPercent}%, #e5cfa9 ${progressPercent}%)`,
+                  }}
+                />
+              </div>
+
+              <div className="mt-3 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleToggleMute}
+                  aria-label={isMuted ? '음소거 해제' : '음소거'}
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7a5229] transition-colors hover:bg-[#f2dec0] hover:text-[#3f5234] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f5234]"
+                >
+                  {effectiveVolume === 0 ? (
+                    <VolumeX className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={effectiveVolume}
+                  onChange={(event) =>
+                    handleVolumeChange(Number(event.currentTarget.value))
+                  }
+                  aria-label="볼륨 조절"
+                  className="h-1.5 w-24 cursor-pointer appearance-none rounded-full accent-[#8c5d23]"
+                  style={{
+                    background: `linear-gradient(to right, #8c5d23 ${effectiveVolume * 100}%, #e5cfa9 ${effectiveVolume * 100}%)`,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* LP판 · 턴테이블 · 따뜻한 커피잔 장식 일러스트 */}
+          <div
+            aria-hidden="true"
+            className="mt-6 flex items-center justify-center border-t border-[#d6be9c]/60 pt-5 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0"
+          >
+            <svg
+              className="w-full max-w-[330px]"
+              viewBox="0 0 340 132"
+              fill="none"
+            >
+              {/* 음표 장식 */}
+              <text
+                x="26"
+                y="32"
+                fill="#8c5d23"
+                fontSize="18"
+                fontWeight="700"
+                opacity="0.75"
+              >
+                ♪
+              </text>
+              <text
+                x="202"
+                y="24"
+                fill="#8c5d23"
+                fontSize="16"
+                fontWeight="700"
+                opacity="0.65"
+              >
+                ♫
+              </text>
+
+              {/* 레트로 턴테이블 본체 */}
+              <rect
+                x="22"
+                y="34"
+                width="172"
+                height="84"
+                rx="14"
+                fill="#e6c89a"
+                stroke="#8c6244"
+                strokeWidth="2.5"
+              />
+              <rect
+                x="30"
+                y="42"
+                width="156"
+                height="68"
+                rx="10"
+                fill="#f4dfc0"
+                stroke="#cfa17c"
+                strokeWidth="1.5"
+              />
+
+              {/* 회전하는 LP판 */}
+              <g
+                className="animate-vinyl-spin"
+                style={{
+                  transformOrigin: '94px 76px',
+                  animationPlayState: isPlaying ? 'running' : 'paused',
+                }}
+              >
+                <circle
+                  cx="94"
+                  cy="76"
+                  r="29"
+                  fill="#4a3222"
+                  stroke="#2f1e13"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="94"
+                  cy="76"
+                  r="23"
+                  stroke="#c79b52"
+                  strokeOpacity="0.4"
+                  strokeWidth="1.2"
+                />
+                <circle
+                  cx="94"
+                  cy="76"
+                  r="17"
+                  stroke="#c79b52"
+                  strokeOpacity="0.35"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="94"
+                  cy="76"
+                  r="10.5"
+                  fill="#4a5e3d"
+                  stroke="#faf4e8"
+                  strokeWidth="1.5"
+                />
+                <circle cx="94" cy="76" r="2.6" fill="#faf4e8" />
+                <circle cx="101" cy="72" r="1.4" fill="#dfbc7c" />
+              </g>
+
+              {/* 턴테이블 톤암 & 노브 */}
+              <circle
+                cx="162"
+                cy="54"
+                r="6"
+                fill="#8c6244"
+                stroke="#5c3f2b"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M162 54 L144 82 L126 86"
+                stroke="#b5853b"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <rect
+                x="120"
+                y="83"
+                width="9"
+                height="6"
+                rx="2"
+                transform="rotate(-14 120 83)"
+                fill="#4a3222"
+              />
+              <circle cx="164" cy="96" r="4" fill="#8c6244" />
+              <circle cx="149" cy="96" r="3" fill="#b5853b" />
+
+              {/* 테이블 위 따뜻한 커피잔 & 피어오르는 김 */}
+              <path
+                d="M254 44 C248 34, 260 26, 254 16"
+                stroke="#a87c38"
+                strokeOpacity="0.55"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M270 42 C264 32, 276 24, 270 14"
+                stroke="#a87c38"
+                strokeOpacity="0.45"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              {/* 받침 */}
+              <ellipse
+                cx="264"
+                cy="112"
+                rx="36"
+                ry="7"
+                fill="#4a5e3d"
+                fillOpacity="0.88"
+              />
+              {/* 컵 손잡이 */}
+              <path
+                d="M291 66 H298 C304 66 308 71 308 77 C308 83 304 88 298 88 H291"
+                stroke="#8c6244"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              {/* 컵 본체 */}
+              <path
+                d="M237 58 H291 V86 C291 100 280 109 264 109 C248 109 237 100 237 86 V58 Z"
+                fill="#fffdf8"
+                stroke="#8c6244"
+                strokeWidth="2.5"
+              />
+              {/* 커피 수면 */}
+              <ellipse cx="264" cy="58" rx="27" ry="6" fill="#7c4f31" />
+              <ellipse
+                cx="264"
+                cy="58"
+                rx="15"
+                ry="2.8"
+                fill="#d7b281"
+                fillOpacity="0.5"
+              />
+            </svg>
+          </div>
+        </section>
+
 
         {/* 섹션 03: 김밥 극장 (작은 상영관) */}
         <section
@@ -1075,6 +1013,9 @@ export default function App() {
             })}
           </div>
         </section>
+
+        {/* 섹션 04: 김밥 패밀리와 떠나는 세계여행 (무료 컬러링북 자료실) */}
+        <ColoringBookSection />
 
         {/* 섹션 05: 김밥 오락실 (미니게임 놀이터) */}
         <ArcadeSection />

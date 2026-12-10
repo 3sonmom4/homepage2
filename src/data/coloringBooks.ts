@@ -1,0 +1,139 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * 《김밥 패밀리와 떠나는 세계여행》 무료 컬러링북 데이터 파일입니다.
+ *
+ * ■ 새 나라를 추가하는 방법 (02 ~ 24번)
+ *   1) PDF 파일을 public/coloring/ 아래에 영문 파일명으로 넣습니다.
+ *        예) public/coloring/02_brazil_coloring_book.pdf
+ *   2) 미리보기 그림도 같은 폴더에 넣습니다.
+ *        예) public/coloring/02_brazil_page1_preview.webp
+ *   3) 아래 COLORING_BOOK_COUNTRIES 배열에 항목 하나를 추가합니다.
+ *      (number 순서대로 자동 정렬되고, 카드와 여행 지도가 저절로 늘어납니다.)
+ *
+ *   downloadFileName 에 한글 파일명을 적으면, 버튼을 눌렀을 때
+ *   `02_브라질_세계여행_컬러링북.pdf` 처럼 한글 이름으로 저장됩니다.
+ */
+
+export interface ColoringBookPagePreview {
+  /** 미리보기 아래에 붙는 짧은 이름 (예: '1쪽 · 보물찾기') */
+  label: string;
+  /** public 폴더 기준 이미지 경로 */
+  imageUrl: string;
+  /** 화면 낭독기용 설명 */
+  alt: string;
+}
+
+export interface ColoringBookCountry {
+  /** 시리즈 번호 (1 ~ 24) */
+  number: number;
+  /** 영문 파일 이름에 쓰는 짧은 이름 (예: 'australia') */
+  slug: string;
+  /** 한글 나라 이름 (예: '호주') */
+  nameKo: string;
+  /** 영문 나라 이름 (예: 'AUSTRALIA') */
+  nameEn?: string;
+  /** 카드에 한 줄로 붙는 안내문 */
+  subtitle?: string;
+  /** 1쪽 보물찾기 미션 문항 */
+  missions?: string[];
+  /** public 폴더 기준 PDF 경로 */
+  pdfPath: string;
+  /** 다운로드 버튼을 눌렀을 때 저장되는 파일 이름 */
+  downloadFileName: string;
+  /** 1쪽 · 2쪽 미리보기 */
+  previews: ColoringBookPagePreview[];
+}
+
+export interface ColoringBookContent {
+  id: 'coloring-book';
+  number: string;
+  roomLabel: string;
+  title: string;
+  tagline: string;
+  description: string;
+  /** 시리즈 전체 나라 수 */
+  totalCountries: number;
+  coverImageUrl: string;
+  coverImageAlt: string;
+  printTip: string;
+  upcomingNote: string;
+}
+
+export const COLORING_BOOK_CONTENT: ColoringBookContent = {
+  id: 'coloring-book',
+  number: '04',
+  roomLabel: '무료 자료실',
+  title: '김밥 패밀리와 떠나는 세계여행',
+  tagline: '한 나라에 보물찾기 한 장, 색칠 도안 한 장.',
+  description:
+    '나라마다 보물찾기와 색칠 도안을 한 장씩 차곡차곡 쌓아 가는 무료 자료실입니다. 1쪽은 그 나라의 숨은 보물을 찾는 보물찾기, 2쪽은 크게 색칠하는 도안이에요. 24개 나라가 모두 모이면 우리 집만의 세계여행 앨범이 됩니다. 프린트해서 아이와 함께 한 나라씩 떠나 보세요.',
+  totalCountries: 24,
+  coverImageUrl: '/coloring/00_cover.webp',
+  coverImageAlt:
+    '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
+  printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
+  upcomingNote: '02 ~ 24 · 다음 여행지 준비 중',
+};
+
+/**
+ * 공개된 나라 목록입니다. 여기에 항목을 추가하면 카드가 자동으로 생깁니다.
+ * (number 순서대로 정렬되며, 비어 있는 번호는 '준비 중'으로 표시됩니다.)
+ */
+export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
+  {
+    number: 1,
+    slug: 'australia',
+    nameKo: '호주',
+    nameEn: 'AUSTRALIA',
+    subtitle: '호주의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '조개껍데기를 닮은 건물의 이름은?',
+      '커다란 아치 모양의 다리 이름은?',
+      '코알라가 좋아하는 나뭇잎의 이름은?',
+      '호주에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    pdfPath: '/coloring/01_australia_coloring_book.pdf',
+    downloadFileName: '01_호주_세계여행_컬러링북.pdf',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/01_australia_page1_preview.webp',
+        alt: '호주 보물찾기 1쪽. 오페라하우스와 하버브리지, 코알라와 캥거루 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/01_australia_page2_preview.webp',
+        alt: '호주 색칠공부 2쪽. 오페라하우스와 하버브리지, 코알라와 캥거루 흑백 도안',
+      },
+    ],
+  },
+];
+
+export interface ColoringBookSlot {
+  number: number;
+  /** 아직 공개되지 않은 번호는 undefined */
+  country?: ColoringBookCountry;
+}
+
+/** 1 ~ 24번까지의 여행 지도 칸을 만듭니다. */
+export function buildColoringSlots(
+  total: number = COLORING_BOOK_CONTENT.totalCountries,
+): ColoringBookSlot[] {
+  const byNumber = new Map(
+    COLORING_BOOK_COUNTRIES.map((country) => [country.number, country]),
+  );
+
+  return Array.from({ length: total }, (_, index) => {
+    const number = index + 1;
+    return { number, country: byNumber.get(number) };
+  });
+}
+
+/** 두 자리 번호 문자열 (1 → '01') */
+export function coloringNumberLabel(number: number): string {
+  return String(number).padStart(2, '0');
+}

@@ -16,7 +16,7 @@ export interface MenuCardMeta {
     | 'manual'
     | 'romantic-fm'
     | 'gimbap-theater'
-    | 'imagination-lab'
+    | 'coloring-book'
     | 'gimbap-arcade';
   number: string;
   title: string;
@@ -28,19 +28,6 @@ export interface MenuCardMeta {
 export interface StrengthItem {
   title: string;
   description: string;
-}
-
-export interface GalleryArtworkItem {
-  title: string;
-  imageUrl: string;
-}
-
-export interface EditableSectionContent {
-  id: 'imagination-lab';
-  number: string;
-  title: string;
-  tagline: string;
-  items: GalleryArtworkItem[];
 }
 
 export interface RomanticFmTrack {
@@ -107,10 +94,11 @@ export const MENU_CARDS: MenuCardMeta[] = [
     subtitle: '유쾌하고 다정한 가족 영상 상영관',
   },
   {
-    id: 'imagination-lab',
+    id: 'coloring-book',
     number: '04',
-    title: '상상력 작업실',
-    subtitle: '아이디어를 현실로 만드는 작업실',
+    title: '세계여행 컬러링북',
+    subtitle: '무료로 인쇄하는 24개국 색칠 자료실',
+    shortTitle: '세계여행',
   },
   {
     id: 'gimbap-arcade',
@@ -218,25 +206,3 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
   },
 };
 
-/**
- * 이후 콘텐츠를 직접 채워 넣을 수 있는 메뉴별 데이터 구조입니다.
- * items 배열에 { title, description, meta } 객체를 추가하면 자동으로 카드가 표시됩니다.
- */
-export const EDITABLE_SECTIONS: EditableSectionContent[] = [
-  {
-    id: 'imagination-lab',
-    number: '04',
-    title: '상상력 작업실',
-    tagline: '생각은 번쩍, 실행은 냅다!',
-    items: [
-      {
-        title: '커피향이 머무는 12월',
-        imageUrl: '/assets/aistudio/27667_f9211943.jpg',
-      },
-      {
-        title: '김밥 패밀리 하우스',
-        imageUrl: '/assets/aistudio/27626_e6f13b84.png',
-      },
-    ],
-  },
-];

@@ -3,7 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Gamepad2, Maximize2, Minimize2, Play, Timer, X } from 'lucide-react';
+import {
+  ExternalLink,
+  Gamepad2,
+  Maximize2,
+  Minimize2,
+  Play,
+  Timer,
+  X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
   ARCADE_GAMES,
@@ -30,6 +38,30 @@ export default function ArcadeSection() {
   const playerRef = useRef<HTMLDivElement | null>(null);
 
   const activeGame = ARCADE_GAMES.find((game) => game.id === activeGameId) ?? null;
+
+  // 아지트 주소 뒤에 ?game=<게임 id> 를 붙이면 그 게임이 바로 열립니다. (공유용 링크)
+  useEffect(() => {
+    const requestedId = new URLSearchParams(window.location.search).get('game');
+    if (!requestedId || !ARCADE_GAMES.some((game) => game.id === requestedId)) {
+      return;
+    }
+    setActiveGameId(requestedId);
+    setIsFrameLoading(true);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(ARCADE_SECTION.id)
+        ?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+  }, []);
+
+  // 게임 화면이 어떤 이유로 로딩 표시를 못 지우더라도, 잠시 뒤에는 직접 조작할 수 있게 합니다.
+  useEffect(() => {
+    if (!activeGameId) {
+      return;
+    }
+    const timer = window.setTimeout(() => setIsFrameLoading(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [activeGameId]);
 
   function handleStartGame(game: ArcadeGame) {
     setActiveGameId(game.id);
@@ -243,6 +275,15 @@ export default function ArcadeSection() {
                             🕹️ {game.title}
                           </p>
                           <div className="flex shrink-0 items-center gap-1.5">
+                            <a
+                              href={game.path}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${game.title} 새 창에서 크게 열기`}
+                              className="flex h-7 w-7 items-center justify-center rounded-lg text-[#d9c6a4] transition-colors hover:bg-[#332a22] hover:text-[#f2c46a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2c46a]"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
                             <button
                               type="button"
                               onClick={handleToggleExpand}
@@ -268,7 +309,7 @@ export default function ArcadeSection() {
                           }}
                         >
                           {isFrameLoading && (
-                            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#2c2520] text-[#d9c6a4]">
+                            <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#2c2520] text-[#d9c6a4]">
                               <span className="animate-pulse text-2xl" aria-hidden="true">
                                 🧺
                               </span>
@@ -292,7 +333,8 @@ export default function ArcadeSection() {
                       <p className="mt-3 text-center text-[11px] leading-relaxed text-[#b9a684]">
                         게임 화면을 한 번 눌러 주세요. 그다음부터 방향키(← →)로
                         조작할 수 있어요. 휴대폰은 화면을 누르고 좌우로 드래그하면
-                        됩니다.
+                        됩니다. 화면이 잘 안 보이면 오른쪽 위 전체화면 버튼이나
+                        새 창으로 열기 버튼을 눌러 주세요.
                       </p>
                     </div>
                   </div>

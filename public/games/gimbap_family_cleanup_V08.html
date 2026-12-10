@@ -43,6 +43,7 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
+            height: 100dvh;
             width: 100vw;
         }
 
@@ -91,7 +92,7 @@
             left: 0;
             right: 0;
             z-index: 20;
-            padding: 12px;
+            padding: 8px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -106,13 +107,13 @@
             background: rgba(69, 26, 3, 0.85);
             border: 2px solid rgba(251, 191, 36, 0.75);
             border-radius: 12px;
-            padding: 4px 12px;
+            padding: 3px 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
         }
 
         .hud-box.right {
             align-items: flex-end;
-            padding: 4px 10px;
+            padding: 3px 9px;
         }
 
         .hud-label {
@@ -122,13 +123,13 @@
         }
 
         .hud-value-score {
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.2;
             color: #ffffff;
         }
 
         .hud-value-high {
-            font-size: 18px;
+            font-size: 16px;
             line-height: 1.2;
             color: #fde047;
         }
@@ -140,7 +141,7 @@
             background: rgba(220, 38, 38, 0.92);
             border: 2px solid #ffffff;
             border-radius: 16px;
-            padding: 4px 16px;
+            padding: 3px 13px;
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
         }
 
@@ -151,7 +152,7 @@
         }
 
         #hud-time {
-            font-size: 24px;
+            font-size: 21px;
             line-height: 1.2;
             color: #ffffff;
             transition: transform 0.15s ease, color 0.15s ease;
@@ -170,8 +171,8 @@
         }
 
         .btn-icon {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             background: var(--amber-400);
             color: var(--amber-950);
             border: 2px solid var(--amber-950);
@@ -204,7 +205,7 @@
 
         #overlay-countdown {
             z-index: 30;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(255, 244, 214, 0.55);
             pointer-events: none;
         }
 
@@ -232,7 +233,11 @@
         /* 시작 화면 오버레이 */
         #overlay-start {
             z-index: 40;
-            background: rgba(69, 26, 3, 0.92);
+            color: #7c2d12;
+            background:
+                radial-gradient(120% 85% at 50% 0%, rgba(255, 253, 246, 0.97) 0%, rgba(255, 246, 219, 0.95) 45%, rgba(255, 232, 185, 0.95) 100%);
+            -webkit-backdrop-filter: blur(7px) saturate(115%);
+            backdrop-filter: blur(7px) saturate(115%);
             justify-content: flex-start;
             gap: 6px;
             overflow-y: auto;
@@ -251,6 +256,7 @@
             .score-box { padding: 10px; margin-bottom: 8px; }
             .stats-row { padding: 7px; margin-bottom: 10px; }
             .board-card { padding: 8px; margin-bottom: 10px; }
+            .register-card { padding: 8px; margin-bottom: 8px; }
             .board-list { max-height: 148px; }
             .btn-start-main { padding: 11px; font-size: 20px; }
             .game-title { font-size: 30px; }
@@ -287,31 +293,32 @@
 
         .game-title {
             font-size: 36px;
-            color: #fde047;
-            text-shadow: 0 4px 0 #3d2c1e;
+            color: #c2410c;
+            text-shadow: 0 3px 0 #fffdf6, 0 6px 14px rgba(146, 64, 14, 0.18);
             line-height: 1.15;
             animation: float 2.5s ease-in-out infinite;
         }
 
         .game-title span {
             display: block;
-            color: #ffffff;
+            color: #7c2d12;
             font-size: 30px;
         }
 
         .game-desc {
-            color: var(--amber-100);
+            color: #7c2d12;
             font-size: 12px;
             line-height: 1.5;
             margin-top: 8px;
-            background: rgba(120, 53, 15, 0.75);
+            background: rgba(255, 255, 255, 0.78);
             padding: 8px 12px;
             border-radius: 12px;
-            border: 1px solid var(--amber-700);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            box-shadow: 0 4px 10px rgba(180, 83, 9, 0.08);
         }
 
         .game-desc strong {
-            color: #fca5a5;
+            color: #dc2626;
         }
 
         /* 아이템 점수표 카드 */
@@ -426,6 +433,19 @@
             box-shadow: 0 3px 0 #3d2c1e;
         }
 
+        /* 시작 화면의 파일 저장 버튼은 자리를 적게 차지하도록 작게 */
+        .btn-backup-save {
+            flex: 0 0 auto;
+            width: auto;
+            padding: 8px 9px;
+            font-size: 11px;
+            opacity: 0.92;
+        }
+
+        #overlay-start .guide-card {
+            margin: 8px 0 12px;
+        }
+
         .start-footer {
             width: 100%;
             display: flex;
@@ -434,14 +454,17 @@
         }
 
         .highscore-banner {
-            color: #fde047;
+            color: #92400e;
             font-size: 15px;
         }
 
-        /* 일시정지 & 게임종료 모달 카드 */
-        #overlay-pause, #overlay-gameover {
+        /* 일시정지 & 게임종료·순위표 모달: 시작 화면과 같은 산뜻한 톤 */
+        #overlay-pause, #overlay-gameover, #overlay-board {
             z-index: 40;
-            background: rgba(20, 10, 5, 0.85);
+            background:
+                radial-gradient(120% 85% at 50% 0%, rgba(255, 253, 246, 0.96) 0%, rgba(255, 246, 219, 0.94) 45%, rgba(255, 232, 185, 0.94) 100%);
+            -webkit-backdrop-filter: blur(7px) saturate(115%);
+            backdrop-filter: blur(7px) saturate(115%);
         }
 
         .modal-card {
@@ -540,7 +563,7 @@
         .start-top1 {
             font-size: 11px;
             font-weight: 700;
-            color: var(--amber-200);
+            color: #a16207;
             text-align: center;
             min-height: 14px;
         }
@@ -669,10 +692,15 @@
             min-height: 13px;
         }
 
-        .board-register {
-            margin-top: 9px;
-            padding-top: 8px;
-            border-top: 2px dashed var(--amber-300);
+        /* 내 점수 등록 카드 (점수 바로 아래 · 순위표 위) */
+        .register-card {
+            width: 100%;
+            margin: 0 0 12px;
+            padding: 10px;
+            text-align: left;
+            background: #ffffff;
+            border: 3px solid var(--amber-700);
+            border-radius: 16px;
         }
 
         .board-label {
@@ -681,19 +709,36 @@
             color: var(--amber-900);
         }
 
+        .register-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
         .board-input-row {
             display: flex;
             gap: 6px;
             margin-top: 4px;
         }
 
+        .register-card .board-input-row {
+            margin-top: 0;
+        }
+
+        .register-card .board-status {
+            margin-top: 5px;
+        }
+
         .board-input {
             flex: 1 1 auto;
             width: auto;
             min-width: 0;
-            padding: 8px 10px;
+            padding: 9px 10px;
             font-family: var(--font-main);
-            font-size: 14px;
+            font-size: 15px;
+            user-select: text;
+            -webkit-user-select: text;
+            touch-action: manipulation;
             font-weight: 800;
             color: var(--amber-950);
             background: #ffffff;
@@ -786,7 +831,7 @@
 
     <!-- 시작 화면 오버레이 -->
     <div id="overlay-start" class="overlay">
-        <div style="margin-top: 4px;">
+        <div style="margin-top: 2px;">
             <span class="badge-top">V08 · 실시간 가족 순위표</span>
             <h1 class="font-comic game-title">
                 김밥 패밀리
@@ -798,7 +843,20 @@
             </p>
         </div>
 
-        <!-- 아이템 점수표 -->
+        <!-- 시작 버튼을 위쪽에: 어떤 휴대폰에서도 스크롤 없이 바로 보이도록 -->
+        <div class="start-footer">
+            <div class="font-comic highscore-banner">🏆 현재 최고 기록: <span id="start-highscore">0</span>점</div>
+            <div id="start-top1" class="start-top1">순위표 불러오는 중…</div>
+            <button id="btn-start" class="btn-comic btn-start-main">게임 시작하기!</button>
+            <div class="btn-secondary-row">
+                <button id="btn-open-board" class="btn-comic btn-backup">🏆 실시간 순위표</button>
+                <button id="btn-download-html" class="btn-comic btn-backup btn-backup-save" title="현재 V08 게임을 단일 HTML 파일로 내 컴퓨터에 저장합니다">
+                    💾 V08 저장
+                </button>
+            </div>
+        </div>
+
+        <!-- 아이템 점수표: 시작 버튼 아래에 두어 첫 화면에서 버튼을 가리지 않게 합니다 -->
         <div class="guide-card">
             <h2 class="font-comic guide-title">📋 아이템 점수표 (작을수록 고득점!)</h2>
             <div class="guide-grid">
@@ -815,18 +873,6 @@
             <div class="guide-controls">
                 <span>💻 PC: ◀ ▶ 방향키</span>
                 <span>📱 모바일: 터치 & 드래그</span>
-            </div>
-        </div>
-
-        <div class="start-footer">
-            <div class="font-comic highscore-banner">🏆 현재 최고 기록: <span id="start-highscore">0</span>점</div>
-            <div id="start-top1" class="start-top1">순위표 불러오는 중…</div>
-            <button id="btn-start" class="btn-comic btn-start-main">게임 시작하기!</button>
-            <div class="btn-secondary-row">
-                <button id="btn-open-board" class="btn-comic btn-backup">🏆 실시간 순위표</button>
-                <button id="btn-download-html" class="btn-comic btn-backup" title="현재 V08 게임을 단일 HTML 파일로 내 컴퓨터에 저장합니다">
-                    💾 V08 파일 저장
-                </button>
             </div>
         </div>
     </div>
@@ -863,6 +909,24 @@
                 <div>휴대폰 실수: <strong id="stat-phones" style="color:#dc2626;">0</strong>회</div>
             </div>
 
+            <!-- 내 점수 등록: 모바일 키보드가 올라와도 가려지지 않도록 점수 바로 아래에 배치 -->
+            <div class="register-card">
+                <label class="board-label register-label" for="input-nickname">내 점수 등록하기</label>
+                <div class="board-input-row">
+                    <input id="input-nickname" class="board-input" type="text" maxlength="10"
+                           placeholder="닉네임 (예: 엄마)" autocomplete="off" spellcheck="false" enterkeyhint="done">
+                    <button id="btn-register" class="btn-comic board-submit">내 점수 등록</button>
+                </div>
+                <div id="nickname-chips" class="nickname-chips">
+                    <button type="button" class="chip" data-nick="엄마">엄마</button>
+                    <button type="button" class="chip" data-nick="아빠">아빠</button>
+                    <button type="button" class="chip" data-nick="수민">수민</button>
+                    <button type="button" class="chip" data-nick="찬호">찬호</button>
+                    <button type="button" class="chip" data-nick="태한">태한</button>
+                </div>
+                <p id="register-status" class="board-status"></p>
+            </div>
+
             <!-- 실시간 순위표: 게임이 끝나면 자동으로 열립니다 -->
             <div class="board-card">
                 <div class="board-head">
@@ -873,22 +937,6 @@
                     <li class="board-empty">순위표를 불러오는 중…</li>
                 </ol>
                 <p id="board-status" class="board-status"></p>
-
-                <div class="board-register">
-                    <label class="board-label" for="input-nickname">내 점수 등록하기</label>
-                    <div class="board-input-row">
-                        <input id="input-nickname" class="board-input" type="text" maxlength="10"
-                               placeholder="닉네임 (예: 엄마)" autocomplete="off" spellcheck="false">
-                        <button id="btn-register" class="btn-comic board-submit">내 점수 등록</button>
-                    </div>
-                    <div id="nickname-chips" class="nickname-chips">
-                        <button type="button" class="chip" data-nick="엄마">엄마</button>
-                        <button type="button" class="chip" data-nick="아빠">아빠</button>
-                        <button type="button" class="chip" data-nick="수민">수민</button>
-                        <button type="button" class="chip" data-nick="찬호">찬호</button>
-                        <button type="button" class="chip" data-nick="태한">태한</button>
-                    </div>
-                </div>
             </div>
 
             <button id="btn-restart" class="btn-comic btn-start-main">다시 도전하기!</button>
@@ -1163,6 +1211,9 @@ class GimbapCleanupGame {
         this.canvas = document.getElementById('gameCanvas');
         this.ctx = this.canvas.getContext('2d');
         this.wrapper = document.getElementById('game-wrapper');
+        this.hudEl = document.getElementById('hud');
+        this.brotherMaxH = CUSTOM_ASSETS.layout.brotherMaxHeight;
+        this.brothersY = GAME_CONFIG.BROTHERS_Y;
 
         this.hudScore = document.getElementById('hud-score');
         this.hudTime = document.getElementById('hud-time');
@@ -1261,6 +1312,21 @@ class GimbapCleanupGame {
         this.mom.width = Math.max(78, Math.min(114, this.width * GAME_CONFIG.BASKET_WIDTH_RATIO));
         this.mom.y = this.height - GAME_CONFIG.MOM_Y_OFFSET;
         this.mom.x = Math.max(this.mom.width / 2, Math.min(this.width - this.mom.width / 2, this.mom.x || this.width / 2));
+
+        this.layoutScene();
+    }
+
+    /**
+     * 화면 높이에 맞춰 삼형제·2층 난간 높이를 잡습니다.
+     * 휴대폰 플레이 화면처럼 세로가 짧아도 삼형제가 위쪽에서 여유 있게 던지는
+     * 구도가 유지되도록, 캐릭터 크기와 난간 높이를 함께 화면에 맞춰 조정합니다.
+     */
+    layoutScene() {
+        const hudH = this.hudEl ? this.hudEl.getBoundingClientRect().height : 64;
+        // 화면이 짧을수록 삼형제를 조금 작게 그려서 난간을 더 위로 올립니다.
+        this.brotherMaxH = Math.round(Math.max(56, Math.min(92, this.height * 0.14)));
+        // 머리 끝이 HUD 바로 아래에 오도록 (그림은 난간 위에 발을 딛고 섬)
+        this.brothersY = Math.round(hudH + 2 + this.brotherMaxH - 24);
     }
 
     bindEvents() {
@@ -1508,7 +1574,7 @@ class GimbapCleanupGame {
         const type = this.pickRandomItemType();
         const hand = this.getThrowHand(thrower);
         const startX = hand.x;
-        const startY = hand.y;
+        const startY = hand.y - 4;
 
         const baseSpeed = 215 + diff * 195;
         const vy = baseSpeed * type.speedMult * (0.94 + Math.random() * 0.14);
@@ -1722,10 +1788,11 @@ class GimbapCleanupGame {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
         for (let x = 0; x < w; x += 36) ctx.fillRect(x, 0, 18, floorY);
 
+        const railY = this.brothersY + 26;
         const winW = Math.min(150, w * 0.36);
         const winH = 110;
         const winX = w * 0.12;
-        const winY = 175;
+        const winY = Math.round(railY + 18);
         ctx.fillStyle = '#bae6fd';
         ctx.strokeStyle = '#78350f';
         ctx.lineWidth = 5;
@@ -1749,7 +1816,7 @@ class GimbapCleanupGame {
         ctx.stroke();
 
         const frameX = w * 0.68;
-        const frameY = 190;
+        const frameY = Math.round(railY + 32);
         ctx.fillStyle = '#fffbeb';
         ctx.strokeStyle = '#92400e';
         ctx.lineWidth = 4;
@@ -1785,22 +1852,22 @@ class GimbapCleanupGame {
         const direction = bro.id === 2 ? -1 : 1;
         const img = AssetLoader.get(bro.assetKey);
         const maxW = Math.min(CUSTOM_ASSETS.layout.brotherMaxWidth, this.width * 0.25);
-        const scale = img ? Math.min(maxW / img.width, CUSTOM_ASSETS.layout.brotherMaxHeight / img.height) : 1;
+        const scale = img ? Math.min(maxW / img.width, this.brotherMaxH / img.height) : 1;
         const dw = img ? img.width * scale : 32;
         const dh = img ? img.height * scale : 55;
-        return {x: bro.xRatio * this.width + direction * (dw * 0.40 + 9), y: GAME_CONFIG.BROTHERS_Y + 24 - dh * 0.30};
+        return {x: bro.xRatio * this.width + direction * (dw * 0.40 + 9), y: this.brothersY + 24 - dh * 0.30};
     }
 
     drawBrothersAndRailing(ctx) {
         const w = this.width;
-        const railY = GAME_CONFIG.BROTHERS_Y + 26;
+        const railY = this.brothersY + 26;
 
         ctx.fillStyle = '#78350f';
         ctx.fillRect(0, 0, w, railY);
 
         this.brothers.forEach((bro) => {
             const bx = bro.xRatio * w;
-            const by = GAME_CONFIG.BROTHERS_Y - Math.sin(bro.throwAnim * Math.PI) * 8;
+            const by = this.brothersY - Math.sin(bro.throwAnim * Math.PI) * 8;
 
             ctx.save();
             ctx.translate(bx, by);
@@ -1817,7 +1884,7 @@ class GimbapCleanupGame {
                     0,
                     24, // 난간 위 기준 발/하단 정렬
                     Math.min(CUSTOM_ASSETS.layout.brotherMaxWidth, w * 0.25),
-                    CUSTOM_ASSETS.layout.brotherMaxHeight,
+                    this.brotherMaxH,
                     0.5,
                     1.0
                 );
@@ -2220,7 +2287,7 @@ const SCOREBOARD = {
             btn.disabled = false;
             btn.textContent = '내 점수 등록';
         }
-        const status = document.getElementById('board-status');
+        const status = document.getElementById('register-status');
         if (status) status.textContent = '';
     },
 
@@ -2255,7 +2322,7 @@ const SCOREBOARD = {
     async submit(score) {
         const input = document.getElementById('input-nickname');
         const btn = document.getElementById('btn-register');
-        const status = document.getElementById('board-status');
+        const status = document.getElementById('register-status');
         const name = (input ? input.value : '').trim().replace(/\s+/g, ' ');
 
         if (!name) {
@@ -2340,6 +2407,41 @@ const SCOREBOARD = {
                 if (!this.registered) this.submit(window.gimbapGame ? window.gimbapGame.score : 0);
             }
         });
+
+        // 모바일 가상 키보드가 올라와도 닉네임 입력창·등록 버튼이 가려지지 않도록
+        // '내 점수 등록' 카드를 보이는 화면 가운데로 부드럽게 올려 줍니다.
+        function revealRegisterCard() {
+            const overlay = document.getElementById('overlay-gameover');
+            const card = document.querySelector('#overlay-gameover .register-card');
+            if (!overlay || !card || overlay.classList.contains('hidden')) return;
+
+            const vv = window.visualViewport;
+            const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+            const rect = card.getBoundingClientRect();
+            const delta = (rect.top + rect.height / 2) - (visibleBottom / 2);
+            if (Math.abs(delta) < 6) return;
+
+            if (typeof overlay.scrollBy === 'function') {
+                overlay.scrollBy({ top: delta, behavior: 'smooth' });
+            } else {
+                overlay.scrollTop += delta;
+            }
+        }
+
+        input?.addEventListener('focus', () => {
+            // 키보드가 올라와 보이는 영역이 줄어든 뒤에 위치를 다시 맞춥니다.
+            window.setTimeout(revealRegisterCard, 150);
+            window.setTimeout(revealRegisterCard, 420);
+        });
+
+        if (window.visualViewport) {
+            let vvTimer = null;
+            window.visualViewport.addEventListener('resize', () => {
+                if (document.activeElement !== input) return;
+                window.clearTimeout(vvTimer);
+                vvTimer = window.setTimeout(revealRegisterCard, 120);
+            });
+        }
 
         document.querySelectorAll('#nickname-chips .chip').forEach((chip) => {
             chip.addEventListener('click', () => {

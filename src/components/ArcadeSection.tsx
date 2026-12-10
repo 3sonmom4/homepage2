@@ -277,8 +277,8 @@ export default function ArcadeSection() {
             aria-label={`${activeGame.title} 플레이 화면`}
             className="fixed inset-0 z-[100] flex flex-col bg-[#181310]/95 backdrop-blur-sm"
           >
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#3d3128] px-4 py-3">
-            <p className="truncate font-[family-name:var(--font-display)] text-sm text-[#f2c46a] sm:text-base">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#3d3128] px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+            <p className="truncate font-[family-name:var(--font-display)] text-[13px] text-[#f2c46a] sm:text-base">
               🕹️ {activeGame.title}
             </p>
 
@@ -315,10 +315,10 @@ export default function ArcadeSection() {
             </div>
           </div>
 
-          <div className="flex min-h-0 flex-1 items-stretch justify-center px-2 py-2 sm:px-4 sm:py-4">
+          <div className="flex min-h-0 flex-1 items-stretch justify-center px-1.5 py-1.5 sm:px-4 sm:py-4">
             <div
               ref={playerRef}
-              className="relative h-full w-full max-w-[430px] overflow-hidden rounded-2xl border-[5px] border-[#14110e] bg-[#2c2520]"
+              className="relative h-full w-full max-w-[430px] overflow-hidden rounded-xl border-[4px] border-[#14110e] bg-[#2c2520] sm:rounded-2xl sm:border-[5px]"
             >
               {isFrameLoading && (
                 <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#2c2520] text-[#d9c6a4]">
@@ -340,9 +340,11 @@ export default function ArcadeSection() {
             </div>
           </div>
 
-          <p className="shrink-0 px-4 pb-3 text-center text-[11px] leading-relaxed text-[#b9a684]">
-            PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다.
-            게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.
+          <p className="shrink-0 px-3 pb-2 text-center text-[10px] leading-snug text-[#b9a684] sm:pb-3 sm:text-[11px]">
+            <span className="sm:hidden">📱 게임 화면을 누른 채 좌우로 드래그!</span>
+            <span className="hidden sm:inline">
+              PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다. 게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.
+            </span>
           </p>
           </div>,
           document.body,

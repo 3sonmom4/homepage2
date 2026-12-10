@@ -238,7 +238,9 @@
                 radial-gradient(120% 85% at 50% 0%, rgba(255, 253, 246, 0.97) 0%, rgba(255, 246, 219, 0.95) 45%, rgba(255, 232, 185, 0.95) 100%);
             -webkit-backdrop-filter: blur(7px) saturate(115%);
             backdrop-filter: blur(7px) saturate(115%);
+            /* 내용이 화면보다 짧으면 가운데, 길면 위에서부터(잘리지 않게) 시작 */
             justify-content: flex-start;
+            justify-content: safe center;
             gap: 6px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;

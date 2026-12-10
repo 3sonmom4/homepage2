@@ -113,10 +113,15 @@ export default function App() {
   const [volume, setVolume] = useState(0.8);
   const [isMuted, setIsMuted] = useState(false);
 
-  // 바로가기 주소(?section=coloring 같은 쿼리)로 들어와도 해당 방으로 이동합니다.
+  // 바로가기 주소(?section=coloring, #coloring-book)로 들어와도 해당 방으로 이동합니다.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const raw = (params.get('section') ?? '').trim().toLowerCase();
+    const raw = (
+      params.get('section') ??
+      window.location.hash.replace('#', '')
+    )
+      .trim()
+      .toLowerCase();
     if (!raw) {
       return;
     }
@@ -129,7 +134,7 @@ export default function App() {
       return;
     }
     window.requestAnimationFrame(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ block: 'start' });
     });
   }, []);
 

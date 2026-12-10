@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ARCADE_GAMES,
   ARCADE_SECTION,
@@ -264,13 +265,14 @@ export default function ArcadeSection() {
       </section>
 
       {/* 전용 플레이 화면: 설치 없이 게임을 화면 가득 띄웁니다. */}
-      {activeGame && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeGame.title} 플레이 화면`}
-          className="fixed inset-0 z-50 flex flex-col bg-[#181310]/95 backdrop-blur-sm"
-        >
+      {activeGame &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeGame.title} 플레이 화면`}
+            className="fixed inset-0 z-[100] flex flex-col bg-[#181310]/95 backdrop-blur-sm"
+          >
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#3d3128] px-4 py-3">
             <p className="truncate font-[family-name:var(--font-display)] text-sm text-[#f2c46a] sm:text-base">
               🕹️ {activeGame.title}
@@ -338,8 +340,9 @@ export default function ArcadeSection() {
             PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다.
             게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.
           </p>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

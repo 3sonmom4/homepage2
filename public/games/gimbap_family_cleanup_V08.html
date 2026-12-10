@@ -243,6 +243,16 @@
 
         /* 세로가 짧은 휴대폰에서도 시작 버튼이 한 화면에 보이도록 압축 */
         @media (max-height: 820px) {
+            #overlay-gameover .modal-card,
+            #overlay-board .modal-card { padding: 16px; }
+            .modal-title { font-size: 24px; }
+            .modal-sub { margin-bottom: 10px; font-size: 12px; }
+            .final-score-num { font-size: 38px; }
+            .score-box { padding: 10px; margin-bottom: 8px; }
+            .stats-row { padding: 7px; margin-bottom: 10px; }
+            .board-card { padding: 8px; margin-bottom: 10px; }
+            .board-list { max-height: 148px; }
+            .btn-start-main { padding: 11px; font-size: 20px; }
             .game-title { font-size: 30px; }
             .game-title span { font-size: 25px; }
             .game-desc { margin-top: 6px; padding: 6px 10px; font-size: 11px; }
@@ -538,6 +548,8 @@
         #overlay-gameover, #overlay-board {
             justify-content: flex-start;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
             padding: 14px;
         }
 

@@ -233,8 +233,34 @@
         #overlay-start {
             z-index: 40;
             background: rgba(69, 26, 3, 0.92);
-            justify-content: space-between;
+            justify-content: flex-start;
+            gap: 6px;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            padding: 12px 14px 14px;
+        }
+
+        /* 세로가 짧은 휴대폰에서도 시작 버튼이 한 화면에 보이도록 압축 */
+        @media (max-height: 820px) {
+            .game-title { font-size: 30px; }
+            .game-title span { font-size: 25px; }
+            .game-desc { margin-top: 6px; padding: 6px 10px; font-size: 11px; }
+            .guide-card { margin: 6px 0; padding: 9px; }
+            .guide-grid { gap: 4px; font-size: 10px; }
+            .guide-item { padding: 4px 5px; }
+            .guide-emoji { font-size: 14px; }
+            .guide-title { margin-bottom: 6px; padding-bottom: 4px; font-size: 13px; }
+            .start-footer { gap: 5px; }
+            .btn-start-main { padding: 11px; font-size: 20px; }
+        }
+
+        @media (max-height: 700px) {
+            .game-title { font-size: 26px; }
+            .game-title span { font-size: 21px; }
+            .guide-grid { font-size: 9px; }
+            .btn-start-main { padding: 9px; font-size: 18px; }
+            .highscore-banner { font-size: 13px; }
         }
 
         .badge-top {
@@ -501,13 +527,6 @@
         }
 
         /* ── 실시간 순위표 ───────────────────────────────────────────── */
-        .btn-board-open {
-            padding: 9px;
-            background: #fde68a;
-            color: var(--amber-950);
-            font-size: 15px;
-        }
-
         .start-top1 {
             font-size: 11px;
             font-weight: 700;
@@ -789,10 +808,10 @@
             <div class="font-comic highscore-banner">🏆 현재 최고 기록: <span id="start-highscore">0</span>점</div>
             <div id="start-top1" class="start-top1">순위표 불러오는 중…</div>
             <button id="btn-start" class="btn-comic btn-start-main">게임 시작하기!</button>
-            <button id="btn-open-board" class="btn-comic btn-board-open">🏆 실시간 가족 순위표</button>
             <div class="btn-secondary-row">
+                <button id="btn-open-board" class="btn-comic btn-backup">🏆 실시간 순위표</button>
                 <button id="btn-download-html" class="btn-comic btn-backup" title="현재 V08 게임을 단일 HTML 파일로 내 컴퓨터에 저장합니다">
-                    💾 V08 게임 파일(.html) 백업 저장
+                    💾 V08 파일 저장
                 </button>
             </div>
         </div>

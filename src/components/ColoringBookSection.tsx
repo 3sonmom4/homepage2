@@ -176,7 +176,7 @@ export default function ColoringBookSection() {
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
           {/* 표지 */}
-          <div>
+          <div className="lg:flex lg:flex-col">
             <figure className="relative overflow-hidden rounded-2xl border-2 border-[#cbb894] bg-[#fffdf8] shadow-[0_14px_30px_-18px_rgba(92,63,43,0.35)]">
               <img
                 src={content.coverImageUrl}
@@ -193,7 +193,7 @@ export default function ColoringBookSection() {
               김밥 패밀리와 떠나는 세계여행 표지
             </p>
 
-            <div className="mt-4 rounded-xl border border-[#dbe7dd] bg-[#f7faf7] p-3.5">
+            <div className="mt-4 rounded-xl border border-[#dbe7dd] bg-[#f7faf7] p-3.5 lg:mt-auto">
               <p className="flex items-center gap-1.5 text-xs font-semibold text-[#3f5234]">
                 <Printer
                   className="h-4 w-4 shrink-0 text-[#4a5e3d]"

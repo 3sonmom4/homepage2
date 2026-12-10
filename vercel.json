@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/coloring/01_australia_coloring_book.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"01_australia_coloring_book.pdf\"; filename*=UTF-8''01_%ED%98%B8%EC%A3%BC_%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89_%EC%BB%AC%EB%9F%AC%EB%A7%81%EB%B6%81.pdf"
+        }
+      ]
+    }
+  ]
+}

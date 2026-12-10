@@ -31,6 +31,17 @@ function formatTimeLimit(timeLimit: number): string {
   return timeLimit > 0 ? `제한시간 ${timeLimit}초` : '시간 제한 없음';
 }
 
+/**
+ * 게임 HTML을 새로 배포할 때마다 이 값을 올립니다.
+ * 휴대폰 브라우저에 남은 옛 게임 화면(캐시) 대신 새 파일을 불러오게 하는 표시입니다.
+ */
+const GAME_ASSET_VERSION = '20261210-v08b';
+
+function withCacheBust(path: string): string {
+  const separator = path.includes('?') ? '&' : '?';
+  return `${path}${separator}v=${GAME_ASSET_VERSION}`;
+}
+
 export default function ArcadeSection() {
   const [activeGameId, setActiveGameId] = useState<string | null>(null);
   const [isFrameLoading, setIsFrameLoading] = useState(true);
@@ -284,7 +295,7 @@ export default function ArcadeSection() {
 
             <div className="flex shrink-0 items-center gap-1.5">
               <a
-                href={activeGame.path}
+                href={withCacheBust(activeGame.path)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${activeGame.title} 새 창에서 크게 열기`}
@@ -331,7 +342,7 @@ export default function ArcadeSection() {
 
               <iframe
                 ref={frameRef}
-                src={activeGame.path}
+                src={withCacheBust(activeGame.path)}
                 title={`${activeGame.title} 게임`}
                 onLoad={() => setIsFrameLoading(false)}
                 allow="autoplay; fullscreen"

@@ -424,11 +424,6 @@
             gap: 6px;
         }
 
-        .highscore-banner {
-            color: #92400e;
-            font-size: 15px;
-        }
-
         /* 일시정지 & 게임종료·순위표 모달: 시작 화면과 같은 산뜻한 톤 */
         #overlay-pause, #overlay-gameover, #overlay-board {
             z-index: 40;
@@ -530,12 +525,22 @@
             justify-content: space-around;
         }
 
-        /* ── 실시간 순위표 ───────────────────────────────────────────── */
+        /* ── 울트라 슈퍼 파워짱!! 순위표 ─────────────────────────────── */
+        /* 시작 화면에는 '지금 1위' 한 줄만 남깁니다. */
         .start-top1 {
-            font-size: 11px;
-            font-weight: 700;
+            align-self: center;
+            max-width: 100%;
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 2px solid rgba(217, 119, 6, 0.35);
+            font-size: 13px;
+            font-weight: 800;
             color: #a16207;
             text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             min-height: 14px;
         }
 
@@ -735,29 +740,6 @@
             opacity: 0.6;
         }
 
-        .nickname-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .chip {
-            padding: 4px 9px;
-            font-family: var(--font-main);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--amber-800);
-            background: #fff7ed;
-            border: 2px solid var(--amber-500);
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        .chip:active {
-            background: var(--amber-200);
-        }
-
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(-1deg); }
             50% { transform: translateY(-6px) rotate(1deg); }
@@ -774,8 +756,7 @@
             .game-title { font-size: 27px; }
             .game-title span { font-size: 22px; }
             .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 11px; line-height: 1.4; }
-            .highscore-banner { font-size: 13px; }
-            .start-top1 { font-size: 10px; }
+            .start-top1 { font-size: 11.5px; }
             .start-footer { gap: 5px; }
             .btn-start-main { padding: 10px; font-size: 19px; }
             .btn-secondary-row { margin-top: 5px; }
@@ -806,8 +787,7 @@
             .game-title { font-size: 25px; }
             .game-title span { font-size: 20px; }
             .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 10.5px; line-height: 1.42; }
-            .highscore-banner { font-size: 12.5px; }
-            .start-top1 { font-size: 10px; }
+            .start-top1 { font-size: 11px; }
             .btn-start-main { padding: 9px; font-size: 18px; }
             .btn-secondary-row { margin-top: 5px; }
             #overlay-start .guide-card { margin: 5px 0 7px; padding: 9px; }
@@ -858,7 +838,7 @@
     <!-- 시작 화면 오버레이 -->
     <div id="overlay-start" class="overlay">
         <div style="margin-top: 2px;">
-            <span class="badge-top">V08 · 실시간 가족 순위표</span>
+            <span class="badge-top">V08 · 울트라 슈퍼 파워짱!!</span>
             <h1 class="font-comic game-title">
                 김밥 패밀리
                 <span>방 좀 치워라!</span>
@@ -871,11 +851,10 @@
 
         <!-- 시작 버튼을 위쪽에: 어떤 휴대폰에서도 스크롤 없이 바로 보이도록 -->
         <div class="start-footer">
-            <div class="font-comic highscore-banner">🏆 현재 최고 기록: <span id="start-highscore">0</span>점</div>
             <div id="start-top1" class="start-top1">순위표 불러오는 중…</div>
             <button id="btn-start" class="btn-comic btn-start-main">게임 시작하기!</button>
             <div class="btn-secondary-row">
-                <button id="btn-open-board" class="btn-comic btn-backup">🏆 실시간 순위표</button>
+                <button id="btn-open-board" class="btn-comic btn-backup">🏆 울트라 슈퍼 파워짱!! 순위표</button>
                 <button id="btn-download-html" class="btn-comic btn-backup btn-backup-save" title="현재 V08 게임을 단일 HTML 파일로 내 컴퓨터에 저장합니다">
                     💾 V08 저장
                 </button>
@@ -941,23 +920,16 @@
                 <label class="board-label register-label" for="input-nickname">내 점수 등록하기</label>
                 <div class="board-input-row">
                     <input id="input-nickname" class="board-input" type="text" maxlength="10"
-                           placeholder="닉네임 (예: 엄마)" autocomplete="off" spellcheck="false" enterkeyhint="done">
+                           placeholder="닉네임 입력 (최대 10자)" autocomplete="off" spellcheck="false" enterkeyhint="done">
                     <button id="btn-register" class="btn-comic board-submit">내 점수 등록</button>
-                </div>
-                <div id="nickname-chips" class="nickname-chips">
-                    <button type="button" class="chip" data-nick="엄마">엄마</button>
-                    <button type="button" class="chip" data-nick="아빠">아빠</button>
-                    <button type="button" class="chip" data-nick="첫째">첫째</button>
-                    <button type="button" class="chip" data-nick="둘째">둘째</button>
-                    <button type="button" class="chip" data-nick="막내">막내</button>
                 </div>
                 <p id="register-status" class="board-status"></p>
             </div>
 
-            <!-- 실시간 순위표: 게임이 끝나면 자동으로 열립니다 -->
+            <!-- 울트라 슈퍼 파워짱!! 순위표: 게임이 끝나면 자동으로 열립니다 -->
             <div class="board-card">
                 <div class="board-head">
-                    <h3 class="font-comic board-title">🏆 실시간 순위표 TOP 10</h3>
+                    <h3 class="font-comic board-title">🏆 울트라 슈퍼 파워짱!! 순위표 TOP 10</h3>
                     <button id="btn-board-refresh" class="board-refresh" title="순위표 새로고침" aria-label="순위표 새로고침">↻</button>
                 </div>
                 <ol id="board-list" class="board-list">
@@ -974,7 +946,7 @@
     <div id="overlay-board" class="overlay hidden">
         <div class="modal-card">
             <div class="board-head">
-                <h2 class="font-comic modal-title">🏆 실시간 가족 순위표</h2>
+                <h2 class="font-comic modal-title">🏆 울트라 슈퍼 파워짱!! 순위표</h2>
                 <button id="btn-board-close" class="board-refresh" title="닫기" aria-label="순위표 닫기">✕</button>
             </div>
             <p class="modal-sub">게임이 끝나면 점수가 자동으로 여기에 쌓입니다.</p>
@@ -1245,7 +1217,6 @@ class GimbapCleanupGame {
         this.hudScore = document.getElementById('hud-score');
         this.hudTime = document.getElementById('hud-time');
         this.hudHighscore = document.getElementById('hud-highscore');
-        this.startHighscore = document.getElementById('start-highscore');
 
         this.overlayStart = document.getElementById('overlay-start');
         this.overlayCountdown = document.getElementById('overlay-countdown');
@@ -1323,7 +1294,6 @@ class GimbapCleanupGame {
 
     updateHighScoreUI() {
         this.hudHighscore.textContent = this.highScore.toLocaleString();
-        this.startHighscore.textContent = this.highScore.toLocaleString();
     }
 
     resize() {
@@ -1574,7 +1544,7 @@ class GimbapCleanupGame {
 
         this.overlayGameover.classList.remove('hidden');
 
-        // 게임이 끝나면 실시간 순위표를 자동으로 불러와 보여 줍니다.
+        // 게임이 끝나면 울트라 슈퍼 파워짱!! 순위표를 자동으로 불러와 보여 줍니다.
         SCOREBOARD.showGameOver(this.score);
     }
 
@@ -2201,7 +2171,7 @@ class GimbapCleanupGame {
 
 /**
  * ============================================================================
- * 6. 실시간 가족 순위표 (아지트 서버 /api/scores 연동)
+ * 6. 울트라 슈퍼 파워짱!! 순위표 (아지트 서버 /api/scores 연동)
  * ----------------------------------------------------------------------------
  * - 게임이 끝나면 TOP 10 순위표가 자동으로 열리고, 닉네임으로 점수를 등록합니다.
  * - 닉네임은 localStorage 에 기억해 두었다가 다음 판에 그대로 채워 줍니다.
@@ -2294,7 +2264,7 @@ const SCOREBOARD = {
             if (top1) {
                 top1.textContent = scores.length
                     ? `👑 지금 1위 ${scores[0].name} · ${Number(scores[0].score).toLocaleString()}점`
-                    : '👑 아직 순위표가 비었어요. 첫 기록의 주인공이 되어 보세요!';
+                    : '👑 첫 1위 주인공을 기다려요!';
             }
             return scores;
         } catch (err) {
@@ -2469,15 +2439,6 @@ const SCOREBOARD = {
                 vvTimer = window.setTimeout(revealRegisterCard, 120);
             });
         }
-
-        document.querySelectorAll('#nickname-chips .chip').forEach((chip) => {
-            chip.addEventListener('click', () => {
-                if (input) {
-                    input.value = chip.dataset.nick || chip.textContent.trim();
-                    input.focus();
-                }
-            });
-        });
 
         document.getElementById('btn-restart-pause')?.addEventListener('click', () => this.stopPolling());
         document.getElementById('btn-restart')?.addEventListener('click', () => this.stopPolling());

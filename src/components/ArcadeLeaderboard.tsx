@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 /**
  * 김밥 오락실 명예의 전당.
- * 《방 좀 치워라!》가 저장하는 실시간 순위표(/api/scores)를 읽어 TOP 5를 보여 줍니다.
+ * 《방 좀 치워라!》가 저장하는 울트라 슈퍼 파워짱!! 순위표(/api/scores)를 읽어 TOP 5를 보여 줍니다.
  * 점수 등록은 게임이 끝난 화면에서 닉네임으로 바로 할 수 있습니다.
  */
 
@@ -81,10 +81,10 @@ export default function ArcadeLeaderboard() {
           </span>
           <div>
             <h3 className="font-[family-name:var(--font-display)] text-xl text-[#fff3d6] sm:text-2xl">
-              실시간 가족 순위표
+              울트라 슈퍼 파워짱!! 순위표
             </h3>
             <p className="mt-0.5 text-xs text-[#d9c6a4]">
-              게임이 끝나면 자동으로 열리고, 닉네임으로 점수를 남길 수 있어요.
+              TOP 5 · 게임이 끝나면 자동으로 열리고, 닉네임으로 점수를 남길 수 있어요.
             </p>
           </div>
         </div>

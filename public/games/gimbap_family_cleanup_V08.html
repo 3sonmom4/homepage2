@@ -258,7 +258,8 @@
             padding: 4px 12px;
             border-radius: 999px;
             border: 2px solid var(--amber-950);
-            margin-bottom: 8px;
+            /* 제목 글자가 둥실둥실 움직여도 배지와 겹치지 않을 만큼만 띄웁니다 */
+            margin-bottom: 12px;
         }
 
         .game-title {
@@ -769,7 +770,7 @@
         @media (max-height: 820px) {
             /* 내용이 화면보다 짧으면 가운데, 넘치면 위에서부터(잘리지 않게) 시작합니다. */
             #overlay-start { padding: 10px 12px 12px; gap: 5px; justify-content: safe center; }
-            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 4px; }
+            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 12px; }
             .game-title { font-size: 27px; }
             .game-title span { font-size: 22px; }
             .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 11px; line-height: 1.4; }
@@ -801,7 +802,7 @@
 
         @media (max-height: 640px) {
             #overlay-start { padding: 8px 10px 10px; gap: 5px; }
-            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 4px; }
+            .badge-top { font-size: 10px; padding: 2px 9px; margin-bottom: 14px; }
             .game-title { font-size: 25px; }
             .game-title span { font-size: 20px; }
             .game-desc { margin-top: 5px; padding: 5px 9px; font-size: 10.5px; line-height: 1.42; }

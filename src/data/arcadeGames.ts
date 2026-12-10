@@ -65,16 +65,16 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: 'gimbap-family-cleanup',
     title: '방 좀 치워라!',
     description:
-      '사고뭉치 삼형제가 어지르는 물건을 엄마의 빨래바구니로 받아내세요. 작은 물건일수록 고득점, 엄마 휴대폰은 -100점!',
+      '사고뭉치 삼형제가 어지르는 물건을 엄마의 빨래바구니로 받아내세요. 작은 물건일수록 고득점, 엄마 휴대폰은 -100점! 게임이 끝나면 가족 순위표에 점수가 쌓입니다.',
     timeLimit: 30,
     controls: {
       pc: '← → 방향키 (A / D 도 가능)',
       mobile: '화면을 터치한 뒤 좌우로 드래그',
     },
-    path: '/games/gimbap_family_cleanup_V07.html',
+    path: '/games/gimbap_family_cleanup_V08.html',
     emoji: '🧺',
-    tags: ['가족 캐릭터', '받아내기', '한 판 30초'],
-    version: 'V07',
-    note: '아이들과 함께 만든 원본 그대로의 안정판입니다.',
+    tags: ['가족 캐릭터', '받아내기', '한 판 30초', '실시간 순위표'],
+    version: 'V08',
+    note: '게임이 끝나면 가족 실시간 순위표가 자동으로 뜹니다. 닉네임을 정해 점수를 남겨 보세요.',
   },
 ];

@@ -19,6 +19,7 @@ import {
   ARCADE_SECTION,
   type ArcadeGame,
 } from '../data/arcadeGames';
+import ArcadeLeaderboard from './ArcadeLeaderboard';
 
 /**
  * 김밥 오락실: 등록된 미니게임 목록을 카드로 보여 주고,
@@ -261,6 +262,9 @@ export default function ArcadeSection() {
               </article>
             ))}
           </div>
+
+          {/* 게임을 하지 않아도 순위를 볼 수 있는 명예의 전당 */}
+          <ArcadeLeaderboard />
         </div>
       </section>
 

@@ -46,7 +46,6 @@ const MENU_CARD_THEMES: Record<
     iconWrap: string;
     iconMotion: string;
     badgeText: string;
-    isDark?: boolean;
   }
 > = {
   manual: {
@@ -327,7 +326,9 @@ export default function App() {
                   <div className="relative z-10 flex items-center justify-between">
                     <span
                       className={`text-xs font-semibold tabular-nums ${
-                        theme.isDark ? 'text-[#f2c46a]' : 'text-[#7a5229]'
+                        menu.id === 'gimbap-arcade'
+                          ? 'text-[#a97b1f]'
+                          : 'text-[#7a5229]'
                       }`}
                     >
                       {menu.number} · {theme.badgeText}
@@ -348,17 +349,11 @@ export default function App() {
                   >
                     <div>
                       <h2
-                        className={`font-[family-name:var(--font-display)] text-2xl sm:text-[1.65rem] ${
-                          theme.isDark ? 'text-[#fff3d6]' : 'text-[#3f5234]'
-                        }`}
+                        className="font-[family-name:var(--font-display)] text-2xl text-[#3f5234] sm:text-[1.65rem]"
                       >
                         {menu.title}
                       </h2>
-                      <p
-                        className={`mt-1.5 text-sm leading-relaxed ${
-                          theme.isDark ? 'text-[#f0dfc0]' : 'text-[#5c3f2b]'
-                        }`}
-                      >
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#5c3f2b]">
                         {menu.subtitle}
                       </p>
                     </div>

@@ -116,7 +116,7 @@
     background-image: linear-gradient(#fef3c7, #fef3c7);
   }
 
-  [class~="bg-[#FFE8DC"] {
+  [class~="bg-[#FFE8DC]"] {
     background-image: linear-gradient(#ffe8dc, #ffe8dc);
   }
 

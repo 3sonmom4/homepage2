@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import ArcadeSection from './components/ArcadeSection';
 import ColoringBookSection from './components/ColoringBookSection';
 import PopArtStudioBackground from './components/PopArtStudioBackground';
+import VisitorStatsBadge from './components/VisitorStatsBadge';
 import {
   GIMBAP_THEATER_CONTENT,
   MENU_CARDS,
@@ -1067,6 +1068,8 @@ export default function App() {
               ),
             )}
           </div>
+
+          <VisitorStatsBadge />
         </footer>
       </main>
     </div>

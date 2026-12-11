@@ -17,6 +17,7 @@ import {
   coloringNumberLabel,
   type ColoringBookCountry,
 } from '../data/coloringBooks';
+import { trackColoringDownload } from '../lib/stats';
 
 const DOWNLOAD_BUTTON_CLASS =
   'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E1B4B] bg-[#047857] px-5 py-3 text-sm font-bold whitespace-nowrap text-white shadow-[3px_3px_0_#1E1B4B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#036B4E] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:w-auto';
@@ -102,6 +103,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
         <a
           href={country.pdfPath}
           download={country.downloadFileName}
+          onClick={() => trackColoringDownload(`${numberLabel}_${country.slug}`)}
           className={`${DOWNLOAD_BUTTON_CLASS} w-full`}
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden="true" />

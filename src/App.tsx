@@ -264,15 +264,11 @@ export default function App() {
           {/* 오른쪽 위 팝아트 햇살 (옐로우 방사형) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -right-24 h-64 w-64 rounded-full opacity-80 sm:-top-32 sm:-right-28 sm:h-80 sm:w-80"
+            className="pointer-events-none absolute -top-24 -right-24 h-60 w-60 rounded-full opacity-90 sm:-top-32 sm:-right-32 sm:h-80 sm:w-80"
             style={{
               background:
-                'repeating-conic-gradient(from 8deg, #FACC15 0deg 9deg, #FDE68A 9deg 18deg)',
+                'repeating-conic-gradient(from 0deg, #FACC15 0deg 10deg, #FDE68A 10deg 20deg)',
             }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-12 h-40 w-40 rounded-full bg-[#FFFDF7] sm:-top-20 sm:-right-16 sm:h-52 sm:w-52"
           />
 
           {/* 왼쪽 아래 핑크 사각 스티커 */}
@@ -591,11 +587,10 @@ export default function App() {
                   <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#1E1B4B] sm:text-2xl">
                     {ROMANTIC_FM_CONTENT.track.title}
                   </p>
+                  <p className="mt-0.5 text-[11px] font-bold text-[#5C6B72] tabular-nums sm:text-xs">
+                    {formatAudioTime(currentTime)} / {formatAudioTime(duration)}
+                  </p>
                 </div>
-
-                <span className="shrink-0 rounded-full border-2 border-[#1E1B4B] bg-[#FFF0F6] px-2.5 py-1 text-[11px] font-bold text-[#1E1B4B] tabular-nums sm:text-xs">
-                  {formatAudioTime(currentTime)} / {formatAudioTime(duration)}
-                </span>
               </div>
 
               <div className="mt-4">

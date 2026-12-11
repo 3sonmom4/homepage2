@@ -164,7 +164,7 @@ export default function ArcadeSection() {
         className="mt-12 scroll-mt-24"
       >
         <div className="overflow-hidden rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#FFFBEB] p-5 text-[#1E1B4B] shadow-[7px_7px_0_#FF5A1F] sm:p-9">
-          <div className="flex flex-col gap-4 border-b-[2.5px] border-[#1E1B4B]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="relative flex flex-col gap-4 border-b-[2.5px] border-[#1E1B4B]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="inline-flex items-center rounded-full border-2 border-[#1E1B4B] bg-[#FACC15] px-2.5 py-1 text-[11px] font-bold text-[#1E1B4B] tabular-nums sm:text-xs">
                 {ARCADE_SECTION.number} · 미니게임 놀이터
@@ -182,7 +182,7 @@ export default function ArcadeSection() {
 
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#1E1B4B] bg-[#FACC15] text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B]"
+              className="absolute top-0 right-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#1E1B4B] bg-[#FACC15] text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B] sm:static sm:h-12 sm:w-12"
             >
               <Gamepad2 className="h-6 w-6" />
             </div>

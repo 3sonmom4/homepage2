@@ -129,8 +129,10 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
 export default function ColoringBookSection() {
   const { totalCountries, ...content } = COLORING_BOOK_CONTENT;
   const slots = buildColoringSlots(totalCountries);
+  // 가장 최근에 올린 나라(번호가 큰 쪽)가 맨 위에 오도록 내림차순으로 늘어놓습니다.
+  // 새 나라를 데이터에 추가하면 자동으로 맨 위에 쌓입니다.
   const countries = [...COLORING_BOOK_COUNTRIES].sort(
-    (a, b) => a.number - b.number,
+    (a, b) => b.number - a.number,
   );
   const publishedCount = slots.filter((slot) => slot.country).length;
 
@@ -211,7 +213,7 @@ export default function ColoringBookSection() {
             </div>
           </div>
 
-          {/* 나라 카드 (데이터에 항목을 더하면 번호순으로 자동으로 쌓입니다) */}
+          {/* 나라 카드 (데이터에 항목을 더하면 최신호가 맨 위에 자동으로 쌓입니다) */}
           <div>
             {countries.map((country) => (
               <CountryCard key={country.slug} country={country} />

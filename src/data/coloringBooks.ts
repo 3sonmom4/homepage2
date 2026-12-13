@@ -12,7 +12,8 @@
  *   2) 미리보기 그림도 같은 폴더에 넣습니다.
  *        예) public/coloring/02_brazil_page1_preview.webp
  *   3) 아래 COLORING_BOOK_COUNTRIES 배열에 항목 하나를 추가합니다.
- *      (number 순서대로 자동 정렬되고, 카드와 여행 지도가 저절로 늘어납니다.)
+ *      (번호가 큰 최신호가 카드 목록 맨 위에 오도록 내림차순으로 늘어놓습니다.
+ *       카드와 여행 지도는 저절로 늘어나고, 여행 지도는 01번부터 차례대로 채워집니다.)
  *
  *   downloadFileName 에 한글 파일명을 적으면, 버튼을 눌렀을 때
  *   `02_브라질_세계여행_컬러링북.pdf` 처럼 한글 이름으로 저장됩니다.
@@ -83,7 +84,8 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
 
 /**
  * 공개된 나라 목록입니다. 여기에 항목을 추가하면 카드가 자동으로 생깁니다.
- * (number 순서대로 정렬되며, 비어 있는 번호는 '준비 중'으로 표시됩니다.)
+ * (카드 목록은 최신호가 위에 오도록 번호 내림차순으로 보이고,
+ *  여행 지도는 01번부터 오름차순으로 채워지며 비어 있는 번호는 '준비 중'으로 표시됩니다.)
  */
 export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
   {

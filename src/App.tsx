@@ -1043,11 +1043,11 @@ export default function App() {
           </div>
         </section>
 
+        {/* 섹션 05: 김밥 오락실 (미니게임 놀이터) — 놀 거리를 먼저 보여 주려고 자료실보다 위에 둡니다 */}
+        <ArcadeSection />
+
         {/* 섹션 04: 김밥 패밀리와 떠나는 세계여행 (무료 컬러링북 자료실) */}
         <ColoringBookSection />
-
-        {/* 섹션 05: 김밥 오락실 (미니게임 놀이터) */}
-        <ArcadeSection />
 
         {/* 하단 문구: 잉크색 팝아트 간판 */}
         <footer className="mt-12 rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#1E1B4B] px-6 py-9 text-center shadow-[7px_7px_0_#FACC15] sm:mt-14 sm:px-10 sm:py-10">

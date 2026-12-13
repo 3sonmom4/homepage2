@@ -145,9 +145,38 @@ export default function App() {
     if (!target) {
       return;
     }
-    window.requestAnimationFrame(() => {
-      target.scrollIntoView({ block: 'start' });
-    });
+
+    let cancelledByUser = false;
+    const align = () => {
+      if (!cancelledByUser) {
+        target.scrollIntoView({ block: 'start' });
+      }
+    };
+    const stopOnUserScroll = () => {
+      cancelledByUser = true;
+    };
+
+    // 위쪽 코너(오락실 순위표·미리보기 그림)가 늦게 채워지면 아래 코너가 밀려서
+    // 처음 맞춘 자리가 어긋납니다. 화면이 자리를 잡은 뒤 한 번 더 맞춰 줍니다.
+    // (들어오자마자 손으로 화면을 움직이면 더 이상 건드리지 않습니다.)
+    window.requestAnimationFrame(align);
+    const alignTimers = [250, 900, 2000].map((delay) =>
+      window.setTimeout(align, delay),
+    );
+
+    window.addEventListener('wheel', stopOnUserScroll, { passive: true });
+    window.addEventListener('touchmove', stopOnUserScroll, { passive: true });
+    window.addEventListener('keydown', stopOnUserScroll);
+    window.addEventListener('load', align);
+
+    return () => {
+      cancelledByUser = true;
+      alignTimers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener('wheel', stopOnUserScroll);
+      window.removeEventListener('touchmove', stopOnUserScroll);
+      window.removeEventListener('keydown', stopOnUserScroll);
+      window.removeEventListener('load', align);
+    };
   }, []);
 
   async function handleTogglePlayPause() {

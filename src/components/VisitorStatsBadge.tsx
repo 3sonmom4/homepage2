@@ -34,7 +34,7 @@ export default function VisitorStatsBadge() {
 
   const today = numberFormat.format(stats.todayVisits);
   const total = numberFormat.format(stats.totalVisits);
-  const downloads = numberFormat.format(stats.coloringDownloads);
+  const downloads = numberFormat.format(stats.coloringDownloadsTotal);
 
   return (
     <div className="mt-5 flex flex-col items-center gap-1.5">
@@ -55,7 +55,7 @@ export default function VisitorStatsBadge() {
         </span>
       </p>
       <p className="text-[10px] leading-relaxed text-[#FFFDF7]/45 tabular-nums">
-        호주 1호 컬러링북 내려받기 {downloads}번
+        컬러링북 내려받기 {downloads}번
       </p>
     </div>
   );

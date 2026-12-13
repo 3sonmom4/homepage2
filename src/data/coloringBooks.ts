@@ -44,6 +44,8 @@ export interface ColoringBookCountry {
   pdfPath: string;
   /** 다운로드 버튼을 눌렀을 때 저장되는 파일 이름 */
   downloadFileName: string;
+  /** 카드 하단에 붙는 PDF 용량 안내 (예: '약 1.4MB') */
+  pdfSizeLabel?: string;
   /** 1쪽 · 2쪽 미리보기 */
   previews: ColoringBookPagePreview[];
 }
@@ -76,7 +78,7 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
   coverImageAlt:
     '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
   printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
-  upcomingNote: '02 ~ 24 · 다음 여행지 준비 중',
+  upcomingNote: '03 ~ 24 · 다음 여행지 준비 중',
 };
 
 /**
@@ -98,6 +100,7 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
     ],
     pdfPath: '/coloring/01_australia_coloring_book.pdf',
     downloadFileName: '01_호주_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.4MB',
     previews: [
       {
         label: '1쪽 · 보물찾기',
@@ -108,6 +111,34 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
         label: '2쪽 · 색칠공부',
         imageUrl: '/coloring/01_australia_page2_preview.webp',
         alt: '호주 색칠공부 2쪽. 오페라하우스와 하버브리지, 코알라와 캥거루 흑백 도안',
+      },
+    ],
+  },
+  {
+    number: 2,
+    slug: 'japan',
+    nameKo: '일본',
+    nameEn: 'JAPAN',
+    subtitle: '일본의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '눈 덮인 일본에서 가장 높은 산의 이름은?',
+      '빨간색과 흰색으로 이루어진 유명한 탑의 이름은?',
+      '봄에 분홍빛으로 피어나는 꽃의 이름은?',
+      '일본에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    pdfPath: '/coloring/02_japan_coloring_book.pdf',
+    downloadFileName: '02_일본_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.2MB',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/02_japan_page1_preview.webp',
+        alt: '일본 보물찾기 1쪽. 후지산과 도쿄타워, 벚꽃과 일본 국기 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/02_japan_page2_preview.webp',
+        alt: '일본 색칠공부 2쪽. 후지산과 도쿄타워, 벚꽃과 일본 국기 흑백 도안',
       },
     ],
   },

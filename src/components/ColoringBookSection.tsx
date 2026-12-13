@@ -119,7 +119,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
           <span>새 창에서 열기</span>
         </a>
         <span className="text-[11px] leading-relaxed text-[#5C6B72]">
-          PDF · A4 2쪽 · 약 1.4MB
+          PDF · A4 2쪽{country.pdfSizeLabel ? ` · ${country.pdfSizeLabel}` : ''}
         </span>
       </div>
     </article>

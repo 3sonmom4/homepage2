@@ -4,6 +4,7 @@
  */
 
 import {
+  AudioLines,
   BookOpenText,
   Clapperboard,
   Disc3,
@@ -125,6 +126,30 @@ export default function App() {
   const [volume, setVolume] = useState(0.8);
   const [isMuted, setIsMuted] = useState(false);
 
+  // 낭만 FM 플레이리스트: 첫 번째 곡이 기본 선택됩니다.
+  const fmTracks = ROMANTIC_FM_CONTENT.tracks;
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const safeTrackIndex = Math.min(currentTrackIndex, fmTracks.length - 1);
+  const currentTrack = fmTracks[safeTrackIndex];
+  // 트랙을 바꿨을 때 새 곡을 바로 이어서 재생할지 여부
+  const pendingAutoplayRef = useRef(false);
+
+  useEffect(() => {
+    if (!pendingAutoplayRef.current) {
+      return;
+    }
+    pendingAutoplayRef.current = false;
+    const audio = audioRef.current;
+    if (!audio) {
+      return;
+    }
+    audio.volume = volume;
+    audio.muted = isMuted;
+    void audio.play().catch(() => setIsPlaying(false));
+    // 트랙이 바뀐 순간에만 새 곡을 자동으로 이어 재생합니다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [safeTrackIndex]);
+
   // 바로가기 주소(?section=coloring, #coloring-book)로 들어와도 해당 방으로 이동합니다.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -195,6 +220,36 @@ export default function App() {
     } catch {
       setIsPlaying(false);
     }
+  }
+
+  function handleSelectTrack(index: number) {
+    if (index === safeTrackIndex) {
+      // 지금 선택된 곡을 다시 누르면 재생/일시정지를 오갑니다.
+      void handleTogglePlayPause();
+      return;
+    }
+    setCurrentTrackIndex(index);
+    setCurrentTime(0);
+    setDuration(0);
+    pendingAutoplayRef.current = true;
+  }
+
+  function handleTrackEnded() {
+    if (safeTrackIndex < fmTracks.length - 1) {
+      // 다음 곡이 있으면 이어서 재생합니다.
+      setCurrentTrackIndex(safeTrackIndex + 1);
+      setCurrentTime(0);
+      setDuration(0);
+      pendingAutoplayRef.current = true;
+      return;
+    }
+    // 마지막 곡이 끝나면 처음부터 다시 들을 수 있게 처음으로 되감습니다.
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+    }
+    setCurrentTime(0);
+    setIsPlaying(false);
   }
 
   function handleSeekChange(nextTime: number) {
@@ -571,7 +626,7 @@ export default function App() {
             <div className="mt-5 rounded-2xl border-[2.5px] border-[#1E1B4B] bg-white p-4 shadow-[4px_4px_0_#1E1B4B] sm:p-5">
               <audio
                 ref={audioRef}
-                src={ROMANTIC_FM_CONTENT.track.audioUrl}
+                src={currentTrack.audioUrl}
                 preload="metadata"
                 onLoadedMetadata={(event) => {
                   const nextDuration = event.currentTarget.duration;
@@ -592,7 +647,7 @@ export default function App() {
                 }}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
+                onEnded={handleTrackEnded}
               />
 
               <div className="flex items-center gap-3.5">
@@ -601,8 +656,8 @@ export default function App() {
                   onClick={handleTogglePlayPause}
                   aria-label={
                     isPlaying
-                      ? `${ROMANTIC_FM_CONTENT.track.title} 일시정지`
-                      : `${ROMANTIC_FM_CONTENT.track.title} 재생`
+                      ? `${currentTrack.title} 일시정지`
+                      : `${currentTrack.title} 재생`
                   }
                   className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-[#1E1B4B] bg-[#FF2E7E] text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF5C9C] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
@@ -615,7 +670,7 @@ export default function App() {
 
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#1E1B4B] sm:text-2xl">
-                    {ROMANTIC_FM_CONTENT.track.title}
+                    {currentTrack.title}
                   </p>
                   <p className="mt-0.5 text-[11px] font-bold text-[#5C6B72] tabular-nums sm:text-xs">
                     {formatAudioTime(currentTime)} / {formatAudioTime(duration)}
@@ -672,6 +727,92 @@ export default function App() {
                   }}
                 />
               </div>
+            </div>
+
+            {/* 낭만 FM 플레이리스트 — 곡을 누르면 그 곡으로 바뀌며 바로 이어집니다 */}
+            <div className="mt-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-[family-name:var(--font-display)] text-lg text-[#1E1B4B] sm:text-xl">
+                  오늘의 선곡
+                </h3>
+                <span className="rounded-full border-2 border-[#1E1B4B] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#C81E63] tabular-nums">
+                  {fmTracks.length}곡
+                </span>
+              </div>
+
+              <ol className="mt-2.5 space-y-2">
+                {fmTracks.map((track, index) => {
+                  const isCurrent = index === safeTrackIndex;
+                  const isNowPlaying = isCurrent && isPlaying;
+                  return (
+                    <li key={track.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectTrack(index)}
+                        aria-current={isCurrent ? 'true' : undefined}
+                        aria-label={
+                          isNowPlaying
+                            ? `${track.title} 일시정지`
+                            : `${track.title} 재생`
+                        }
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border-[2.5px] border-[#1E1B4B] px-3 py-2.5 text-left transition-[background-color,transform,box-shadow] duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                          isCurrent
+                            ? 'bg-[#FF2E7E] shadow-[3px_3px_0_#1E1B4B]'
+                            : 'bg-white shadow-[3px_3px_0_#FFE1ED] hover:bg-[#FFF5F9]'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#1E1B4B] text-xs font-bold tabular-nums ${
+                            isCurrent
+                              ? 'bg-[#1E1B4B] text-white'
+                              : 'bg-[#FFE1ED] text-[#C81E63]'
+                          }`}
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-[family-name:var(--font-display)] text-lg leading-snug text-[#1E1B4B] sm:text-xl">
+                            {track.title}
+                          </span>
+                          {track.note && (
+                            <span
+                              className={`mt-0.5 block truncate text-[11px] font-bold sm:text-xs ${
+                                isCurrent
+                                  ? 'text-[#1E1B4B]/80'
+                                  : 'text-[#5C6B72]'
+                              }`}
+                            >
+                              {track.note}
+                            </span>
+                          )}
+                        </span>
+
+                        {isNowPlaying ? (
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-2 py-0.5 text-[11px] font-bold text-[#C81E63]">
+                            <AudioLines
+                              className="h-3.5 w-3.5 animate-pulse motion-reduce:animate-none"
+                              aria-hidden="true"
+                            />
+                            재생 중
+                          </span>
+                        ) : isCurrent ? (
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-2 py-0.5 text-[11px] font-bold text-[#1E1B4B]">
+                            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                            선택됨
+                          </span>
+                        ) : (
+                          <Play
+                            className="h-4 w-4 shrink-0 text-[#C81E63]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
           </div>
 

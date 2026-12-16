@@ -26,7 +26,11 @@ export interface MenuCardMeta {
 }
 
 export interface RomanticFmTrack {
+  /** 트랙 구분용 고유 id */
+  id: string;
   title: string;
+  /** 곡 소개 한 줄 (선택) */
+  note?: string;
   audioUrl: string;
 }
 
@@ -36,7 +40,8 @@ export interface RomanticFmContent {
   title: string;
   subtitle: string;
   description: string;
-  track: RomanticFmTrack;
+  /** 플레이리스트 — 첫 번째 곡이 기본 선택됩니다. */
+  tracks: RomanticFmTrack[];
 }
 
 export interface TheaterVideoSlot {
@@ -161,9 +166,19 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
   title: '낭만 FM',
   subtitle: '커피 한 잔, 음악 한 곡, 낭만 한 스푼.',
   description: '',
-  track: {
-    title: '그때의 내가 있었기에',
-    audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
-  },
+  tracks: [
+    {
+      id: 'a-place-called-mine',
+      title: 'A Place Called Mine',
+      note: '첫 팝송 · Original Version',
+      audioUrl: '/assets/aistudio/a_place_called_mine.mp3',
+    },
+    {
+      id: 'geuttaeui-naega-isseotgie',
+      title: '그때의 내가 있었기에',
+      note: '병실 밤에 쓴 한국어 인디 포크',
+      audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
+    },
+  ],
 };
 

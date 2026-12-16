@@ -176,7 +176,7 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
     {
       id: 'geuttaeui-naega-isseotgie',
       title: '그때의 내가 있었기에',
-      note: '병실 밤에 쓴 한국어 인디 포크',
+      note: '한국어 인디 포크',
       audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
     },
   ],

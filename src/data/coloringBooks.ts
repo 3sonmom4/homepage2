@@ -79,7 +79,7 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
   coverImageAlt:
     '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
   printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
-  upcomingNote: '03 ~ 24 · 다음 여행지 준비 중',
+  upcomingNote: '매주 월·목 오전 6시 컬러링북 공개 · 04 ~ 24 준비 중',
 };
 
 /**
@@ -141,6 +141,34 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
         label: '2쪽 · 색칠공부',
         imageUrl: '/coloring/02_japan_page2_preview.webp',
         alt: '일본 색칠공부 2쪽. 후지산과 도쿄타워, 벚꽃과 일본 국기 흑백 도안',
+      },
+    ],
+  },
+  {
+    number: 3,
+    slug: 'egypt',
+    nameKo: '이집트',
+    nameEn: 'EGYPT',
+    subtitle: '이집트의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '사막에 우뚝 솟은 거대한 삼각형 모양의 건축물은 무엇일까요?',
+      '사람의 머리와 사자의 몸을 가진 거대한 석상의 이름은?',
+      '등에 혹이 있고 사막을 잘 걸어 다니는 동물의 이름은?',
+      '이집트에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    pdfPath: '/coloring/03_egypt_coloring_book.pdf',
+    downloadFileName: '03_이집트_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.1MB',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/03_egypt_page1_preview.webp',
+        alt: '이집트 보물찾기 1쪽. 피라미드와 스핑크스, 낙타와 이집트 국기 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/03_egypt_page2_preview.webp',
+        alt: '이집트 색칠공부 2쪽. 피라미드와 스핑크스, 낙타와 이집트 국기 흑백 도안',
       },
     ],
   },

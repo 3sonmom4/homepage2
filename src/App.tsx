@@ -773,7 +773,7 @@ export default function App() {
                         </span>
 
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-[family-name:var(--font-display)] text-lg leading-snug text-[#1E1B4B] sm:text-xl">
+                          <span className="block font-[family-name:var(--font-display)] text-base leading-snug break-keep text-[#1E1B4B] sm:text-xl">
                             {track.title}
                           </span>
                           {track.note && (
@@ -790,17 +790,17 @@ export default function App() {
                         </span>
 
                         {isNowPlaying ? (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-2 py-0.5 text-[11px] font-bold text-[#C81E63]">
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#C81E63] sm:px-2">
                             <AudioLines
                               className="h-3.5 w-3.5 animate-pulse motion-reduce:animate-none"
                               aria-hidden="true"
                             />
-                            재생 중
+                            <span className="hidden sm:inline">재생 중</span>
                           </span>
                         ) : isCurrent ? (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-2 py-0.5 text-[11px] font-bold text-[#1E1B4B]">
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#1E1B4B] sm:px-2">
                             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                            선택됨
+                            <span className="hidden sm:inline">선택됨</span>
                           </span>
                         ) : (
                           <Play

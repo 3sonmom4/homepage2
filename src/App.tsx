@@ -61,7 +61,7 @@ const MENU_CARD_THEMES: Record<
     number: 'border-[#1E293B] bg-[#0284C7] text-white',
     iconWrap: 'border-[#1E293B] bg-[#0284C7] text-white',
     iconMotion: 'group-hover:-rotate-6',
-    badgeText: '사용 안내서',
+    badgeText: '프로필',
     accentText: 'text-[#0369A1]',
   },
   'romantic-fm': {

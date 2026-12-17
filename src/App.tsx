@@ -583,9 +583,21 @@ export default function App() {
                   <p className="text-sm font-bold text-[#0369A1]">
                     {ORIGINAL_INTRO.oneLinerLabel}
                   </p>
-                  <p className="mt-2 text-lg leading-relaxed font-medium text-[#475569] sm:text-xl sm:leading-relaxed">
-                    {ORIGINAL_INTRO.oneLiner}
-                  </p>
+                  <ul className="mt-2.5 space-y-2">
+                    {ORIGINAL_INTRO.oneLinerItems.map((item) => (
+                      <li
+                        key={item.word}
+                        className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+                      >
+                        <span className="rounded-md border-2 border-[#1E293B]/15 bg-[#FFF7ED] px-1.5 py-0.5 text-base font-bold whitespace-nowrap text-[#1E293B]">
+                          {item.word}
+                        </span>
+                        <span className="text-base leading-relaxed font-medium text-[#475569] sm:text-lg">
+                          {item.desc}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -596,9 +608,21 @@ export default function App() {
             <h3 className="font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B]">
               {ORIGINAL_INTRO.aspirationTitle}
             </h3>
-            <p className="mt-3 text-lg leading-relaxed font-medium text-[#475569] sm:text-xl sm:leading-relaxed">
-              {ORIGINAL_INTRO.aspiration}
-            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              {ORIGINAL_INTRO.aspirationItems.map((item) => (
+                <li
+                  key={item.word}
+                  className="rounded-2xl border-[2.5px] border-[#1E293B]/15 bg-white/80 px-4 py-3"
+                >
+                  <p className="font-[family-name:var(--font-pop)] text-xl tracking-tight text-[#1E293B]">
+                    {item.word}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed font-medium text-[#475569] sm:text-base">
+                    {item.desc}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

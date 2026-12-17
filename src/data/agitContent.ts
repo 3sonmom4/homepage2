@@ -112,7 +112,13 @@ export const MENU_CARDS: MenuCardMeta[] = [
   },
 ];
 
-/** 기존 자기소개 원문 (유지) */
+/** 자기소개 — 네 글자로 지은 내 이름들 */
+export interface IntroPhrase {
+  word: string;
+  desc: string;
+}
+
+/** 자기소개 */
 export const ORIGINAL_INTRO = {
   sectionTitle: '나를 소개합니다',
   imageSrc: '/assets/aistudio/27608_d413cfe8.png',
@@ -120,10 +126,17 @@ export const ORIGINAL_INTRO = {
   nicknameLabel: '별명',
   nickname: '씩씩한 낭만쟁이',
   oneLinerLabel: '한마디',
-  oneLiner:
-    '하고 싶은 건 일단 저지르고 보는 씩씩한 낭만쟁이! 매일의 일상을 유쾌한 노래와 그림으로 만들고 있어요.',
+  oneLinerItems: [
+    { word: '창작팔랑', desc: '재미난 소재만 보면 팔랑팔랑' },
+    { word: '낭만작당', desc: '즐거운 일을 꾸미고 벌이기' },
+    { word: '유쾌모의', desc: '재미난 일을 은밀히 계획하기' },
+  ],
   aspirationTitle: '하고 싶은 일',
-  aspiration: '평범한 하루 속 웃음 포인트를 노래와 이야기로 꾹꾹 담아내기',
+  aspirationItems: [
+    { word: '공상난무', desc: '온갖 상상이 날아다님' },
+    { word: '별별궁리', desc: '별의별 생각을 다 함' },
+    { word: '딴짓본업', desc: '딴짓이 어느새 본업이 되어버림' },
+  ],
 } as const;
 
 /**

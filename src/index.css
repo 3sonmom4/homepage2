@@ -154,6 +154,25 @@
   .srf-ink {
     color: #fffdf5 !important;
   }
+
+  /* 밝은 바탕 위의 글자는 어두운 잉크색을 유지 */
+  .text-ink {
+    color: #26231e !important;
+  }
+
+  .text-ink-soft {
+    color: #57534a !important;
+  }
+
+  .text-ink-mute {
+    color: #8f8878 !important;
+  }
+
+  /* 호버했을 때 잉크색으로 짓는 글자는 그대로 짓게 둡니다 */
+  .hover\:text-ink:hover,
+  .group:hover .group-hover\:text-ink {
+    color: #26231e !important;
+  }
 }
 
 /* ── 소리 조절 막대: 얇은 선 + 작은 흰 손잡이 ─────────────────────────────── */

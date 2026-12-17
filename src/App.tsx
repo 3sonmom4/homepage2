@@ -573,6 +573,17 @@ export default function App() {
             </p>
           )}
 
+          {/* 원작·작사·기획 표기 — 어느 곡이든 맘대로가 쓴 노래임을 밝힙니다 */}
+          <p className="mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-amber-200 srf-cream px-3.5 py-1.5 text-[11.5px] leading-relaxed text-ink-soft">
+            <span className="font-semibold text-ink">
+              원작·작사·기획 MomDaeRo
+            </span>
+            <span aria-hidden="true" className="text-ink-mute">
+              ·
+            </span>
+            <span>AI 음악 생성(Suno)</span>
+          </p>
+
           <div className="mt-9 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
             <div className="lg:col-span-7">
               {/* 오디오 플레이어 (자동 재생 없음) */}

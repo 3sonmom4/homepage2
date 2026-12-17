@@ -170,8 +170,8 @@ export default function ArcadeSection() {
           titleId="gimbap-arcade-heading"
           tagline={ARCADE_SECTION.subtitle}
           aside={
-            <p className="hidden text-[11px] tracking-[0.22em] text-ink-mute sm:block">
-              {ARCADE_GAMES.length} GAME
+            <p className="hidden text-[11px] tracking-[0.18em] text-ink-mute sm:block tabular-nums">
+              게임 {ARCADE_GAMES.length}개
             </p>
           }
         />

@@ -74,7 +74,7 @@ export default function ArcadeLeaderboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10.5px] font-medium tracking-[0.3em] text-ink-mute">
-            TOP {TOP} · HALL OF FAME
+            명예의 전당 · TOP {TOP}
           </p>
           <h3 className="mt-3 text-[1.3rem] leading-snug text-ink sm:text-[1.45rem]">
             울트라 슈퍼 파워짱!! 순위표

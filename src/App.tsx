@@ -364,7 +364,7 @@ export default function App() {
           <div className="flex items-baseline justify-between pb-3 text-[10.5px] font-medium tracking-[0.3em] text-ink-mute">
             <span>아지트 목차</span>
             <span className="tabular-nums">
-              {MENU_CARDS.length} rooms
+              {MENU_CARDS.length}개의 방
             </span>
           </div>
 
@@ -425,7 +425,7 @@ export default function App() {
             tagline="한 사람의 취향과 다짐을 천천히 읽어 보세요."
             aside={
               <p className="hidden text-[11px] tracking-[0.22em] text-ink-mute sm:block">
-                PROFILE
+                프로필
               </p>
             }
           />
@@ -528,8 +528,8 @@ export default function App() {
             titleId="romantic-fm-heading"
             tagline={ROMANTIC_FM_CONTENT.subtitle}
             aside={
-              <p className="hidden text-[11px] tracking-[0.22em] text-ink-mute sm:block">
-                PLAYLIST · {fmTracks.length}
+              <p className="hidden text-[11px] tracking-[0.18em] text-ink-mute sm:block tabular-nums">
+                플레이리스트 · {fmTracks.length}곡
               </p>
             }
           />
@@ -619,7 +619,7 @@ export default function App() {
 
                 <div className="mt-4 flex items-center justify-between gap-4">
                   <span className="text-[10px] font-medium tracking-[0.26em] text-ink-mute">
-                    NOW PLAYING
+                    지금 흐르는 곡
                   </span>
 
                   <div className="flex items-center gap-2.5">
@@ -875,8 +875,8 @@ export default function App() {
             titleId="gimbap-theater-heading"
             tagline={GIMBAP_THEATER_CONTENT.subtitle}
             aside={
-              <p className="hidden text-[11px] tracking-[0.22em] text-ink-mute sm:block">
-                {GIMBAP_THEATER_CONTENT.videos.length} FILMS
+              <p className="hidden text-[11px] tracking-[0.18em] text-ink-mute sm:block tabular-nums">
+                상영작 {GIMBAP_THEATER_CONTENT.videos.length}편
               </p>
             }
           />

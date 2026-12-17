@@ -121,8 +121,8 @@ export interface IntroPhrase {
 /** 자기소개 */
 export const ORIGINAL_INTRO = {
   sectionTitle: '나를 소개합니다',
-  imageSrc: '/assets/aistudio/27608_d413cfe8.png',
-  imageAlt: '씩씩한 낭만쟁이 프로필 사진',
+  imageSrc: '/assets/aistudio/momdaero_cover_neon.jpg',
+  imageAlt: 'MomDaeRo 앨범 커버 — 네온 보라 유성',
   nicknameLabel: '별명',
   nickname: '씩씩한 낭만쟁이',
   oneLinerLabel: '한마디',

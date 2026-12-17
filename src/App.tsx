@@ -388,10 +388,10 @@ export default function App() {
                   {SITE_INFO.brandKorean}
                 </span>
                 {SITE_INFO.brandSubtitle.split('·').map((name) => (
-                  <span key={name} className="inline-flex items-center gap-2 font-bold">
-                    <span aria-hidden="true" className="text-[#FB7185]">
-                      ·
-                    </span>
+                  <span
+                    key={name}
+                    className="rounded-full border-2 border-[#1E293B]/15 bg-white px-2.5 py-0.5 font-bold text-[#475569]"
+                  >
                     {name.trim()}
                   </span>
                 ))}
@@ -557,12 +557,12 @@ export default function App() {
                       alt={ORIGINAL_INTRO.imageAlt}
                       referrerPolicy="no-referrer"
                       onError={() => setImageError(true)}
-                      className="block h-auto w-full"
+                      className="block aspect-square w-full object-cover"
                     />
                   ) : (
-                    <div className="flex aspect-video w-full items-center justify-center">
+                    <div className="flex aspect-square w-full items-center justify-center">
                       <span className="text-base font-medium text-[#475569]">
-                        김밥 패밀리 이미지
+                        MomDaeRo 앨범 커버
                       </span>
                     </div>
                   )}

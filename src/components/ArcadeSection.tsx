@@ -5,7 +5,6 @@
 
 import {
   ExternalLink,
-  Gamepad2,
   Maximize2,
   Minimize2,
   Play,
@@ -20,6 +19,7 @@ import {
   type ArcadeGame,
 } from '../data/arcadeGames';
 import ArcadeLeaderboard from './ArcadeLeaderboard';
+import SectionHead from './SectionHead';
 
 /**
  * 김밥 오락실: 등록된 미니게임 목록을 카드로 보여 주고,
@@ -161,122 +161,106 @@ export default function ArcadeSection() {
       <section
         id={ARCADE_SECTION.id}
         aria-labelledby="gimbap-arcade-heading"
-        className="mt-12 scroll-mt-24"
+        className="mt-20 scroll-mt-24 sm:mt-24"
       >
-        <div className="overflow-hidden rounded-[2rem] border-[3px] border-[#1E293B] bg-[#FFFBEB] p-5 text-[#1E293B] shadow-[7px_7px_0_#FF6B4A] sm:p-9">
-          <div className="relative flex flex-col gap-4 border-b-[2.5px] border-[#1E293B]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#FACC15] px-2.5 py-1 text-[11px] font-bold text-[#1E293B] tabular-nums sm:text-xs">
-                {ARCADE_SECTION.number} · 미니게임 놀이터
-              </p>
-              <h2
-                id="gimbap-arcade-heading"
-                className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B] sm:text-4xl"
-              >
-                {ARCADE_SECTION.title}
-              </h2>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#C2410C] sm:text-2xl">
-                {ARCADE_SECTION.subtitle}
-              </p>
-            </div>
+        <SectionHead
+          number={ARCADE_SECTION.number}
+          label="미니게임 놀이터"
+          title={ARCADE_SECTION.title}
+          titleId="gimbap-arcade-heading"
+          tagline={ARCADE_SECTION.subtitle}
+          aside={
+            <p className="hidden text-[11px] tracking-[0.22em] text-ink-mute sm:block">
+              {ARCADE_GAMES.length} GAME
+            </p>
+          }
+        />
 
-            <div
-              aria-hidden="true"
-              className="absolute top-0 right-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#1E293B] bg-[#FACC15] text-[#1E293B] shadow-[3px_3px_0_#1E293B] sm:static sm:h-12 sm:w-12"
-            >
-              <Gamepad2 className="h-6 w-6" />
-            </div>
-          </div>
+        <p className="mt-4 max-w-2xl text-[14px] leading-[1.95] text-ink-soft">
+          {ARCADE_SECTION.description}
+        </p>
 
-          <p className="mt-5 text-base leading-relaxed text-[#475569]">
-            {ARCADE_SECTION.description}
-          </p>
-
-          <div className="mt-7 grid grid-cols-1 gap-5">
-            {ARCADE_GAMES.map((game) => (
-              <article
-                key={game.id}
-                className="rounded-3xl border-[2.5px] border-[#1E293B] bg-white p-5 shadow-[4px_4px_0_#1E293B] transition-colors hover:bg-[#FFFDF7] sm:p-6"
-              >
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-start gap-4">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-[2.5px] border-[#1E293B] bg-[#FACC15] text-2xl shadow-[3px_3px_0_#1E293B]"
-                    >
-                      {game.emoji}
-                    </div>
-
-                    <div>
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <h3 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#1E293B] sm:text-[1.7rem]">
-                          {game.title}
-                        </h3>
-                        {game.version && (
-                          <span className="rounded-full border-2 border-[#1E293B] bg-[#FB7185] px-2 py-0.5 text-[11px] font-bold text-[#1E293B]">
-                            {game.version}
-                          </span>
-                        )}
-                      </div>
-
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-[0.95rem]">
-                        {game.description}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FEF3C7] px-2.5 py-1 text-[11px] font-bold text-[#C2410C] tabular-nums">
-                          <Timer className="h-3 w-3" aria-hidden="true" />
-                          {formatTimeLimit(game.timeLimit)}
-                        </span>
-                        {game.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border-2 border-[#1E293B]/35 px-2.5 py-1 text-[11px] font-bold text-[#475569]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <dl className="mt-3 space-y-1 text-xs leading-relaxed text-[#475569] sm:text-[0.8rem]">
-                        <div className="flex gap-2">
-                          <dt className="shrink-0 font-bold text-[#C2410C]">
-                            💻 PC
-                          </dt>
-                          <dd>{game.controls.pc}</dd>
-                        </div>
-                        <div className="flex gap-2">
-                          <dt className="shrink-0 font-bold text-[#C2410C]">
-                            📱 모바일
-                          </dt>
-                          <dd>{game.controls.mobile}</dd>
-                        </div>
-                      </dl>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleStartGame(game)}
-                    className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-[#FF6B4A] px-5 py-3 text-sm font-bold whitespace-nowrap text-[#1E293B] shadow-[3px_3px_0_#1E293B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF5722] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] sm:w-auto"
-                  >
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                    <span>지금 플레이</span>
-                  </button>
+        <div className="mt-10 space-y-10">
+          {ARCADE_GAMES.map((game) => (
+            <article key={game.id} className="border-t border-line pt-6">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div
+                  aria-hidden="true"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full srf-peach text-xl ring-1 ring-line"
+                >
+                  {game.emoji}
                 </div>
 
-                {game.note && (
-                  <p className="mt-4 border-t-[2.5px] border-dashed border-[#1E293B]/15 pt-3 text-[11px] leading-relaxed text-[#6B6250]">
-                    {game.note}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 className="text-[1.3rem] leading-snug text-ink sm:text-[1.4rem]">
+                      {game.title}
+                    </h3>
+                    {game.version && (
+                      <span className="text-[10px] font-medium tracking-[0.24em] text-ink-mute">
+                        {game.version}
+                      </span>
+                    )}
+                  </div>
 
-          {/* 게임을 하지 않아도 순위를 볼 수 있는 명예의 전당 */}
-          <ArcadeLeaderboard />
+                  <p className="mt-2.5 max-w-2xl text-[13.5px] leading-[1.9] text-ink-soft">
+                    {game.description}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-ink-soft tabular-nums">
+                      <Timer className="h-3 w-3" aria-hidden="true" />
+                      {formatTimeLimit(game.timeLimit)}
+                    </span>
+                    {game.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ink-mute"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <dl className="mt-4 space-y-1.5 text-[11.5px] leading-relaxed text-ink-mute">
+                    <div className="flex gap-2">
+                      <dt className="shrink-0 font-medium text-ink-soft">
+                        💻 PC
+                      </dt>
+                      <dd>{game.controls.pc}</dd>
+                    </div>
+                    <div className="flex gap-2">
+                      <dt className="shrink-0 font-medium text-ink-soft">
+                        📱 모바일
+                      </dt>
+                      <dd>{game.controls.mobile}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleStartGame(game)}
+                className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full srf-butter-deep px-6 py-3 text-[13px] font-medium whitespace-nowrap text-ink shadow-[0_14px_28px_-20px_rgba(160,120,40,0.9)] transition-[filter,transform] duration-200 hover:brightness-[1.02] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute sm:w-auto"
+              >
+                <Play className="h-4 w-4" aria-hidden="true" />
+                <span>지금 플레이</span>
+              </button>
+              </div>
+
+              {game.note && (
+                <p className="mt-5 border-l-2 border-line pl-4 text-[11.5px] leading-relaxed text-ink-mute">
+                  {game.note}
+                </p>
+              )}
+            </article>
+          ))}
         </div>
+
+        {/* 게임을 하지 않아도 순위를 볼 수 있는 명예의 전당 */}
+        <ArcadeLeaderboard />
       </section>
 
       {/* 전용 플레이 화면: 설치 없이 게임을 화면 가득 띄웁니다. */}
@@ -289,78 +273,78 @@ export default function ArcadeSection() {
             className="fixed inset-0 z-[100] flex flex-col backdrop-blur-sm"
             style={{
               background:
-                'linear-gradient(155deg, rgba(224,244,255,0.97) 0%, rgba(226,250,242,0.96) 55%, rgba(255,235,244,0.96) 100%)',
+                'linear-gradient(160deg, rgba(255,253,245,0.97) 0%, rgba(254,247,220,0.97) 55%, rgba(251,238,226,0.97) 100%)',
             }}
           >
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#bfe6f8] bg-white/70 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-            <p className="truncate font-[family-name:var(--font-display)] text-[13px] text-[#1e3a5f] sm:text-base">
-              🕹️ {activeGame.title}
-            </p>
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line srf-cream-veil px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+              <p className="truncate font-display text-[13px] text-ink sm:text-[15px]">
+                🕹️ {activeGame.title}
+              </p>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              <a
-                href={withCacheBust(activeGame.path)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${activeGame.title} 새 창에서 크게 열기`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#31597d] transition-colors hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
+              <div className="flex shrink-0 items-center gap-1.5">
+                <a
+                  href={withCacheBust(activeGame.path)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${activeGame.title} 새 창에서 크게 열기`}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-ink-mute transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleToggleExpand}
+                  aria-label={isExpanded ? '전체화면 닫기' : '게임 전체화면'}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-mute transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep"
+                >
+                  {isExpanded ? (
+                    <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCloseGame}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line srf-white px-3 py-1.5 text-[11.5px] font-medium text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  <span>닫기</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex min-h-0 flex-1 items-stretch justify-center px-1.5 py-1.5 sm:px-4 sm:py-4">
+              <div
+                ref={playerRef}
+                className="relative h-full w-full max-w-[430px] overflow-hidden rounded-[14px] border border-line srf-white shadow-[0_24px_60px_-30px_rgba(120,98,54,0.55)] sm:rounded-[18px]"
               >
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={handleToggleExpand}
-                aria-label={isExpanded ? '전체화면 닫기' : '게임 전체화면'}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#31597d] transition-colors hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
-              >
-                {isExpanded ? (
-                  <Minimize2 className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                {isFrameLoading && (
+                  <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 srf-cream text-ink-mute">
+                    <span className="animate-pulse text-2xl" aria-hidden="true">
+                      🧺
+                    </span>
+                    <p className="text-[11.5px]">게임을 불러오는 중…</p>
+                  </div>
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={handleCloseGame}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#9bd3f0] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#1e3a5f] transition-colors hover:border-[#5cc0e8] hover:bg-[#e0f4ff] hover:text-[#1a6f9c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cc0e8]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-                <span>닫기</span>
-              </button>
+
+                <iframe
+                  ref={frameRef}
+                  src={withCacheBust(activeGame.path)}
+                  title={`${activeGame.title} 게임`}
+                  onLoad={() => setIsFrameLoading(false)}
+                  allow="autoplay; fullscreen"
+                  className="block h-full w-full border-0 bg-white"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="flex min-h-0 flex-1 items-stretch justify-center px-1.5 py-1.5 sm:px-4 sm:py-4">
-            <div
-              ref={playerRef}
-              className="relative h-full w-full max-w-[430px] overflow-hidden rounded-xl border-[4px] border-[#a9d9f0] bg-white shadow-[0_18px_40px_-18px_rgba(48,116,156,0.45)] sm:rounded-2xl sm:border-[5px]"
-            >
-              {isFrameLoading && (
-                <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#f4fbff] text-[#40617f]">
-                  <span className="animate-pulse text-2xl" aria-hidden="true">
-                    🧺
-                  </span>
-                  <p className="text-xs font-medium">게임을 불러오는 중…</p>
-                </div>
-              )}
-
-              <iframe
-                ref={frameRef}
-                src={withCacheBust(activeGame.path)}
-                title={`${activeGame.title} 게임`}
-                onLoad={() => setIsFrameLoading(false)}
-                allow="autoplay; fullscreen"
-                className="block h-full w-full border-0 bg-white"
-              />
-            </div>
-          </div>
-
-          <p className="shrink-0 px-3 pb-2 text-center text-[10px] leading-snug text-[#40617f] sm:pb-3 sm:text-[11px]">
-            <span className="sm:hidden">📱 게임 화면을 누른 채 좌우로 드래그!</span>
-            <span className="hidden sm:inline">
-              PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다. 게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.
-            </span>
-          </p>
+            <p className="shrink-0 px-3 pb-2 text-center text-[10px] leading-snug text-ink-mute sm:pb-3 sm:text-[11px]">
+              <span className="sm:hidden">📱 게임 화면을 누른 채 좌우로 드래그!</span>
+              <span className="hidden sm:inline">
+                PC는 방향키(← →), 휴대폰은 게임 화면을 누른 채 좌우로 드래그하면 됩니다. 게임이 잘 안 움직이면 게임 화면을 한 번 눌러 주세요.
+              </span>
+            </p>
           </div>,
           document.body,
         )}

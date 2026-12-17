@@ -37,24 +37,23 @@ export default function VisitorStatsBadge() {
   const downloads = numberFormat.format(stats.coloringDownloadsTotal);
 
   return (
-    <div className="mt-5 flex flex-col items-center gap-1.5">
+    <div className="mt-7 flex flex-col items-center gap-2">
       <p
         aria-label={`오늘 방문 ${today}명, 누적 방문 ${total}명`}
-        className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border-2 border-[#FFFDF7] bg-[#FFFDF7]/10 px-3.5 py-1.5 text-[11px] font-bold text-[#FFFDF7] tabular-nums sm:text-xs"
+        className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-line srf-cream px-3.5 py-1.5 text-[11px] text-ink-soft tabular-nums"
       >
-        <Eye className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+        <Eye className="h-3.5 w-3.5 shrink-0 text-ink-mute" aria-hidden="true" />
         <span>
-          오늘 방문{' '}
-          <span className="text-[#FACC15]">{today}</span>
+          오늘 방문 <span className="font-medium text-ink">{today}</span>
         </span>
-        <span aria-hidden="true" className="text-[#FFFDF7]/35">
+        <span aria-hidden="true" className="text-ink-mute/50">
           ·
         </span>
         <span>
-          누적 <span className="text-[#FACC15]">{total}</span>
+          누적 <span className="font-medium text-ink">{total}</span>
         </span>
       </p>
-      <p className="text-[10px] leading-relaxed text-[#FFFDF7]/45 tabular-nums">
+      <p className="text-[10px] leading-relaxed text-ink-mute tabular-nums">
         컬러링북 내려받기 {downloads}번
       </p>
     </div>

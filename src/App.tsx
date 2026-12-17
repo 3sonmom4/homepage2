@@ -334,7 +334,7 @@ export default function App() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-7">
               <p className="text-[11px] font-semibold tracking-[0.3em] text-ink-soft">
-                그림책 같은 창작 스튜디오
+                일상이 작품이 되는 창작 스튜디오
               </p>
 
               <h1

@@ -3,13 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  Compass,
-  Download,
-  ExternalLink,
-  Plane,
-  Printer,
-} from 'lucide-react';
+import { Download, ExternalLink, Printer } from 'lucide-react';
 import {
   COLORING_BOOK_CONTENT,
   COLORING_BOOK_COUNTRIES,
@@ -18,45 +12,43 @@ import {
   type ColoringBookCountry,
 } from '../data/coloringBooks';
 import { trackColoringDownload } from '../lib/stats';
+import SectionHead from './SectionHead';
 
 const DOWNLOAD_BUTTON_CLASS =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-[#FF6B4A] px-5 py-3 text-sm font-bold whitespace-nowrap text-[#1E293B] shadow-[3px_3px_0_#1E293B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF5722] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] sm:w-auto';
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full srf-butter-deep px-4 py-2.5 text-[12.5px] font-medium whitespace-nowrap text-ink transition-[filter,transform] duration-200 hover:brightness-[1.02] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep';
 
 const OPEN_BUTTON_CLASS =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-white px-4 py-3 text-sm font-bold whitespace-nowrap text-[#0E7490] transition-colors duration-150 hover:bg-[#ECFEFF] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] sm:w-auto';
+  'inline-flex cursor-pointer items-center justify-center gap-1.5 text-[12.5px] whitespace-nowrap text-ink-soft underline decoration-line underline-offset-[6px] transition-colors hover:text-ink hover:decoration-ink-mute focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-deep';
 
 function CountryCard({ country }: { country: ColoringBookCountry }) {
   const numberLabel = coloringNumberLabel(country.number);
 
   return (
-    <article
-      id={`coloring-${numberLabel}`}
-      className="scroll-mt-28 rounded-2xl border-[2.5px] border-[#1E293B] bg-white p-4 shadow-[4px_4px_0_#06B6D4] sm:p-6"
-    >
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <span className="rounded-full border-2 border-[#1E293B] bg-[#06B6D4] px-2.5 py-1 text-xs font-bold text-[#1E293B] tabular-nums">
+    <article id={`coloring-${numberLabel}`} className="scroll-mt-28 border-t border-line pt-6">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+        <span className="font-display text-[12px] tabular-nums text-ink-mute">
           {numberLabel}호
         </span>
-        <h3 className="font-[family-name:var(--font-display)] text-2xl leading-none tracking-tight text-[#1E293B] sm:text-[1.7rem]">
+        <h3 className="text-[1.45rem] leading-tight text-ink sm:text-[1.6rem]">
           {country.nameKo}
         </h3>
         {country.nameEn && (
-          <span className="text-[11px] font-bold tracking-[0.18em] text-[#6B7A88]">
+          <span className="text-[10px] font-medium tracking-[0.24em] text-ink-mute">
             {country.nameEn}
           </span>
         )}
-        <span className="ml-auto rounded-full border-2 border-[#1E293B] bg-[#FACC15] px-2.5 py-1 text-[11px] font-bold text-[#1E293B]">
+        <span className="ml-auto text-[11px] text-ink-mute">
           A4 2쪽 · 인쇄용
         </span>
       </div>
 
       {country.subtitle && (
-        <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+        <p className="mt-2.5 text-[13px] leading-relaxed text-ink-soft">
           {country.subtitle}
         </p>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-5 grid grid-cols-2 gap-3.5">
         {country.previews.map((preview) => (
           <figure key={preview.imageUrl} className="min-w-0">
             <a
@@ -64,7 +56,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${country.nameKo} ${preview.label} 크게 보기`}
-              className="block overflow-hidden rounded-xl border-2 border-[#1E293B] bg-white transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="block overflow-hidden rounded-[12px] border border-line srf-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <img
                 src={preview.imageUrl}
@@ -74,7 +66,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
                 className="block h-auto w-full"
               />
             </a>
-            <figcaption className="mt-1.5 text-center text-xs font-medium text-[#475569]">
+            <figcaption className="mt-2 text-center text-[11px] text-ink-mute">
               {preview.label}
             </figcaption>
           </figure>
@@ -82,14 +74,14 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
       </div>
 
       {country.missions && country.missions.length > 0 && (
-        <div className="mt-4 rounded-xl border-2 border-[#1E293B] bg-[#FFFDF7] p-3.5">
-          <p className="text-xs font-bold text-[#1E293B]">
+        <div className="mt-5 border-l-2 border-butter-deep pl-4">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-ink-mute">
             이번 보물찾기 미션 {country.missions.length}가지
           </p>
-          <ol className="mt-2 grid gap-x-4 gap-y-1 text-[13px] leading-relaxed text-[#475569] sm:grid-cols-2">
+          <ol className="mt-2.5 grid gap-x-6 gap-y-1.5 text-[12.5px] leading-relaxed text-ink-soft sm:grid-cols-2">
             {country.missions.map((mission, idx) => (
               <li key={mission} className="flex gap-1.5">
-                <span className="shrink-0 font-bold text-[#C2410C] tabular-nums">
+                <span className="shrink-0 font-display text-ink tabular-nums">
                   {idx + 1}.
                 </span>
                 <span>{mission}</span>
@@ -99,12 +91,12 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
         </div>
       )}
 
-      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
         <a
           href={country.pdfPath}
           download={country.downloadFileName}
           onClick={() => trackColoringDownload(`${numberLabel}_${country.slug}`)}
-          className={`${DOWNLOAD_BUTTON_CLASS} w-full`}
+          className={`${DOWNLOAD_BUTTON_CLASS} w-full sm:w-auto`}
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>A4 무료 다운로드 (PDF)</span>
@@ -113,12 +105,12 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
           href={country.pdfPath}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${OPEN_BUTTON_CLASS} w-full`}
+          className={OPEN_BUTTON_CLASS}
         >
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>새 창에서 열기</span>
         </a>
-        <span className="text-[11px] leading-relaxed text-[#5C6B72]">
+        <span className="text-[11px] leading-relaxed text-ink-mute">
           PDF · A4 2쪽{country.pdfSizeLabel ? ` · ${country.pdfSizeLabel}` : ''}
         </span>
       </div>
@@ -140,136 +132,119 @@ export default function ColoringBookSection() {
     <section
       id={content.id}
       aria-labelledby="coloring-book-heading"
-      className="mt-12 scroll-mt-24"
+      className="mt-20 scroll-mt-24 sm:mt-24"
     >
-      <div className="rounded-[2rem] border-[3px] border-[#1E293B] bg-[#ECFEFF] p-5 shadow-[7px_7px_0_#06B6D4] sm:p-10">
-        {/* 제목 · 소개 */}
-        <div className="border-b-[2.5px] border-[#1E293B]/15 pb-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-            <div>
-              <p className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#06B6D4] px-2.5 py-1 text-[11px] font-bold text-[#1E293B] tabular-nums sm:text-xs">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {content.number} · {content.roomLabel}
-                </span>
-              </p>
-              <h2
-                id="coloring-book-heading"
-                className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B] sm:text-4xl"
-              >
-                {content.title}
-              </h2>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#0E7490] sm:text-2xl">
-                {content.tagline}
-              </p>
-            </div>
-
-            <p className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1E293B] tabular-nums shadow-[2px_2px_0_#1E293B] sm:text-sm">
-              무료
-              <span aria-hidden="true" className="text-[#06B6D4]">
-                ·
-              </span>
-              {publishedCount} / {totalCountries}개국 공개
-            </p>
-          </div>
-
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
-            {content.description}
+      <SectionHead
+        number={content.number}
+        label={content.roomLabel}
+        title={content.title}
+        titleId="coloring-book-heading"
+        tagline={content.tagline}
+        aside={
+          <p className="text-[11px] tracking-[0.18em] text-ink-mute tabular-nums">
+            무료 · {publishedCount} / {totalCountries}개국 공개
           </p>
+        }
+      />
+
+      <p className="mt-4 max-w-3xl text-[14px] leading-[1.95] text-ink-soft">
+        {content.description}
+      </p>
+
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
+        {/* 표지 */}
+        <div className="lg:sticky lg:top-24 lg:self-start lg:flex lg:flex-col">
+          <figure className="relative overflow-hidden rounded-[16px] border border-line srf-white shadow-[0_18px_40px_-28px_rgba(120,98,54,0.5)]">
+            <img
+              src={content.coverImageUrl}
+              alt={content.coverImageAlt}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <span className="absolute top-3 right-3 rounded-full srf-butter-deep px-2.5 py-1 text-[11px] font-medium text-ink tabular-nums">
+              {publishedCount} / {totalCountries}
+            </span>
+          </figure>
+          <figcaption className="mt-2.5 text-center text-[11px] text-ink-mute">
+            김밥 패밀리와 떠나는 세계여행 표지
+          </figcaption>
+
+          <div className="mt-6 border-t border-line pt-5 lg:mt-8">
+            <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-ink-mute">
+              <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>이렇게 활용해요</span>
+            </p>
+            <ul className="mt-3 space-y-2 text-[12.5px] leading-relaxed text-ink-soft">
+              <li className="flex gap-2">
+                <span aria-hidden="true" className="mt-[0.62em] h-[3px] w-[3px] shrink-0 rounded-full bg-ink-mute/60" />
+                <span>1쪽은 그림 속 숨은 보물을 찾는 보물찾기</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden="true" className="mt-[0.62em] h-[3px] w-[3px] shrink-0 rounded-full bg-ink-mute/60" />
+                <span>2쪽은 크게 색칠하는 도안</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden="true" className="mt-[0.62em] h-[3px] w-[3px] shrink-0 rounded-full bg-ink-mute/60" />
+                <span>{content.printTip}</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
-          {/* 표지 */}
-          <div className="lg:flex lg:flex-col">
-            <figure className="relative overflow-hidden rounded-2xl border-[3px] border-[#1E293B] bg-white shadow-[5px_5px_0_#FB7185]">
-              <img
-                src={content.coverImageUrl}
-                alt={content.coverImageAlt}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-              <span className="absolute top-3 right-3 rounded-full border-2 border-[#1E293B] bg-[#FACC15] px-2.5 py-1 text-xs font-bold text-[#1E293B] tabular-nums">
-                {publishedCount} / {totalCountries}
-              </span>
-            </figure>
-            <p className="mt-2 text-center text-xs font-medium text-[#475569]">
-              김밥 패밀리와 떠나는 세계여행 표지
-            </p>
+        {/* 나라 카드 (데이터에 항목을 더하면 최신호가 맨 위에 자동으로 쌓입니다) */}
+        <div className="space-y-8">
+          {countries.map((country) => (
+            <CountryCard key={country.slug} country={country} />
+          ))}
+        </div>
+      </div>
 
-            <div className="mt-4 rounded-xl border-2 border-[#1E293B] bg-[#FEF3C7] p-3.5 lg:mt-auto">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-[#1E293B]">
-                <Printer
-                  className="h-4 w-4 shrink-0 text-[#C2410C]"
-                  aria-hidden="true"
-                />
-                <span>이렇게 활용해요</span>
-              </p>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#475569]">
-                <li>1쪽은 그림 속 숨은 보물을 찾는 보물찾기</li>
-                <li>2쪽은 크게 색칠하는 도안</li>
-                <li>{content.printTip}</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* 나라 카드 (데이터에 항목을 더하면 최신호가 맨 위에 자동으로 쌓입니다) */}
-          <div>
-            {countries.map((country) => (
-              <CountryCard key={country.slug} country={country} />
-            ))}
-          </div>
+      {/* 24개국 여행 지도 */}
+      <div className="mt-12 border-t border-line pt-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
+          <p className="flex items-baseline gap-2 text-[12px] font-medium tracking-[0.18em] text-ink-mute">
+            <span>여행 지도</span>
+            <span className="font-display text-[12px] text-ink tabular-nums">
+              {publishedCount} / {totalCountries}
+            </span>
+          </p>
+          <p className="text-[11.5px] text-ink-mute">{content.upcomingNote} ✈️</p>
         </div>
 
-        {/* 24개국 여행 지도 */}
-        <div className="mt-6 rounded-2xl border-[2.5px] border-[#1E293B] bg-white p-4 shadow-[4px_4px_0_#1E293B] sm:p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <p className="flex items-center gap-1.5 text-sm font-bold text-[#0E7490]">
-              <Plane className="h-4 w-4" aria-hidden="true" />
-              <span>여행 지도</span>
-              <span className="font-bold text-[#1E293B] tabular-nums">
-                {publishedCount} / {totalCountries}
-              </span>
-            </p>
-            <p className="text-xs font-medium text-[#5C6B72]">
-              {content.upcomingNote} ✈️
-            </p>
-          </div>
+        <ol className="mt-4 grid grid-cols-8 gap-1.5 sm:grid-cols-12 lg:grid-cols-[repeat(24,minmax(0,1fr))]">
+          {slots.map((slot) => {
+            const label = coloringNumberLabel(slot.number);
 
-          <ol className="mt-3 grid grid-cols-8 gap-1.5 sm:grid-cols-12 lg:grid-cols-[repeat(24,minmax(0,1fr))]">
-            {slots.map((slot) => {
-              const label = coloringNumberLabel(slot.number);
-
-              if (!slot.country) {
-                return (
-                  <li
-                    key={slot.number}
-                    aria-label={`${slot.number}번 여행지 준비 중`}
-                    className="flex h-9 items-center justify-center rounded-lg border-2 border-dashed border-[#1E293B]/30 bg-[#FFFDF7] text-xs font-bold text-[#6B7A88] tabular-nums"
-                  >
-                    {label}
-                  </li>
-                );
-              }
-
+            if (!slot.country) {
               return (
-                <li key={slot.number}>
-                  <a
-                    href={`#coloring-${label}`}
-                    aria-label={`${slot.number}번 ${slot.country.nameKo} 컬러링북 바로 보기`}
-                    className="flex h-9 items-center justify-center rounded-lg border-2 border-[#1E293B] bg-[#06B6D4] text-xs font-bold text-[#1E293B] tabular-nums transition-colors duration-150 hover:bg-[#22D3EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
-                  >
-                    {label}
-                  </a>
+                <li
+                  key={slot.number}
+                  aria-label={`${slot.number}번 여행지 준비 중`}
+                  className="flex h-9 items-center justify-center rounded-[7px] border border-dashed border-line text-[11px] font-medium text-ink-mute/75 tabular-nums"
+                >
+                  {label}
                 </li>
               );
-            })}
-          </ol>
+            }
 
-          <p className="mt-2.5 text-[11px] leading-relaxed text-[#5C6B72]">
-            여행 지도에서 하늘색 번호를 누르면 그 나라 카드로 바로 이동합니다.
-          </p>
-        </div>
+            return (
+              <li key={slot.number}>
+                <a
+                  href={`#coloring-${label}`}
+                  aria-label={`${slot.number}번 ${slot.country.nameKo} 컬러링북 바로 보기`}
+                  className="flex h-9 items-center justify-center rounded-[7px] srf-butter-deep text-[11px] font-medium text-ink tabular-nums transition-[filter] duration-150 hover:brightness-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute"
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-mute">
+          여행 지도에서 버터색 번호를 누르면 그 나라 카드로 바로 이동합니다.
+        </p>
       </div>
     </section>
   );

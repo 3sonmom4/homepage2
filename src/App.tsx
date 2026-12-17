@@ -387,13 +387,11 @@ export default function App() {
                 <span className="rounded-md bg-[#FACC15]/60 px-1.5 font-bold text-[#1E293B]">
                   {SITE_INFO.brandKorean}
                 </span>
-                {SITE_INFO.brandSubtitle.split('·').map((name, index) => (
+                {SITE_INFO.brandSubtitle.split('·').map((name) => (
                   <span key={name} className="inline-flex items-center gap-2 font-bold">
-                    {index > 0 && (
-                      <span aria-hidden="true" className="text-[#FB7185]">
-                        ·
-                      </span>
-                    )}
+                    <span aria-hidden="true" className="text-[#FB7185]">
+                      ·
+                    </span>
                     {name.trim()}
                   </span>
                 ))}

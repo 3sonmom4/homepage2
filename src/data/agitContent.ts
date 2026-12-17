@@ -133,9 +133,9 @@ export const ORIGINAL_INTRO = {
   ],
   aspirationTitle: '하고 싶은 일',
   aspirationItems: [
-    { word: '공상난무', desc: '온갖 상상이 날아다님' },
+    { word: '즉흥질주', desc: '계획? 그런 거 없고 필 꽂히면 바로 직진' },
     { word: '별별궁리', desc: '별의별 생각을 다 함' },
-    { word: '딴짓본업', desc: '딴짓이 어느새 본업이 되어버림' },
+    { word: '유쾌도전', desc: '남들 눈치 안 보고 일단 해 보고 봄' },
   ],
 } as const;
 

@@ -151,6 +151,27 @@ export default function ColoringBookSection() {
         {content.description}
       </p>
 
+      {/* 저작권 · 이용 범위 안내 — 크림·버터 카드 톤 그대로 */}
+      <div className="mt-5 rounded-2xl border border-amber-200 srf-cream px-4 py-3.5 sm:px-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-ink-mute">
+            이용 범위
+          </p>
+          <p className="text-[12.5px] leading-relaxed text-ink-soft">
+            가정·개인·교육용 출력{' '}
+            <span className="font-semibold text-ink">무료</span>
+            <span aria-hidden="true" className="mx-2 text-ink-mute">
+              /
+            </span>
+            상업적 재배포·수정·판매{' '}
+            <span className="font-semibold text-ink">금지</span>
+          </p>
+          <p className="text-[11px] leading-relaxed text-ink-mute sm:ml-auto">
+            © MomDaeRo · 피크닉 김밥패밀리
+          </p>
+        </div>
+      </div>
+
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
         {/* 표지 */}
         <div className="lg:sticky lg:top-24 lg:self-start lg:flex lg:flex-col">
@@ -187,6 +208,13 @@ export default function ColoringBookSection() {
               <li className="flex gap-2">
                 <span aria-hidden="true" className="mt-[0.62em] h-[3px] w-[3px] shrink-0 rounded-full bg-ink-mute/60" />
                 <span>{content.printTip}</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden="true" className="mt-[0.62em] h-[3px] w-[3px] shrink-0 rounded-full bg-ink-mute/60" />
+                <span>
+                  가정·개인·교육용으로만 출력해 주세요 (재배포·수정·판매
+                  금지)
+                </span>
               </li>
             </ul>
           </div>

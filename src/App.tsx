@@ -55,6 +55,22 @@ const MENU_LABELS: Record<MenuCardMeta['id'], string> = {
 const LABEL =
   'text-[11px] font-semibold tracking-[0.24em] text-ink-soft';
 
+/**
+ * 주소로 들어올 때 쓰는 섹션 이름 — 화면 안의 실제 id로 바꿔 줍니다.
+ * (?section=intro · nangman-fm · arcade · coloring 같은 짧은 이름도 동작)
+ */
+const SECTION_ALIASES: Record<string, string> = {
+  intro: 'manual',
+  about: 'manual',
+  'nangman-fm': 'romantic-fm',
+  nangman: 'romantic-fm',
+  fm: 'romantic-fm',
+  theater: 'gimbap-theater',
+  arcade: 'gimbap-arcade',
+  coloring: 'coloring-book',
+  color: 'coloring-book',
+};
+
 /** 목차 항목마다 다른 파스텔 번호 배지 */
 const TOC_BADGE: Record<MenuCardMeta['id'], string> = {
   manual: 'srf-badge-butter',
@@ -125,10 +141,7 @@ export default function App() {
     if (!raw) {
       return;
     }
-    const targetId =
-      raw === 'coloring' || raw === 'color' || raw === 'coloring-book'
-        ? 'coloring-book'
-        : raw;
+    const targetId = SECTION_ALIASES[raw] ?? raw;
     const target = document.getElementById(targetId);
     if (!target) {
       return;
@@ -1138,6 +1151,10 @@ export default function App() {
           </div>
 
           <VisitorStatsBadge />
+
+          <p className="mt-7 border-t border-line pt-6 text-[11.5px] leading-relaxed text-ink-mute">
+            © MomDaeRo · 피크닉 김밥패밀리. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>

@@ -1,0 +1,65 @@
+# MomDaeRo의 아지트 · 피크닉 김밥패밀리
+# https://homepage2-seven-delta.vercel.app
+#
+# 1) 일반 검색엔진과 AI 검색(답변) 봇 : 수집 허용
+# 2) AI 모델 학습용 봇 : 수집 거부
+
+# ── 검색엔진 ─────────────────────────────────
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+# ── AI 검색 · 답변 봇 (검색 결과에 인용되는 것만 허용) ──
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ── AI 모델 학습용 봇 ────────────────────────
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+# ── 그 밖의 봇 : 위에 적힌 학습용 봇을 뺀 나머지는 허용 ──
+User-agent: *
+Allow: /
+
+Sitemap: https://homepage2-seven-delta.vercel.app/sitemap.xml

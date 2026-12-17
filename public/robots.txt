@@ -20,6 +20,10 @@ Allow: /
 User-agent: Daum
 Allow: /
 
+# 다음 검색로봇의 실제 이름
+User-agent: Daumoa
+Allow: /
+
 # ── AI 검색 · 답변 봇 (검색 결과에 인용되는 것만 허용) ──
 User-agent: OAI-SearchBot
 Allow: /

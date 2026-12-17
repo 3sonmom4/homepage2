@@ -42,7 +42,7 @@ const MENU_ICON_MAP: Record<MenuCardMeta['id'], LucideIcon> = {
 
 /**
  * 팝아트 창작 스튜디오 메뉴 카드 테마.
- * 01 코발트 · 02 핫핑크 · 03 오렌지 · 04 시안 · 05 팝 골드.
+ * 01 스카이 · 02 코랄 핑크 · 03 오렌지 · 04 시안 · 05 버터 골드.
  * 굵은 잉크 테두리 + 같은 색 오프셋 그림자로 한 세트처럼 보이게 맞췄습니다.
  */
 const MENU_CARD_THEMES: Record<
@@ -57,49 +57,49 @@ const MENU_CARD_THEMES: Record<
   }
 > = {
   manual: {
-    card: 'border-[#1E1B4B] bg-[#EEF3FF] shadow-[5px_5px_0_#2563EB] hover:shadow-[7px_7px_0_#2563EB]',
-    number: 'border-[#1E1B4B] bg-[#2563EB] text-white',
-    iconWrap: 'border-[#1E1B4B] bg-[#2563EB] text-white',
+    card: 'border-[#1E293B] bg-[#FFF7ED] shadow-[5px_5px_0_#0284C7] hover:shadow-[7px_7px_0_#0284C7]',
+    number: 'border-[#1E293B] bg-[#0284C7] text-white',
+    iconWrap: 'border-[#1E293B] bg-[#0284C7] text-white',
     iconMotion: 'group-hover:-rotate-6',
     badgeText: '사용 안내서',
-    accentText: 'text-[#1D4ED8]',
+    accentText: 'text-[#0369A1]',
   },
   'romantic-fm': {
-    card: 'border-[#1E1B4B] bg-[#FFF0F6] shadow-[5px_5px_0_#FF2E7E] hover:shadow-[7px_7px_0_#FF2E7E]',
-    number: 'border-[#1E1B4B] bg-[#FF2E7E] text-[#1E1B4B]',
-    iconWrap: 'border-[#1E1B4B] bg-[#FF2E7E] text-[#1E1B4B]',
+    card: 'border-[#1E293B] bg-[#FFF0F6] shadow-[5px_5px_0_#FB7185] hover:shadow-[7px_7px_0_#FB7185]',
+    number: 'border-[#1E293B] bg-[#FB7185] text-[#1E293B]',
+    iconWrap: 'border-[#1E293B] bg-[#FB7185] text-[#1E293B]',
     iconMotion: 'group-hover:rotate-45',
     badgeText: '선곡 · 음악방',
-    accentText: 'text-[#C81E63]',
+    accentText: 'text-[#E11D48]',
   },
   'gimbap-theater': {
-    card: 'border-[#1E1B4B] bg-[#FFF2EA] shadow-[5px_5px_0_#FF5A1F] hover:shadow-[7px_7px_0_#FF5A1F]',
-    number: 'border-[#1E1B4B] bg-[#FF5A1F] text-[#1E1B4B]',
-    iconWrap: 'border-[#1E1B4B] bg-[#FF5A1F] text-[#1E1B4B]',
+    card: 'border-[#1E293B] bg-[#FFF2EA] shadow-[5px_5px_0_#FF6B4A] hover:shadow-[7px_7px_0_#FF6B4A]',
+    number: 'border-[#1E293B] bg-[#FF6B4A] text-[#1E293B]',
+    iconWrap: 'border-[#1E293B] bg-[#FF6B4A] text-[#1E293B]',
     iconMotion: 'group-hover:-rotate-12',
     badgeText: '작은 상영관',
     accentText: 'text-[#C2410C]',
   },
   'coloring-book': {
-    card: 'border-[#1E1B4B] bg-[#ECFEFF] shadow-[5px_5px_0_#06B6D4] hover:shadow-[7px_7px_0_#06B6D4]',
-    number: 'border-[#1E1B4B] bg-[#06B6D4] text-[#1E1B4B]',
-    iconWrap: 'border-[#1E1B4B] bg-[#06B6D4] text-[#1E1B4B]',
+    card: 'border-[#1E293B] bg-[#ECFEFF] shadow-[5px_5px_0_#06B6D4] hover:shadow-[7px_7px_0_#06B6D4]',
+    number: 'border-[#1E293B] bg-[#06B6D4] text-[#1E293B]',
+    iconWrap: 'border-[#1E293B] bg-[#06B6D4] text-[#1E293B]',
     iconMotion: 'group-hover:-rotate-6',
     badgeText: '무료 자료실',
     accentText: 'text-[#0E7490]',
   },
   'gimbap-arcade': {
-    card: 'border-[#1E1B4B] bg-[#FFFBEB] shadow-[6px_6px_0_#FF5A1F] hover:shadow-[8px_8px_0_#FF5A1F]',
-    number: 'border-[#1E1B4B] bg-[#FACC15] text-[#1E1B4B]',
-    iconWrap: 'border-[#1E1B4B] bg-[#FACC15] text-[#1E1B4B]',
+    card: 'border-[#1E293B] bg-[#FFFBEB] shadow-[6px_6px_0_#FF6B4A] hover:shadow-[8px_8px_0_#FF6B4A]',
+    number: 'border-[#1E293B] bg-[#FACC15] text-[#1E293B]',
+    iconWrap: 'border-[#1E293B] bg-[#FACC15] text-[#1E293B]',
     iconMotion: 'group-hover:-rotate-6',
     badgeText: '미니게임 놀이터',
-    accentText: 'text-[#A16207]',
+    accentText: 'text-[#C2410C]',
   },
 };
 
 const NUMBER_PILL =
-  'inline-flex items-center rounded-full border-2 border-[#1E1B4B] px-2.5 py-1 text-[11px] font-bold tracking-wide tabular-nums';
+  'inline-flex items-center rounded-full border-2 border-[#1E293B] px-2.5 py-1 text-[11px] font-bold tracking-wide tabular-nums';
 
 function formatAudioTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) {
@@ -292,20 +292,20 @@ export default function App() {
   const effectiveVolume = isMuted ? 0 : volume;
 
   return (
-    <div className="relative min-h-screen text-[#1E1B4B]">
+    <div className="relative min-h-screen text-[#1E293B]">
       <PopArtStudioBackground />
 
       {/* 상단 내비게이션: 크림 화이트 바탕 + 잉크 굵은 선 */}
-      <header className="relative z-20 border-b-[3px] border-[#1E1B4B] bg-[#FFFDF7]/90 backdrop-blur-md">
+      <header className="relative z-20 border-b-[3px] border-[#1E293B] bg-[#FFFDF7]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-10 sm:py-4">
           <a href="#top" className="group flex min-w-0 items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 -rotate-6 items-center justify-center rounded-xl border-[2.5px] border-[#1E1B4B] bg-[#FACC15] text-base shadow-[2px_2px_0_#1E1B4B] transition-transform duration-200 group-hover:rotate-0 motion-reduce:transition-none"
+              className="flex h-9 w-9 shrink-0 -rotate-6 items-center justify-center rounded-xl border-[2.5px] border-[#1E293B] bg-[#FACC15] text-base shadow-[2px_2px_0_#1E293B] transition-transform duration-200 group-hover:rotate-0 motion-reduce:transition-none"
             >
               🎨
             </span>
-            <span className="truncate font-[family-name:var(--font-pop)] text-[1.05rem] tracking-tight text-[#1E1B4B] sm:text-xl">
+            <span className="truncate font-[family-name:var(--font-pop)] text-[1.05rem] tracking-tight text-[#1E293B] sm:text-xl">
               {SITE_INFO.hideoutName}
             </span>
           </a>
@@ -318,14 +318,14 @@ export default function App() {
               <a
                 key={menu.id}
                 href={`#${menu.id}`}
-                className="rounded-full border-2 border-transparent px-3 py-1.5 text-sm font-bold whitespace-nowrap text-[#3D3A5C] underline-offset-4 transition-colors hover:border-[#1E1B4B] hover:bg-white hover:text-[#1E1B4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="rounded-full border-2 border-transparent px-3 py-1.5 text-sm font-bold whitespace-nowrap text-[#475569] underline-offset-4 transition-colors hover:border-[#1E293B] hover:bg-white hover:text-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
               >
                 {menu.shortTitle ?? menu.title}
               </a>
             ))}
           </nav>
 
-          <p className="hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-[#1E1B4B] bg-[#FACC15] px-3 py-1 text-xs font-bold whitespace-nowrap text-[#1E1B4B] shadow-[2px_2px_0_#1E1B4B] sm:text-sm xl:inline-flex">
+          <p className="hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#FACC15] px-3 py-1 text-xs font-bold whitespace-nowrap text-[#1E293B] shadow-[2px_2px_0_#1E293B] sm:text-sm xl:inline-flex">
             {SITE_INFO.statusText}
           </p>
         </div>
@@ -338,7 +338,7 @@ export default function App() {
         {/* 히어로: 팝아트 창작 스튜디오 간판 */}
         <section
           aria-labelledby="hero-title"
-          className="relative overflow-hidden rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#FFFDF7] px-6 py-8 shadow-[8px_8px_0_#2563EB] sm:px-10 sm:py-12 lg:px-14 lg:py-14"
+          className="relative overflow-hidden rounded-[2rem] border-[3px] border-[#1E293B] bg-white px-6 py-8 shadow-[8px_8px_0_#FACC15] sm:px-10 sm:py-12 lg:px-14 lg:py-14"
         >
           {/* 팝 도트 바탕 */}
           <div
@@ -356,57 +356,73 @@ export default function App() {
             }}
           />
 
-          {/* 왼쪽 아래 핑크 사각 스티커 */}
+          {/* 왼쪽 아래 코랄 사각 스티커 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-8 -left-6 h-20 w-20 rotate-12 rounded-2xl border-[3px] border-[#1E1B4B] bg-[#FF2E7E]/25"
+            className="pointer-events-none absolute -bottom-8 -left-6 h-20 w-20 rotate-12 rounded-2xl border-[3px] border-[#1E293B] bg-[#FB7185]/25"
           />
 
           <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E1B4B] bg-white px-3 py-1 text-xs font-bold text-[#1E1B4B] shadow-[2px_2px_0_#1E1B4B] sm:text-sm">
-                  <span aria-hidden="true" className="text-[#FF5A1F]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1 text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] sm:text-sm">
+                  <span aria-hidden="true" className="text-[#FF6B4A]">
                     ✦
                   </span>
                   {SITE_INFO.welcomeMessage}
                 </span>
-                <span className="inline-flex items-center rounded-full border-2 border-[#1E1B4B] bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#1E1B4B] shadow-[2px_2px_0_#1E1B4B] sm:text-sm">
+                <span className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] sm:text-sm">
                   🎨 팝아트 창작 스튜디오
                 </span>
               </div>
 
               <h1
                 id="hero-title"
-                className="mt-5 font-[family-name:var(--font-pop)] text-[2.6rem] leading-[1.12] tracking-tight text-[#1E1B4B] [text-shadow:4px_4px_0_#FACC15] sm:text-6xl lg:text-[4.2rem]"
+                className="mt-5 font-[family-name:var(--font-pop)] text-[2.6rem] leading-[1.12] tracking-tight text-[#1E293B] [text-shadow:4px_4px_0_#FACC15] sm:text-6xl lg:text-[4.2rem]"
               >
                 {SITE_INFO.brand}
               </h1>
 
-              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl leading-snug text-[#FF2E7E] sm:text-3xl">
+              <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-[family-name:var(--font-display)] text-lg leading-snug text-[#475569] sm:text-xl">
+                <span className="rounded-md bg-[#FACC15]/60 px-1.5 font-bold text-[#1E293B]">
+                  {SITE_INFO.brandKorean}
+                </span>
+                {SITE_INFO.brandSubtitle.split('·').map((name, index) => (
+                  <span key={name} className="inline-flex items-center gap-2 font-bold">
+                    {index > 0 && (
+                      <span aria-hidden="true" className="text-[#FB7185]">
+                        ·
+                      </span>
+                    )}
+                    {name.trim()}
+                  </span>
+                ))}
+              </p>
+
+              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl leading-snug text-[#F43F5E] sm:text-3xl">
                 {SITE_INFO.slogan}
               </p>
             </div>
 
             {/* 스튜디오 명패 */}
-            <div className="relative w-full max-w-sm shrink-0 rounded-2xl border-[3px] border-[#1E1B4B] bg-white p-5 shadow-[5px_5px_0_#FF2E7E] lg:w-72 lg:rotate-[1.5deg]">
-              <p className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-[#FFE8DC] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C]">
+            <div className="relative w-full max-w-sm shrink-0 rounded-2xl border-[3px] border-[#1E293B] bg-white p-5 shadow-[5px_5px_0_#FB7185] lg:w-72 lg:rotate-[1.5deg]">
+              <p className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FFE8DC] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C]">
                 창작 작업실 안내
               </p>
-              <p className="mt-3 font-[family-name:var(--font-pop)] text-xl leading-snug text-[#1E1B4B]">
+              <p className="mt-3 font-[family-name:var(--font-pop)] text-xl leading-snug text-[#1E293B]">
                 그림 · 노래 · 영상
                 <br />
                 다 만드는 작업실
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#3D3A5C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                 노트 속 낭만을 하나씩 꺼내 오늘도 톡톡 튀겨 봅니다.
               </p>
               <div aria-hidden="true" className="mt-4 flex items-center gap-1.5">
-                {['#2563EB', '#FF5A1F', '#FF2E7E', '#FACC15', '#06B6D4'].map(
+                {['#0284C7', '#FF6B4A', '#FB7185', '#FACC15', '#06B6D4'].map(
                   (color) => (
                     <span
                       key={color}
-                      className="h-3.5 w-3.5 rounded-full border-2 border-[#1E1B4B]"
+                      className="h-3.5 w-3.5 rounded-full border-2 border-[#1E293B]"
                       style={{ backgroundColor: color }}
                     />
                   ),
@@ -427,7 +443,7 @@ export default function App() {
                 <a
                   key={menu.id}
                   href={`#${menu.id}`}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border-[3px] p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 ${
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border-[3px] p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 ${
                     isArcade ? 'sm:col-span-2 lg:col-span-4' : ''
                   } ${theme.card}`}
                 >
@@ -435,9 +451,9 @@ export default function App() {
                   {menu.id === 'romantic-fm' && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-7 -bottom-7 h-24 w-24 rounded-full border-2 border-dashed border-[#FF2E7E]/45"
+                      className="pointer-events-none absolute -right-7 -bottom-7 h-24 w-24 rounded-full border-2 border-dashed border-[#FB7185]/45"
                     >
-                      <div className="m-3 h-18 w-18 rounded-full border-2 border-[#FF2E7E]/25" />
+                      <div className="m-3 h-18 w-18 rounded-full border-2 border-[#FB7185]/25" />
                     </div>
                   )}
 
@@ -445,7 +461,7 @@ export default function App() {
                   {menu.id === 'gimbap-theater' && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-3 bottom-3 h-10 w-10 rounded-lg border-2 border-dashed border-[#FF5A1F]/50"
+                      className="pointer-events-none absolute right-3 bottom-3 h-10 w-10 rounded-lg border-2 border-dashed border-[#FF6B4A]/50"
                     />
                   )}
 
@@ -458,17 +474,17 @@ export default function App() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-7 -bottom-12 h-36 w-36 rounded-full border-2 border-dashed border-[#FF5A1F]/40"
+                        className="pointer-events-none absolute -right-7 -bottom-12 h-36 w-36 rounded-full border-2 border-dashed border-[#FF6B4A]/40"
                       >
-                        <div className="m-5 h-24 w-24 rounded-full border-2 border-[#FF5A1F]/25" />
+                        <div className="m-5 h-24 w-24 rounded-full border-2 border-[#FF6B4A]/25" />
                       </div>
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-6 right-24 hidden h-4 w-4 rotate-12 rounded-[4px] border-2 border-[#1E1B4B] bg-[#FF2E7E] sm:block"
+                        className="pointer-events-none absolute top-6 right-24 hidden h-4 w-4 rotate-12 rounded-[4px] border-2 border-[#1E293B] bg-[#FB7185] sm:block"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-14 right-40 hidden h-3.5 w-3.5 rounded-full border-2 border-[#1E1B4B] bg-[#06B6D4] sm:block"
+                        className="pointer-events-none absolute top-14 right-40 hidden h-3.5 w-3.5 rounded-full border-2 border-[#1E293B] bg-[#06B6D4] sm:block"
                       />
                     </>
                   )}
@@ -494,16 +510,16 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      <h2 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#1E1B4B] sm:text-[1.6rem]">
+                      <h2 className="font-[family-name:var(--font-display)] text-2xl leading-snug text-[#1E293B] sm:text-[1.6rem]">
                         {menu.title}
                       </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#3D3A5C]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
                         {menu.subtitle}
                       </p>
                     </div>
 
                     {isArcade && (
-                      <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-[2.5px] border-[#1E1B4B] bg-[#FF5A1F] px-4 py-2 text-sm font-bold whitespace-nowrap text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B] transition-transform duration-150 group-hover:-translate-y-0.5 sm:mt-0">
+                      <span className="mt-3 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-[2.5px] border-[#1E293B] bg-[#FF6B4A] px-4 py-2 text-sm font-bold whitespace-nowrap text-[#1E293B] shadow-[3px_3px_0_#1E293B] transition-transform duration-150 group-hover:-translate-y-0.5 sm:mt-0">
                         🕹️ 지금 플레이 →
                       </span>
                     )}
@@ -514,21 +530,21 @@ export default function App() {
           </div>
         </nav>
 
-        {/* 섹션 01: 낭만쟁이 사용설명서 (기존 콘텐츠 100% 유지) */}
+        {/* 섹션 01: 자기소개 */}
         <section
           id="manual"
           aria-labelledby="manual-heading"
           className="mt-12 scroll-mt-24 space-y-5 sm:mt-14 sm:space-y-6"
         >
           {/* 자기소개 카드 */}
-          <div className="relative overflow-hidden rounded-[2rem] border-[3px] border-[#1E1B4B] bg-white p-6 shadow-[7px_7px_0_#2563EB] sm:p-10 lg:p-12">
-            <div className="border-b-[2.5px] border-[#1E1B4B]/15 pb-5">
-              <p className={`${NUMBER_PILL} border-[#1E1B4B] bg-[#2563EB] text-white`}>
-                01 · 낭만쟁이 사용설명서
+          <div className="relative overflow-hidden rounded-[2rem] border-[3px] border-[#1E293B] bg-white p-6 shadow-[7px_7px_0_#0284C7] sm:p-10 lg:p-12">
+            <div className="border-b-[2.5px] border-[#1E293B]/15 pb-5">
+              <p className={`${NUMBER_PILL} border-[#1E293B] bg-[#0284C7] text-white`}>
+                01 · 자기소개
               </p>
               <h2
                 id="manual-heading"
-                className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E1B4B] sm:text-4xl"
+                className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B] sm:text-4xl"
               >
                 {ORIGINAL_INTRO.sectionTitle}
               </h2>
@@ -536,7 +552,7 @@ export default function App() {
 
             <div className="mt-8 flex flex-col items-center gap-8 md:flex-row md:items-center md:gap-10">
               <div className="w-full max-w-[380px] shrink-0 md:w-[340px] lg:w-[380px]">
-                <div className="overflow-hidden rounded-2xl border-[3px] border-[#1E1B4B] bg-[#EEF3FF] shadow-[5px_5px_0_#FF2E7E] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div className="overflow-hidden rounded-2xl border-[3px] border-[#1E293B] bg-[#FFF7ED] shadow-[5px_5px_0_#FB7185] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   {!imageError ? (
                     <img
                       src={ORIGINAL_INTRO.imageSrc}
@@ -547,7 +563,7 @@ export default function App() {
                     />
                   ) : (
                     <div className="flex aspect-video w-full items-center justify-center">
-                      <span className="text-base font-medium text-[#3D3A5C]">
+                      <span className="text-base font-medium text-[#475569]">
                         김밥 패밀리 이미지
                       </span>
                     </div>
@@ -556,20 +572,20 @@ export default function App() {
               </div>
 
               <div className="flex-1 text-center md:text-left">
-                <p className="text-sm font-bold text-[#1D4ED8]">
+                <p className="text-sm font-bold text-[#0369A1]">
                   {ORIGINAL_INTRO.nicknameLabel}
                 </p>
-                <h3 className="mt-2 font-[family-name:var(--font-pop)] text-4xl leading-tight tracking-tight text-[#1E1B4B] [text-wrap:balance] sm:text-5xl">
-                  <span className="inline-block -rotate-1 border-[2.5px] border-[#1E1B4B] bg-[#FACC15] px-2.5 py-0.5 shadow-[3px_3px_0_#1E1B4B]">
+                <h3 className="mt-2 font-[family-name:var(--font-pop)] text-4xl leading-tight tracking-tight text-[#1E293B] [text-wrap:balance] sm:text-5xl">
+                  <span className="inline-block -rotate-1 border-[2.5px] border-[#1E293B] bg-[#FACC15] px-2.5 py-0.5 shadow-[3px_3px_0_#1E293B]">
                     {ORIGINAL_INTRO.nickname}
                   </span>
                 </h3>
 
-                <div className="mt-6 border-t-[2.5px] border-dashed border-[#1E1B4B]/20 pt-5">
-                  <p className="text-sm font-bold text-[#1D4ED8]">
+                <div className="mt-6 border-t-[2.5px] border-dashed border-[#1E293B]/20 pt-5">
+                  <p className="text-sm font-bold text-[#0369A1]">
                     {ORIGINAL_INTRO.oneLinerLabel}
                   </p>
-                  <p className="mt-2 text-lg leading-relaxed font-medium text-[#3D3A5C] sm:text-xl sm:leading-relaxed">
+                  <p className="mt-2 text-lg leading-relaxed font-medium text-[#475569] sm:text-xl sm:leading-relaxed">
                     {ORIGINAL_INTRO.oneLiner}
                   </p>
                 </div>
@@ -578,52 +594,52 @@ export default function App() {
           </div>
 
           {/* 하고 싶은 일 (옐로우 포인트 카드) */}
-          <div className="rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#FEF3C7] p-6 shadow-[7px_7px_0_#FF5A1F] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10">
-            <h3 className="font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E1B4B]">
+          <div className="rounded-[2rem] border-[3px] border-[#1E293B] bg-[#FEF3C7] p-6 shadow-[7px_7px_0_#FF6B4A] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-10">
+            <h3 className="font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B]">
               {ORIGINAL_INTRO.aspirationTitle}
             </h3>
-            <p className="mt-3 text-lg leading-relaxed font-medium text-[#3D3A5C] sm:text-xl sm:leading-relaxed">
+            <p className="mt-3 text-lg leading-relaxed font-medium text-[#475569] sm:text-xl sm:leading-relaxed">
               {ORIGINAL_INTRO.aspiration}
             </p>
           </div>
         </section>
 
-        {/* 섹션 02: 낭만 FM (핫핑크 포인트) */}
+        {/* 섹션 02: 낭만 FM (코랄 핑크 포인트) */}
         <section
           id={ROMANTIC_FM_CONTENT.id}
           aria-labelledby="romantic-fm-heading"
-          className="mt-12 scroll-mt-24 rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#FFF0F6] p-6 shadow-[7px_7px_0_#FF2E7E] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-9"
+          className="mt-12 scroll-mt-24 rounded-[2rem] border-[3px] border-[#1E293B] bg-[#FFF0F6] p-6 shadow-[7px_7px_0_#FB7185] transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-9"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 border-b-[2.5px] border-[#1E1B4B]/15 pb-4">
-              <span className={`${NUMBER_PILL} border-[#1E1B4B] bg-[#FF2E7E] text-[#1E1B4B]`}>
+            <div className="flex items-center justify-between gap-3 border-b-[2.5px] border-[#1E293B]/15 pb-4">
+              <span className={`${NUMBER_PILL} border-[#1E293B] bg-[#FB7185] text-[#1E293B]`}>
                 {ROMANTIC_FM_CONTENT.number} · 선곡 · 음악방
               </span>
               <Disc3
-                className="h-5 w-5 shrink-0 text-[#C81E63]"
+                className="h-5 w-5 shrink-0 text-[#E11D48]"
                 aria-hidden="true"
               />
             </div>
 
             <h2
               id="romantic-fm-heading"
-              className="mt-4 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E1B4B]"
+              className="mt-4 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B]"
             >
               {ROMANTIC_FM_CONTENT.title}
             </h2>
 
-            <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#C81E63] sm:text-2xl">
+            <p className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[#E11D48] sm:text-2xl">
               {ROMANTIC_FM_CONTENT.subtitle}
             </p>
 
             {ROMANTIC_FM_CONTENT.description && (
-              <p className="mt-3 text-base leading-relaxed text-[#3D3A5C]">
+              <p className="mt-3 text-base leading-relaxed text-[#475569]">
                 {ROMANTIC_FM_CONTENT.description}
               </p>
             )}
 
             {/* 낭만 FM 오디오 플레이어 (자동 재생 없음) */}
-            <div className="mt-5 rounded-2xl border-[2.5px] border-[#1E1B4B] bg-white p-4 shadow-[4px_4px_0_#1E1B4B] sm:p-5">
+            <div className="mt-5 rounded-2xl border-[2.5px] border-[#1E293B] bg-white p-4 shadow-[4px_4px_0_#1E293B] sm:p-5">
               <audio
                 ref={audioRef}
                 src={currentTrack.audioUrl}
@@ -659,7 +675,7 @@ export default function App() {
                       ? `${currentTrack.title} 일시정지`
                       : `${currentTrack.title} 재생`
                   }
-                  className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-[#1E1B4B] bg-[#FF2E7E] text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF5C9C] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-[#1E293B] bg-[#FB7185] text-[#1E293B] shadow-[3px_3px_0_#1E293B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FDA4AF] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                 >
                   {isPlaying ? (
                     <Pause className="h-5 w-5" aria-hidden="true" />
@@ -669,7 +685,7 @@ export default function App() {
                 </button>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#1E1B4B] sm:text-2xl">
+                  <p className="truncate font-[family-name:var(--font-display)] text-xl text-[#1E293B] sm:text-2xl">
                     {currentTrack.title}
                   </p>
                   <p className="mt-0.5 text-[11px] font-bold text-[#5C6B72] tabular-nums sm:text-xs">
@@ -690,9 +706,9 @@ export default function App() {
                     handleSeekChange(Number(event.currentTarget.value))
                   }
                   aria-label="재생 진행 바"
-                  className="pop-range h-3 w-full cursor-pointer appearance-none rounded-full border-2 border-[#1E1B4B] accent-[#FF2E7E] disabled:cursor-default"
+                  className="pop-range h-3 w-full cursor-pointer appearance-none rounded-full border-2 border-[#1E293B] accent-[#FB7185] disabled:cursor-default"
                   style={{
-                    background: `linear-gradient(to right, #FF2E7E ${progressPercent}%, #FFE1ED ${progressPercent}%)`,
+                    background: `linear-gradient(to right, #FB7185 ${progressPercent}%, #FFE1ED ${progressPercent}%)`,
                   }}
                 />
               </div>
@@ -702,7 +718,7 @@ export default function App() {
                   type="button"
                   onClick={handleToggleMute}
                   aria-label={isMuted ? '음소거 해제' : '음소거'}
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent text-[#C81E63] transition-colors hover:border-[#1E1B4B] hover:bg-[#FFF0F6] hover:text-[#1E1B4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent text-[#E11D48] transition-colors hover:border-[#1E293B] hover:bg-[#FFF0F6] hover:text-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                 >
                   {effectiveVolume === 0 ? (
                     <VolumeX className="h-4 w-4" aria-hidden="true" />
@@ -721,9 +737,9 @@ export default function App() {
                     handleVolumeChange(Number(event.currentTarget.value))
                   }
                   aria-label="볼륨 조절"
-                  className="pop-range-sm h-2.5 w-24 cursor-pointer appearance-none rounded-full border-2 border-[#1E1B4B] accent-[#FF2E7E]"
+                  className="pop-range-sm h-2.5 w-24 cursor-pointer appearance-none rounded-full border-2 border-[#1E293B] accent-[#FB7185]"
                   style={{
-                    background: `linear-gradient(to right, #FF2E7E ${effectiveVolume * 100}%, #FFE1ED ${effectiveVolume * 100}%)`,
+                    background: `linear-gradient(to right, #FB7185 ${effectiveVolume * 100}%, #FFE1ED ${effectiveVolume * 100}%)`,
                   }}
                 />
               </div>
@@ -732,10 +748,10 @@ export default function App() {
             {/* 낭만 FM 플레이리스트 — 곡을 누르면 그 곡으로 바뀌며 바로 이어집니다 */}
             <div className="mt-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-[family-name:var(--font-display)] text-lg text-[#1E1B4B] sm:text-xl">
+                <h3 className="font-[family-name:var(--font-display)] text-lg text-[#1E293B] sm:text-xl">
                   오늘의 선곡
                 </h3>
-                <span className="rounded-full border-2 border-[#1E1B4B] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#C81E63] tabular-nums">
+                <span className="rounded-full border-2 border-[#1E293B] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#E11D48] tabular-nums">
                   {fmTracks.length}곡
                 </span>
               </div>
@@ -755,32 +771,32 @@ export default function App() {
                             ? `${track.title} 일시정지`
                             : `${track.title} 재생`
                         }
-                        className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border-[2.5px] border-[#1E1B4B] px-3 py-2.5 text-left transition-[background-color,transform,box-shadow] duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border-[2.5px] border-[#1E293B] px-3 py-2.5 text-left transition-[background-color,transform,box-shadow] duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] ${
                           isCurrent
-                            ? 'bg-[#FF2E7E] shadow-[3px_3px_0_#1E1B4B]'
+                            ? 'bg-[#FB7185] shadow-[3px_3px_0_#1E293B]'
                             : 'bg-white shadow-[3px_3px_0_#FFE1ED] hover:bg-[#FFF5F9]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#1E1B4B] text-xs font-bold tabular-nums ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#1E293B] text-xs font-bold tabular-nums ${
                             isCurrent
-                              ? 'bg-[#1E1B4B] text-white'
-                              : 'bg-[#FFE1ED] text-[#C81E63]'
+                              ? 'bg-[#1E293B] text-white'
+                              : 'bg-[#FFE1ED] text-[#E11D48]'
                           }`}
                         >
                           {String(index + 1).padStart(2, '0')}
                         </span>
 
                         <span className="min-w-0 flex-1">
-                          <span className="block font-[family-name:var(--font-display)] text-base leading-snug break-keep text-[#1E1B4B] sm:text-xl">
+                          <span className="block font-[family-name:var(--font-display)] text-base leading-snug break-keep text-[#1E293B] sm:text-xl">
                             {track.title}
                           </span>
                           {track.note && (
                             <span
                               className={`mt-0.5 block truncate text-[11px] font-bold sm:text-xs ${
                                 isCurrent
-                                  ? 'text-[#1E1B4B]/80'
+                                  ? 'text-[#1E293B]/80'
                                   : 'text-[#5C6B72]'
                               }`}
                             >
@@ -790,7 +806,7 @@ export default function App() {
                         </span>
 
                         {isNowPlaying ? (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#C81E63] sm:px-2">
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E293B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#E11D48] sm:px-2">
                             <AudioLines
                               className="h-3.5 w-3.5 animate-pulse motion-reduce:animate-none"
                               aria-hidden="true"
@@ -798,13 +814,13 @@ export default function App() {
                             <span className="hidden sm:inline">재생 중</span>
                           </span>
                         ) : isCurrent ? (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E1B4B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#1E1B4B] sm:px-2">
+                          <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-[#1E293B] bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#1E293B] sm:px-2">
                             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                             <span className="hidden sm:inline">선택됨</span>
                           </span>
                         ) : (
                           <Play
-                            className="h-4 w-4 shrink-0 text-[#C81E63]"
+                            className="h-4 w-4 shrink-0 text-[#E11D48]"
                             aria-hidden="true"
                           />
                         )}
@@ -819,7 +835,7 @@ export default function App() {
           {/* LP판 · 턴테이블 · 머그컵 장식 일러스트 (팝 컬러) */}
           <div
             aria-hidden="true"
-            className="mt-6 flex items-center justify-center border-t-[2.5px] border-dashed border-[#1E1B4B]/20 pt-5 lg:mt-0 lg:border-t-0 lg:border-l-[2.5px] lg:border-l-[#1E1B4B]/15 lg:pt-0 lg:pl-7"
+            className="mt-6 flex items-center justify-center border-t-[2.5px] border-dashed border-[#1E293B]/20 pt-5 lg:mt-0 lg:border-t-0 lg:border-l-[2.5px] lg:border-l-[#1E293B]/15 lg:pt-0 lg:pl-7"
           >
             <svg
               className="w-full max-w-[330px]"
@@ -830,7 +846,7 @@ export default function App() {
               <text
                 x="24"
                 y="30"
-                fill="#FF2E7E"
+                fill="#FB7185"
                 fontSize="20"
                 fontWeight="700"
               >
@@ -839,7 +855,7 @@ export default function App() {
               <text
                 x="204"
                 y="24"
-                fill="#2563EB"
+                fill="#0284C7"
                 fontSize="17"
                 fontWeight="700"
               >
@@ -853,8 +869,8 @@ export default function App() {
                 width="172"
                 height="84"
                 rx="14"
-                fill="#2563EB"
-                stroke="#1E1B4B"
+                fill="#0284C7"
+                stroke="#1E293B"
                 strokeWidth="3"
               />
               <rect
@@ -864,7 +880,7 @@ export default function App() {
                 height="68"
                 rx="10"
                 fill="#FFFDF7"
-                stroke="#1E1B4B"
+                stroke="#1E293B"
                 strokeWidth="2.5"
               />
 
@@ -880,8 +896,8 @@ export default function App() {
                   cx="94"
                   cy="76"
                   r="29"
-                  fill="#1E1B4B"
-                  stroke="#1E1B4B"
+                  fill="#1E293B"
+                  stroke="#1E293B"
                   strokeWidth="2"
                 />
                 <circle
@@ -904,7 +920,7 @@ export default function App() {
                   cx="94"
                   cy="76"
                   r="10.5"
-                  fill="#FF2E7E"
+                  fill="#FB7185"
                   stroke="#FFFDF7"
                   strokeWidth="2"
                 />
@@ -918,12 +934,12 @@ export default function App() {
                 cy="54"
                 r="6"
                 fill="#FACC15"
-                stroke="#1E1B4B"
+                stroke="#1E293B"
                 strokeWidth="2"
               />
               <path
                 d="M162 54 L144 82 L126 86"
-                stroke="#FF5A1F"
+                stroke="#FF6B4A"
                 strokeWidth="3.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -935,22 +951,22 @@ export default function App() {
                 height="6"
                 rx="2"
                 transform="rotate(-14 120 83)"
-                fill="#1E1B4B"
+                fill="#1E293B"
               />
-              <circle cx="164" cy="96" r="4" fill="#1E1B4B" />
-              <circle cx="149" cy="96" r="3" fill="#FF5A1F" />
+              <circle cx="164" cy="96" r="4" fill="#1E293B" />
+              <circle cx="149" cy="96" r="3" fill="#FF6B4A" />
 
               {/* 머그컵 & 김 */}
               <path
                 d="M254 44 C248 34, 260 26, 254 16"
-                stroke="#FF2E7E"
+                stroke="#FB7185"
                 strokeOpacity="0.55"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
               <path
                 d="M270 42 C264 32, 276 24, 270 14"
-                stroke="#2563EB"
+                stroke="#0284C7"
                 strokeOpacity="0.5"
                 strokeWidth="2.4"
                 strokeLinecap="round"
@@ -961,22 +977,22 @@ export default function App() {
                 rx="36"
                 ry="7"
                 fill="#FACC15"
-                stroke="#1E1B4B"
+                stroke="#1E293B"
                 strokeWidth="2.5"
               />
               <path
                 d="M291 66 H298 C304 66 308 71 308 77 C308 83 304 88 298 88 H291"
-                stroke="#1E1B4B"
+                stroke="#1E293B"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
                 d="M237 58 H291 V86 C291 100 280 109 264 109 C248 109 237 100 237 86 V58 Z"
                 fill="#FFFFFF"
-                stroke="#1E1B4B"
+                stroke="#1E293B"
                 strokeWidth="2.5"
               />
-              <ellipse cx="264" cy="58" rx="27" ry="6" fill="#FF5A1F" />
+              <ellipse cx="264" cy="58" rx="27" ry="6" fill="#FF6B4A" />
               <ellipse
                 cx="264"
                 cy="58"
@@ -995,15 +1011,15 @@ export default function App() {
           aria-labelledby="gimbap-theater-heading"
           className="mt-12 scroll-mt-24 space-y-5 sm:space-y-6"
         >
-          <div className="rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#FFF2EA] p-6 shadow-[7px_7px_0_#FF5A1F] sm:p-9">
+          <div className="rounded-[2rem] border-[3px] border-[#1E293B] bg-[#FFF2EA] p-6 shadow-[7px_7px_0_#FF6B4A] sm:p-9">
             <div className="flex flex-col items-center gap-7 md:flex-row md:items-center md:justify-between">
               <div className="flex-1 text-center md:text-left">
-                <p className={`${NUMBER_PILL} border-[#1E1B4B] bg-[#FF5A1F] text-[#1E1B4B]`}>
+                <p className={`${NUMBER_PILL} border-[#1E293B] bg-[#FF6B4A] text-[#1E293B]`}>
                   {GIMBAP_THEATER_CONTENT.number} · 작은 상영관
                 </p>
                 <h2
                   id="gimbap-theater-heading"
-                  className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E1B4B] sm:text-4xl"
+                  className="mt-3 font-[family-name:var(--font-pop)] text-3xl tracking-tight text-[#1E293B] sm:text-4xl"
                 >
                   {GIMBAP_THEATER_CONTENT.title}
                 </h2>
@@ -1015,14 +1031,14 @@ export default function App() {
                   </p>
                 </div>
 
-                <p className="mt-3 text-base leading-relaxed text-[#3D3A5C]">
+                <p className="mt-3 text-base leading-relaxed text-[#475569]">
                   {GIMBAP_THEATER_CONTENT.description}
                 </p>
               </div>
 
               {/* 김밥 극장 대표 이미지 (원본 비율 유지) */}
               <div className="w-full max-w-[340px] shrink-0 md:w-[300px] lg:w-[340px]">
-                <div className="overflow-hidden rounded-2xl border-[3px] border-[#1E1B4B] bg-[#FFE8DC] shadow-[5px_5px_0_#1E1B4B]">
+                <div className="overflow-hidden rounded-2xl border-[3px] border-[#1E293B] bg-[#FFE8DC] shadow-[5px_5px_0_#1E293B]">
                   {!failedThumbnails['banner'] ? (
                     <img
                       src={GIMBAP_THEATER_CONTENT.bannerImageUrl}
@@ -1038,7 +1054,7 @@ export default function App() {
                     />
                   ) : (
                     <div className="flex aspect-video w-full items-center justify-center">
-                      <span className="text-sm font-medium text-[#3D3A5C]">
+                      <span className="text-sm font-medium text-[#475569]">
                         김밥 패밀리 단체 사진
                       </span>
                     </div>
@@ -1072,11 +1088,11 @@ export default function App() {
               return (
                 <article
                   key={video.slotNumber}
-                  className="flex flex-col justify-between rounded-3xl border-[3px] border-[#1E1B4B] bg-white p-5 shadow-[5px_5px_0_#FF5A1F] transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
+                  className="flex flex-col justify-between rounded-3xl border-[3px] border-[#1E293B] bg-white p-5 shadow-[5px_5px_0_#FF6B4A] transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
                 >
                   <div>
                     <div className="mb-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full border-2 border-[#1E1B4B] bg-[#FFE8DC] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C] tabular-nums">
+                      <span className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#FFE8DC] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C] tabular-nums">
                         {video.slotNumber}
                       </span>
                       <Film
@@ -1092,7 +1108,7 @@ export default function App() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${displayTitle} 유튜브로 보기`}
-                        className="group relative block w-full overflow-hidden rounded-2xl border-[2.5px] border-[#1E1B4B] bg-[#FFE8DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                        className="group relative block w-full overflow-hidden rounded-2xl border-[2.5px] border-[#1E293B] bg-[#FFE8DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                       >
                         {hasThumbnail ? (
                           <img
@@ -1109,9 +1125,9 @@ export default function App() {
                           />
                         ) : (
                           <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 text-[#C2410C]">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-[#1E1B4B] bg-[#FACC15]">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-[#1E293B] bg-[#FACC15]">
                               <Play
-                                className="ml-0.5 h-5 w-5 text-[#1E1B4B]"
+                                className="ml-0.5 h-5 w-5 text-[#1E293B]"
                                 aria-hidden="true"
                               />
                             </div>
@@ -1122,10 +1138,10 @@ export default function App() {
                         )}
                       </a>
                     ) : (
-                      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#FF5A1F]/60 bg-[#FFE8DC]/70 text-[#C2410C]">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-[#1E1B4B] bg-[#FACC15]">
+                      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#FF6B4A]/60 bg-[#FFE8DC]/70 text-[#C2410C]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-[#1E293B] bg-[#FACC15]">
                           <Play
-                            className="ml-0.5 h-5 w-5 text-[#1E1B4B]"
+                            className="ml-0.5 h-5 w-5 text-[#1E293B]"
                             aria-hidden="true"
                           />
                         </div>
@@ -1136,18 +1152,18 @@ export default function App() {
                     )}
 
                     {/* 작품 제목 및 소개 공간 */}
-                    <h3 className="mt-4 font-[family-name:var(--font-display)] text-xl leading-snug text-[#1E1B4B] [text-wrap:balance] sm:text-2xl">
+                    <h3 className="mt-4 font-[family-name:var(--font-display)] text-xl leading-snug text-[#1E293B] [text-wrap:balance] sm:text-2xl">
                       {displayTitle}
                     </h3>
                     {video.description && video.description.trim().length > 0 && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#3D3A5C] sm:text-[0.9375rem]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-[0.9375rem]">
                         {video.description}
                       </p>
                     )}
                   </div>
 
                   {/* 재생 버튼 영역 */}
-                  <div className="mt-5 border-t-[2.5px] border-dashed border-[#1E1B4B]/15 pt-4">
+                  <div className="mt-5 border-t-[2.5px] border-dashed border-[#1E293B]/15 pt-4">
                     {hasYoutubeLink || hasInstagramLink ? (
                       <div className="flex flex-col gap-2.5">
                         {hasYoutubeLink && (
@@ -1155,7 +1171,7 @@ export default function App() {
                             href={video.youtubeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E1B4B] bg-[#FF5A1F] px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#1E1B4B] shadow-[3px_3px_0_#1E1B4B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF7A45] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-[#FF6B4A] px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#1E293B] shadow-[3px_3px_0_#1E293B] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FF5722] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                           >
                             <Play
                               className="h-4 w-4 shrink-0"
@@ -1169,7 +1185,7 @@ export default function App() {
                             href={video.instagramUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E1B4B] bg-white px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#C2410C] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FFF2EA] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-white px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#C2410C] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#FFF2EA] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                           >
                             <ExternalLink
                               className="h-4 w-4 shrink-0"
@@ -1190,16 +1206,16 @@ export default function App() {
                                 : video.slotNumber,
                             )
                           }
-                          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E1B4B] bg-white px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#C2410C] transition-colors duration-150 hover:bg-[#FFF2EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-[2.5px] border-[#1E293B] bg-white px-4 py-2.5 text-sm font-bold whitespace-nowrap text-[#C2410C] transition-colors duration-150 hover:bg-[#FFF2EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
                         >
                           <Play
-                            className="h-4 w-4 shrink-0 text-[#FF5A1F]"
+                            className="h-4 w-4 shrink-0 text-[#FF6B4A]"
                             aria-hidden="true"
                           />
                           <span>유튜브 재생 연결 대기</span>
                         </button>
                         {isPendingNoticeOpen && (
-                          <p className="mt-2 text-center text-xs leading-relaxed text-[#3D3A5C]">
+                          <p className="mt-2 text-center text-xs leading-relaxed text-[#475569]">
                             유튜브 영상 링크가 등록되면 이곳에서 바로 감상하실 수
                             있습니다.
                           </p>
@@ -1220,7 +1236,7 @@ export default function App() {
         <ColoringBookSection />
 
         {/* 하단 문구: 잉크색 팝아트 간판 */}
-        <footer className="mt-12 rounded-[2rem] border-[3px] border-[#1E1B4B] bg-[#1E1B4B] px-6 py-9 text-center shadow-[7px_7px_0_#FACC15] sm:mt-14 sm:px-10 sm:py-10">
+        <footer className="mt-12 rounded-[2rem] border-[3px] border-[#1E293B] bg-[#1E293B] px-6 py-9 text-center shadow-[7px_7px_0_#FACC15] sm:mt-14 sm:px-10 sm:py-10">
           <p className="font-[family-name:var(--font-pop)] text-2xl tracking-wide text-[#FFFDF7] sm:text-3xl">
             {SITE_INFO.footerQuote}
           </p>
@@ -1228,7 +1244,7 @@ export default function App() {
             aria-hidden="true"
             className="mt-4 flex items-center justify-center gap-1.5"
           >
-            {['#2563EB', '#FF2E7E', '#FF5A1F', '#FACC15', '#06B6D4'].map(
+            {['#0284C7', '#FB7185', '#FF6B4A', '#FACC15', '#06B6D4'].map(
               (color) => (
                 <span
                   key={color}

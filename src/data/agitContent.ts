@@ -65,10 +65,14 @@ export interface GimbapTheaterContent {
 }
 
 export const SITE_INFO = {
-  brand: '씩씩한 낭만쟁이',
-  hideoutName: '씩씩한 낭만쟁이의 아지트',
+  brand: 'MomDaeRo',
+  /** 한글 브랜드 이름 — 대제목 옆에 작게 보여 줍니다. */
+  brandKorean: '맘대로',
+  /** 대제목 아래에 붙는 브랜드 안내 — MomDaeRo 아래에 있는 이름들 (· 로 구분) */
+  brandSubtitle: '씩씩한 낭만쟁이 · 피크닉 김밥패밀리',
+  hideoutName: 'MomDaeRo의 아지트',
   slogan: '현실은 씩씩하게, 마음은 낭만적으로.',
-  welcomeMessage: '어서 오세요, 낭만쟁이의 아지트입니다.',
+  welcomeMessage: '어서 오세요, MomDaeRo의 아지트입니다.',
   statusText: '오늘도 상상력 정상 영업 중',
   footerQuote: '인생은 업데이트 중, 낭만은 품절 없음.',
 } as const;
@@ -77,9 +81,9 @@ export const MENU_CARDS: MenuCardMeta[] = [
   {
     id: 'manual',
     number: '01',
-    title: '낭만쟁이 사용설명서',
-    subtitle: '자기소개와 하고 싶은 일',
-    shortTitle: '사용설명서',
+    title: '자기소개',
+    subtitle: '나와 하고 싶은 일',
+    shortTitle: '자기소개',
   },
   {
     id: 'romantic-fm',
@@ -117,9 +121,9 @@ export const ORIGINAL_INTRO = {
   nickname: '씩씩한 낭만쟁이',
   oneLinerLabel: '한마디',
   oneLiner:
-    '노트 속 꿈을 하나씩 현실로 꺼내고 있습니다. 배우는 설렘으로 오늘도 씩씩하게 나아갑니다!',
+    '하고 싶은 건 일단 저지르고 보는 씩씩한 낭만쟁이! 매일의 일상을 유쾌한 노래와 그림으로 만들고 있어요.',
   aspirationTitle: '하고 싶은 일',
-  aspiration: '상상은 현실로, 아이디어는 작품으로.',
+  aspiration: '평범한 하루 속 웃음 포인트를 노래와 이야기로 꾹꾹 담아내기',
 } as const;
 
 /**

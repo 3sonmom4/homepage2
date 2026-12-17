@@ -6,13 +6,13 @@
   --font-pop: "Black Han Sans", "Yeon Sung", "IBM Plex Sans KR", sans-serif;
 
   /* 팝아트 창작 스튜디오 색상 */
-  --color-ink: #1e1b4b;
-  --color-ink-soft: #3d3a5c;
+  --color-ink: #1E293B;
+  --color-ink-soft: #475569;
   --color-pop-cream: #fffdf7;
-  --color-pop-cobalt: #2563eb;
-  --color-pop-cobalt-deep: #1d4ed8;
-  --color-pop-orange: #ff5a1f;
-  --color-pop-pink: #ff2e7e;
+  --color-pop-sky: #0284C7;
+  --color-pop-sky-deep: #0369A1;
+  --color-pop-orange: #FF6B4A;
+  --color-pop-coral: #FB7185;
   --color-pop-yellow: #facc15;
   --color-pop-cyan: #06b6d4;
   --color-pop-emerald: #059669;
@@ -29,9 +29,9 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #fffdf7;
-    background-image: linear-gradient(#fffdf7, #fffdf7);
-    color: #1e1b4b;
+    background-color: #fffbeb;
+    background-image: linear-gradient(#fffbeb, #fffbeb);
+    color: #1E293B;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
@@ -40,32 +40,32 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #fffdf7;
-    background-image: linear-gradient(#fffdf7, #fffdf7);
-    color: #1e1b4b;
+    background-color: #fffbeb;
+    background-image: linear-gradient(#fffbeb, #fffbeb);
+    color: #1E293B;
   }
 
   ::selection {
     background-color: #facc15;
-    color: #1e1b4b;
+    color: #1E293B;
   }
 }
 
 /* 바탕 무늬: 팝 도트 · 모눈 */
 @utility pop-dots {
-  background-image: radial-gradient(rgba(30, 27, 75, 0.14) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(rgba(30, 41, 59, 0.10) 1.5px, transparent 1.6px);
   background-size: 18px 18px;
 }
 
 @utility pop-dots-soft {
-  background-image: radial-gradient(rgba(30, 27, 75, 0.1) 1.4px, transparent 1.5px);
+  background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1.4px, transparent 1.5px);
   background-size: 16px 16px;
 }
 
 @utility pop-grid {
   background-image:
-    linear-gradient(to right, rgba(30, 27, 75, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 27, 75, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 41, 59, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.06) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
@@ -92,8 +92,8 @@
   }
 
   /* 코너별 파스텔 바탕 (01~05 메뉴 카드·섹션) */
-  [class~="bg-[#EEF3FF]"] {
-    background-image: linear-gradient(#eef3ff, #eef3ff);
+  [class~="bg-[#FFF7ED]"] {
+    background-image: linear-gradient(#fff7ed, #fff7ed);
   }
 
   [class~="bg-[#FFF0F6]"] {
@@ -144,26 +144,26 @@
   html,
   body {
     color-scheme: only light;
-    background-color: #fffdf7 !important;
-    background-image: linear-gradient(#fffdf7, #fffdf7) !important;
-    color: #1e1b4b !important;
+    background-color: #fffbeb !important;
+    background-image: linear-gradient(#fffbeb, #fffbeb) !important;
+    color: #1E293B !important;
   }
 
   /* 밝은 바탕 위의 글자는 어두운 잉크색을 유지 */
-  [class~="text-[#1E1B4B]"] {
-    color: #1e1b4b !important;
+  [class~="text-[#1E293B]"] {
+    color: #1e293b !important;
   }
 
-  [class~="text-[#3D3A5C]"] {
-    color: #3d3a5c !important;
+  [class~="text-[#475569]"] {
+    color: #475569 !important;
   }
 
   [class~="text-[#C2410C]"] {
     color: #c2410c !important;
   }
 
-  [class~="text-[#C81E63]"] {
-    color: #c81e63 !important;
+  [class~="text-[#E11D48]"] {
+    color: #E11D48 !important;
   }
 }
 
@@ -175,8 +175,8 @@
   height: 18px;
   border-radius: 9999px;
   background-color: #fffdf7;
-  border: 3px solid #1e1b4b;
-  box-shadow: 2px 2px 0 #1e1b4b;
+  border: 3px solid #1E293B;
+  box-shadow: 2px 2px 0 #1E293B;
   cursor: pointer;
 }
 
@@ -185,8 +185,8 @@
   height: 18px;
   border-radius: 9999px;
   background-color: #fffdf7;
-  border: 3px solid #1e1b4b;
-  box-shadow: 2px 2px 0 #1e1b4b;
+  border: 3px solid #1E293B;
+  box-shadow: 2px 2px 0 #1E293B;
   cursor: pointer;
 }
 
@@ -197,8 +197,8 @@
   height: 14px;
   border-radius: 9999px;
   background-color: #fffdf7;
-  border: 2.5px solid #1e1b4b;
-  box-shadow: 1.5px 1.5px 0 #1e1b4b;
+  border: 2.5px solid #1E293B;
+  box-shadow: 1.5px 1.5px 0 #1E293B;
   cursor: pointer;
 }
 
@@ -207,8 +207,8 @@
   height: 14px;
   border-radius: 9999px;
   background-color: #fffdf7;
-  border: 2.5px solid #1e1b4b;
-  box-shadow: 1.5px 1.5px 0 #1e1b4b;
+  border: 2.5px solid #1E293B;
+  box-shadow: 1.5px 1.5px 0 #1E293B;
   cursor: pointer;
 }
 

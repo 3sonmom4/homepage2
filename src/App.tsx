@@ -887,7 +887,7 @@ export default function App() {
                 {GIMBAP_THEATER_CONTENT.description}
               </p>
 
-              <ol className="mt-7 border-t border-line">
+              <ol className="mt-7 hidden border-t border-line lg:block">
                 {GIMBAP_THEATER_CONTENT.videos.map((video) => (
                   <li
                     key={video.slotNumber}

@@ -71,7 +71,7 @@ export default function PopArtStudioBackground() {
       <div className="absolute -right-28 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,rgba(255,107,74,0.16),transparent_72%)]" />
 
       {/* 화면 가장자리의 큰 팝 도형 — 넓은 화면에서만 */}
-      <div className="absolute top-24 left-[-46px] hidden h-28 w-28 rotate-12 rounded-[2rem] border-[3px] border-[#1E293B] bg-[#0284C7]/15 lg:block" />
+      <div className="absolute top-24 left-[-46px] hidden h-28 w-28 rotate-12 rounded-[2rem] border-[3px] border-[#1E293B] bg-[#FDBA74]/45 lg:block" />
       <div className="absolute top-1/3 right-[-52px] hidden h-36 w-36 rounded-full border-[3px] border-dashed border-[#FB7185]/45 lg:block" />
       <svg
         className="absolute bottom-16 left-[-30px] hidden h-40 w-40 lg:block"

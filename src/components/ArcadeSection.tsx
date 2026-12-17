@@ -19,6 +19,7 @@ import {
   type ArcadeGame,
 } from '../data/arcadeGames';
 import ArcadeLeaderboard from './ArcadeLeaderboard';
+import SectionCard from './SectionCard';
 import SectionHead from './SectionHead';
 
 /**
@@ -158,11 +159,7 @@ export default function ArcadeSection() {
 
   return (
     <>
-      <section
-        id={ARCADE_SECTION.id}
-        aria-labelledby="gimbap-arcade-heading"
-        className="mt-20 scroll-mt-24 sm:mt-24"
-      >
+      <SectionCard id={ARCADE_SECTION.id} labelledBy="gimbap-arcade-heading">
         <SectionHead
           number={ARCADE_SECTION.number}
           label="미니게임 놀이터"
@@ -180,21 +177,24 @@ export default function ArcadeSection() {
           {ARCADE_SECTION.description}
         </p>
 
-        <div className="mt-10 space-y-10">
+        <div className="mt-8 space-y-5">
           {ARCADE_GAMES.map((game) => (
-            <article key={game.id} className="border-t border-line pt-6">
+            <article
+              key={game.id}
+              className="rounded-2xl border border-amber-200 srf-cream p-4 shadow-[0_2px_8px_rgba(38,35,30,0.04)] sm:p-6"
+            >
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
               <div className="flex items-start gap-4 sm:gap-5">
                 <div
                   aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full srf-peach text-xl ring-1 ring-line"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl srf-butter-bright text-xl shadow-[0_2px_0_#d9a400]"
                 >
                   {game.emoji}
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="text-[1.3rem] leading-snug text-ink sm:text-[1.4rem]">
+                    <h3 className="text-[1.35rem] leading-snug font-bold text-ink sm:text-[1.45rem]">
                       {game.title}
                     </h3>
                     {game.version && (
@@ -209,14 +209,14 @@ export default function ArcadeSection() {
                   </p>
 
                   <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-ink-soft tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 srf-white px-2.5 py-1 text-[11px] font-medium text-ink-soft tabular-nums">
                       <Timer className="h-3 w-3" aria-hidden="true" />
                       {formatTimeLimit(game.timeLimit)}
                     </span>
                     {game.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ink-mute"
+                        className="rounded-full border border-amber-200 srf-white px-2.5 py-1 text-[11px] text-ink-mute"
                       >
                         {tag}
                       </span>
@@ -243,7 +243,7 @@ export default function ArcadeSection() {
               <button
                 type="button"
                 onClick={() => handleStartGame(game)}
-                className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full srf-butter-deep px-6 py-3 text-[13px] font-medium whitespace-nowrap text-ink shadow-[0_14px_28px_-20px_rgba(160,120,40,0.9)] transition-[filter,transform] duration-200 hover:brightness-[1.02] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute sm:w-auto"
+                className="cta-coral inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[14px] font-semibold whitespace-nowrap text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 <span>지금 플레이</span>
@@ -251,7 +251,7 @@ export default function ArcadeSection() {
               </div>
 
               {game.note && (
-                <p className="mt-5 border-l-2 border-line pl-4 text-[11.5px] leading-relaxed text-ink-mute">
+                <p className="mt-5 border-l-2 border-amber-300 pl-4 text-[11.5px] leading-relaxed text-ink-mute">
                   {game.note}
                 </p>
               )}
@@ -261,7 +261,7 @@ export default function ArcadeSection() {
 
         {/* 게임을 하지 않아도 순위를 볼 수 있는 명예의 전당 */}
         <ArcadeLeaderboard />
-      </section>
+      </SectionCard>
 
       {/* 전용 플레이 화면: 설치 없이 게임을 화면 가득 띄웁니다. */}
       {activeGame &&

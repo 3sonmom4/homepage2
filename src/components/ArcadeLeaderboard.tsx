@@ -70,13 +70,13 @@ export default function ArcadeLeaderboard() {
   }, [load]);
 
   return (
-    <div className="mt-12 border-t border-line pt-7">
+    <div className="mt-8 rounded-2xl border border-amber-200 srf-highlight p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10.5px] font-medium tracking-[0.3em] text-ink-mute">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-ink-soft">
             명예의 전당 · TOP {TOP}
           </p>
-          <h3 className="mt-3 text-[1.3rem] leading-snug text-ink sm:text-[1.45rem]">
+          <h3 className="mt-2.5 text-[1.35rem] leading-snug font-bold text-ink sm:text-[1.5rem]">
             울트라 슈퍼 파워짱!! 순위표
           </h3>
           <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-mute">
@@ -87,7 +87,7 @@ export default function ArcadeLeaderboard() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] text-ink-mute underline decoration-line underline-offset-[6px] transition-colors hover:text-ink hover:decoration-ink-mute focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-deep"
+          className="cta-outline inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-amber-300 px-3.5 py-1.5 text-[11.5px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`}
@@ -97,7 +97,7 @@ export default function ArcadeLeaderboard() {
         </button>
       </div>
 
-      <ol className="mt-5 divide-y divide-line border-y border-line">
+      <ol className="mt-4 divide-y divide-amber-200 overflow-hidden rounded-xl border border-amber-200 srf-white">
         {isLoading && scores.length === 0 && (
           <li className="px-1 py-4 text-center text-[11.5px] text-ink-mute">
             순위표를 불러오는 중…
@@ -119,7 +119,7 @@ export default function ArcadeLeaderboard() {
         {scores.map((entry, index) => (
           <li
             key={entry.id}
-            className={`flex items-center gap-3 px-1 py-3 sm:px-2 ${
+            className={`flex items-center gap-3 px-3 py-3 sm:px-4 ${
               index === 0 ? 'srf-butter' : ''
             }`}
           >

@@ -40,7 +40,7 @@ export default function VisitorStatsBadge() {
     <div className="mt-7 flex flex-col items-center gap-2">
       <p
         aria-label={`오늘 방문 ${today}명, 누적 방문 ${total}명`}
-        className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-line srf-cream px-3.5 py-1.5 text-[11px] text-ink-soft tabular-nums"
+        className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-200 srf-butter px-3.5 py-1.5 text-[11px] text-ink-soft tabular-nums"
       >
         <Eye className="h-3.5 w-3.5 shrink-0 text-ink-mute" aria-hidden="true" />
         <span>

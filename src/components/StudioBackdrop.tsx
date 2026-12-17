@@ -12,13 +12,13 @@ export default function StudioBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden srf-cream"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden srf-page"
     >
       {/* 종이에 번지는 빛 */}
       <div className="paper-wash animate-wash-breathe absolute inset-0" />
 
       {/* 아주 옅은 종이 결 */}
-      <div className="paper-texture absolute inset-0 opacity-40" />
+      <div className="paper-texture absolute inset-0 opacity-45" />
 
       {/* 위·아래 가장자리를 부드럽게 눌러 주는 큰 빛망울 */}
       <div className="absolute -top-40 right-[-10rem] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(250,214,120,0.18),transparent_68%)] blur-2xl" />

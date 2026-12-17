@@ -12,24 +12,28 @@ import {
   type ColoringBookCountry,
 } from '../data/coloringBooks';
 import { trackColoringDownload } from '../lib/stats';
+import SectionCard from './SectionCard';
 import SectionHead from './SectionHead';
 
 const DOWNLOAD_BUTTON_CLASS =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full srf-butter-deep px-4 py-2.5 text-[12.5px] font-medium whitespace-nowrap text-ink transition-[filter,transform] duration-200 hover:brightness-[1.02] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep';
+  'cta-butter inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-[13px] font-semibold whitespace-nowrap text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
 const OPEN_BUTTON_CLASS =
-  'inline-flex cursor-pointer items-center justify-center gap-1.5 text-[12.5px] whitespace-nowrap text-ink-soft underline decoration-line underline-offset-[6px] transition-colors hover:text-ink hover:decoration-ink-mute focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-butter-deep';
+  'cta-outline inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-amber-300 px-4 py-2.5 text-[13px] font-medium whitespace-nowrap text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
 function CountryCard({ country }: { country: ColoringBookCountry }) {
   const numberLabel = coloringNumberLabel(country.number);
 
   return (
-    <article id={`coloring-${numberLabel}`} className="scroll-mt-28 border-t border-line pt-6">
+    <article
+      id={`coloring-${numberLabel}`}
+      className="scroll-mt-28 rounded-2xl border border-amber-200 srf-cream p-4 shadow-[0_2px_8px_rgba(38,35,30,0.04)] sm:p-5"
+    >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
         <span className="font-display text-[12px] tabular-nums text-ink-mute">
           {numberLabel}호
         </span>
-        <h3 className="text-[1.45rem] leading-tight text-ink sm:text-[1.6rem]">
+        <h3 className="text-[1.5rem] leading-tight font-bold text-ink sm:text-[1.65rem]">
           {country.nameKo}
         </h3>
         {country.nameEn && (
@@ -56,7 +60,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${country.nameKo} ${preview.label} 크게 보기`}
-              className="block overflow-hidden rounded-[12px] border border-line srf-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="block overflow-hidden rounded-xl border border-amber-200 srf-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <img
                 src={preview.imageUrl}
@@ -74,7 +78,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
       </div>
 
       {country.missions && country.missions.length > 0 && (
-        <div className="mt-5 border-l-2 border-butter-deep pl-4">
+        <div className="mt-5 rounded-r-xl border-l-[3px] border-amber-400 bg-[#fffaf0] py-2 pr-3 pl-3.5">
           <p className="text-[11px] font-medium tracking-[0.18em] text-ink-mute">
             이번 보물찾기 미션 {country.missions.length}가지
           </p>
@@ -129,11 +133,7 @@ export default function ColoringBookSection() {
   const publishedCount = slots.filter((slot) => slot.country).length;
 
   return (
-    <section
-      id={content.id}
-      aria-labelledby="coloring-book-heading"
-      className="mt-20 scroll-mt-24 sm:mt-24"
-    >
+    <SectionCard id={content.id} labelledBy="coloring-book-heading">
       <SectionHead
         number={content.number}
         label={content.roomLabel}
@@ -151,10 +151,10 @@ export default function ColoringBookSection() {
         {content.description}
       </p>
 
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
         {/* 표지 */}
         <div className="lg:sticky lg:top-24 lg:self-start lg:flex lg:flex-col">
-          <figure className="relative overflow-hidden rounded-[16px] border border-line srf-white shadow-[0_18px_40px_-28px_rgba(120,98,54,0.5)]">
+          <figure className="relative overflow-hidden rounded-2xl border-2 border-amber-300/70 srf-white shadow-[0_10px_24px_-18px_rgba(120,98,54,0.5)]">
             <img
               src={content.coverImageUrl}
               alt={content.coverImageAlt}
@@ -162,7 +162,7 @@ export default function ColoringBookSection() {
               decoding="async"
               className="block h-auto w-full"
             />
-            <span className="absolute top-3 right-3 rounded-full srf-butter-deep px-2.5 py-1 text-[11px] font-medium text-ink tabular-nums">
+            <span className="absolute top-3 right-3 rounded-full srf-butter-bright px-2.5 py-1 text-[11px] font-semibold text-ink shadow-[0_2px_0_#d9a400] tabular-nums">
               {publishedCount} / {totalCountries}
             </span>
           </figure>
@@ -170,7 +170,7 @@ export default function ColoringBookSection() {
             김밥 패밀리와 떠나는 세계여행 표지
           </figcaption>
 
-          <div className="mt-6 border-t border-line pt-5 lg:mt-8">
+          <div className="mt-6 rounded-2xl border border-amber-200 srf-cream p-4 lg:mt-8">
             <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-ink-mute">
               <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>이렇게 활용해요</span>
@@ -193,7 +193,7 @@ export default function ColoringBookSection() {
         </div>
 
         {/* 나라 카드 (데이터에 항목을 더하면 최신호가 맨 위에 자동으로 쌓입니다) */}
-        <div className="space-y-8">
+        <div className="space-y-5">
           {countries.map((country) => (
             <CountryCard key={country.slug} country={country} />
           ))}
@@ -201,7 +201,7 @@ export default function ColoringBookSection() {
       </div>
 
       {/* 24개국 여행 지도 */}
-      <div className="mt-12 border-t border-line pt-7">
+      <div className="mt-8 rounded-2xl border border-amber-200 srf-cream p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
           <p className="flex items-baseline gap-2 text-[12px] font-medium tracking-[0.18em] text-ink-mute">
             <span>여행 지도</span>
@@ -221,7 +221,7 @@ export default function ColoringBookSection() {
                 <li
                   key={slot.number}
                   aria-label={`${slot.number}번 여행지 준비 중`}
-                  className="flex h-9 items-center justify-center rounded-[7px] border border-dashed border-line text-[11px] font-medium text-ink-mute/75 tabular-nums"
+                  className="flex h-9 items-center justify-center rounded-lg border border-dashed border-amber-300/70 srf-white text-[11px] font-medium text-ink-mute tabular-nums"
                 >
                   {label}
                 </li>
@@ -233,7 +233,7 @@ export default function ColoringBookSection() {
                 <a
                   href={`#coloring-${label}`}
                   aria-label={`${slot.number}번 ${slot.country.nameKo} 컬러링북 바로 보기`}
-                  className="flex h-9 items-center justify-center rounded-[7px] srf-butter-deep text-[11px] font-medium text-ink tabular-nums transition-[filter] duration-150 hover:brightness-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute"
+                  className="flex h-9 items-center justify-center rounded-lg srf-butter-bright text-[11px] font-semibold text-ink tabular-nums shadow-[0_2px_0_#d9a400] transition-[filter] duration-150 hover:brightness-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute"
                 >
                   {label}
                 </a>
@@ -246,6 +246,6 @@ export default function ColoringBookSection() {
           여행 지도에서 버터색 번호를 누르면 그 나라 카드로 바로 이동합니다.
         </p>
       </div>
-    </section>
+    </SectionCard>
   );
 }

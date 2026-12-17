@@ -8,13 +8,14 @@
   /* 크림 & 버터 팔레트 — 맑고 포근한 종이빛 */
   --color-cream: #fffdf5;
   --color-cream-deep: #f8f2e3;
+  --color-page: #faf2da;
   --color-butter: #fef7dc;
   --color-butter-deep: #fbeab4;
   --color-peach: #fbeee2;
   --color-line: #ebe1cc;
   --color-ink: #26231e;
   --color-ink-soft: #57534a;
-  --color-ink-mute: #8f8878;
+  --color-ink-mute: #7d7565;
 }
 
 @layer base {
@@ -28,8 +29,8 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #fffdf5;
-    background-image: linear-gradient(#fffdf5, #fffdf5);
+    background-color: #faf2da;
+    background-image: linear-gradient(#faf2da, #faf2da);
     color: #26231e;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -39,17 +40,17 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #fffdf5;
-    background-image: linear-gradient(#fffdf5, #fffdf5);
+    background-color: #faf2da;
+    background-image: linear-gradient(#faf2da, #faf2da);
     color: #26231e;
   }
 
-  /* 제목은 명조 계열로 — 그림책 표지처럼 */
+  /* 제목은 명조 계열로 — 굵기를 살려 본문과 확실히 구분 */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: -0.012em;
   }
 
@@ -71,6 +72,48 @@
   .srf-cream-veil {
     background-color: rgba(255, 253, 245, 0.86);
     background-image: linear-gradient(rgba(255, 253, 245, 0.86), rgba(255, 253, 245, 0.86));
+  }
+
+  /* 바깥 바탕: 맑은 버터 크림 — 흰 카드가 또렷하게 떠 보이는 짙은 종이빛 */
+  .srf-page {
+    background-color: #faf2da;
+    background-image: linear-gradient(#faf2da, #faf2da);
+  }
+
+  .srf-page-veil {
+    background-color: rgba(250, 242, 218, 0.9);
+    background-image: linear-gradient(rgba(250, 242, 218, 0.9), rgba(250, 242, 218, 0.9));
+  }
+
+  /* 목차 번호 배지 파스텔 */
+  .srf-badge-butter {
+    background-color: #fde68a;
+    background-image: linear-gradient(#fde68a, #fde68a);
+    color: #5b4400;
+  }
+
+  .srf-badge-apricot {
+    background-color: #fed7c3;
+    background-image: linear-gradient(#fed7c3, #fed7c3);
+    color: #7a3413;
+  }
+
+  .srf-badge-peach {
+    background-color: #fbcfe8;
+    background-image: linear-gradient(#fbcfe8, #fbcfe8);
+    color: #701a45;
+  }
+
+  .srf-badge-mint {
+    background-color: #bbf7d0;
+    background-image: linear-gradient(#bbf7d0, #bbf7d0);
+    color: #14532d;
+  }
+
+  .srf-badge-sky {
+    background-color: #bfdbfe;
+    background-image: linear-gradient(#bfdbfe, #bfdbfe);
+    color: #1e3a8a;
   }
 
   .srf-cream-deep {
@@ -96,6 +139,16 @@
   .srf-peach {
     background-color: #fbeee2;
     background-image: linear-gradient(#fbeee2, #fbeee2);
+  }
+
+  .srf-butter-bright {
+    background-color: #facc15;
+    background-image: linear-gradient(#facc15, #facc15);
+  }
+
+  .srf-coral {
+    background-color: #ff6b4a;
+    background-image: linear-gradient(#ff6b4a, #ff6b4a);
   }
 
   .srf-ink {
@@ -135,8 +188,8 @@
   html,
   body {
     color-scheme: only light;
-    background-color: #fffdf5 !important;
-    background-image: linear-gradient(#fffdf5, #fffdf5) !important;
+    background-color: #faf2da !important;
+    background-image: linear-gradient(#faf2da, #faf2da) !important;
     color: #26231e !important;
   }
 
@@ -149,6 +202,21 @@
   .srf-peach,
   .srf-highlight {
     color: #26231e !important;
+  }
+
+  .srf-badge-butter,
+  .srf-badge-apricot,
+  .srf-badge-peach,
+  .srf-badge-mint,
+  .srf-badge-sky,
+  .srf-butter-bright,
+  .cta-butter {
+    color: #26231e !important;
+  }
+
+  .srf-coral,
+  .cta-coral {
+    color: #ffffff !important;
   }
 
   .srf-ink {
@@ -165,7 +233,7 @@
   }
 
   .text-ink-mute {
-    color: #8f8878 !important;
+    color: #7d7565 !important;
   }
 
   /* 호버했을 때 잉크색으로 짓는 글자는 그대로 짓게 둡니다 */
@@ -227,6 +295,59 @@
   border: 1px solid #e2d5b6;
   box-shadow: 0 1px 2px rgba(120, 100, 60, 0.26);
   cursor: pointer;
+}
+
+/* ── 누르는 맛이 나는 입체 버튼 ───────────────────────────────────────────── */
+.cta-butter {
+  background-color: #facc15;
+  background-image: linear-gradient(#facc15, #facc15);
+  color: #26231e;
+  box-shadow: 0 4px 0 #d9a400, 0 10px 22px -12px rgba(150, 110, 10, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.cta-butter:hover {
+  filter: brightness(1.03);
+}
+
+.cta-butter:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d9a400, 0 6px 12px -10px rgba(150, 110, 10, 0.5);
+}
+
+.cta-coral {
+  background-color: #ff6b4a;
+  background-image: linear-gradient(#ff6b4a, #ff6b4a);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #d9482a, 0 10px 22px -12px rgba(200, 70, 40, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.cta-coral:hover {
+  filter: brightness(1.04);
+}
+
+.cta-coral:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d9482a, 0 6px 12px -10px rgba(200, 70, 40, 0.5);
+}
+
+.cta-outline {
+  background-color: #ffffff;
+  background-image: linear-gradient(#ffffff, #ffffff);
+  color: #26231e;
+  box-shadow: 0 3px 0 #eedcae;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.cta-outline:hover {
+  background-color: #fffaf0;
+  background-image: linear-gradient(#fffaf0, #fffaf0);
+}
+
+.cta-outline:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #eedcae;
 }
 
 @keyframes vinyl-spin {

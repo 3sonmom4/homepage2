@@ -196,6 +196,12 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
       note: '한국어 인디 포크',
       audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
     },
+    {
+      id: 'kakikaki',
+      title: '카키카키',
+      note: '레트로 팝 · Groovy',
+      audioUrl: '/assets/aistudio/kakikaki.mp3',
+    },
   ],
 };
 

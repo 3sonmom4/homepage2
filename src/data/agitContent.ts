@@ -185,20 +185,14 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
   description: '',
   tracks: [
     {
-      id: 'a-place-called-mine',
-      title: 'A Place Called Mine',
-      note: '첫 팝송 · Original Version',
-      audioUrl: '/assets/aistudio/a_place_called_mine.mp3',
-    },
-    {
-      id: 'geuttaeui-naega-isseotgie',
-      title: '그때의 내가 있었기에',
-      note: '한국어 인디 포크',
-      audioUrl: '/assets/aistudio/geuttaeui_naega_isseotgie.mp3',
+      id: 'cham-byeolnan-saramdeul',
+      title: '참 별난 사람들',
+      note: '한국어 포크 록 · 대한민국',
+      audioUrl: '/assets/aistudio/cham_byeolnan_saramdeul.mp3',
     },
     {
       id: 'kakikaki',
-      title: '카키카키',
+      title: '카키카키 예예예',
       note: '레트로 팝 · Groovy',
       audioUrl: '/assets/aistudio/kakikaki.mp3',
     },

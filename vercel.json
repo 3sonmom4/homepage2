@@ -27,6 +27,15 @@
           "value": "inline; filename=\"03_egypt_coloring_book.pdf\"; filename*=UTF-8''03_%EC%9D%B4%EC%A7%91%ED%8A%B8_%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89_%EC%BB%AC%EB%9F%AC%EB%A7%81%EB%B6%81.pdf"
         }
       ]
+    },
+    {
+      "source": "/coloring/04_switzerland_coloring_book.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"04_switzerland_coloring_book.pdf\"; filename*=UTF-8''04_%EC%8A%A4%EC%9C%84%EC%8A%A4_%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89_%EC%BB%AC%EB%9F%AC%EB%A7%81%EB%B6%81.pdf"
+        }
+      ]
     }
   ]
 }

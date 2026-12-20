@@ -79,7 +79,7 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
   coverImageAlt:
     '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
   printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
-  upcomingNote: '매주 월·목 오전 6시 컬러링북 공개 · 04 ~ 24 준비 중',
+  upcomingNote: '매주 월·목 오전 6시 컬러링북 공개 · 05 ~ 24 준비 중',
 };
 
 /**
@@ -169,6 +169,34 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
         label: '2쪽 · 색칠공부',
         imageUrl: '/coloring/03_egypt_page2_preview.webp',
         alt: '이집트 색칠공부 2쪽. 피라미드와 스핑크스, 낙타와 이집트 국기 흑백 도안',
+      },
+    ],
+  },
+  {
+    number: 4,
+    slug: 'switzerland',
+    nameKo: '스위스',
+    nameEn: 'SWITZERLAND',
+    subtitle: '스위스의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '뾰족한 삼각형 모양으로 유명한 알프스산맥의 산 이름은?',
+      '스위스 국기에는 어떤 색깔의 십자가가 그려져 있을까요?',
+      '스위스에서는 소의 위치를 알기 위해 목에 무엇을 달아 줄까요?',
+      '스위스에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    pdfPath: '/coloring/04_switzerland_coloring_book.pdf',
+    downloadFileName: '04_스위스_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.4MB',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/04_switzerland_page1_preview.webp',
+        alt: '스위스 보물찾기 1쪽. 마터호른과 스위스 국기, 빨간 기차와 젖소 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/04_switzerland_page2_preview.webp',
+        alt: '스위스 색칠공부 2쪽. 마터호른과 스위스 국기, 빨간 기차와 젖소 흑백 도안',
       },
     ],
   },

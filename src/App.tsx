@@ -29,6 +29,7 @@ import VisitorStatsBadge from './components/VisitorStatsBadge';
 import {
   GIMBAP_THEATER_CONTENT,
   MENU_CARDS,
+  MOMDAERO_CHANNEL,
   ORIGINAL_INTRO,
   ROMANTIC_FM_CONTENT,
   SITE_INFO,
@@ -904,6 +905,66 @@ export default function App() {
               </svg>
             </div>
           </div>
+
+          {/* 맘대로(MomDaeRo) 공식 채널 — 02 낭만 FM 하단. 김밥패밀리의 버터·코랄과 구분되는 라일락 톤 */}
+          <aside
+            aria-labelledby="momdaero-channel-heading"
+            className="mt-10 rounded-2xl border border-violet-300/70 srf-lilac p-5 shadow-[0_8px_22px_-16px_rgba(91,63,196,0.55)] sm:p-7"
+          >
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <figure className="mx-auto w-full max-w-[200px] shrink-0 sm:mx-0 sm:w-[164px] lg:w-[190px]">
+                <div className="overflow-hidden rounded-2xl border-2 border-violet-300/70 srf-white shadow-[0_10px_24px_-16px_rgba(91,63,196,0.5)]">
+                  <img
+                    src={MOMDAERO_CHANNEL.thumbnailSrc}
+                    alt={MOMDAERO_CHANNEL.thumbnailAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="block aspect-square w-full object-cover"
+                  />
+                </div>
+              </figure>
+
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.26em] text-violet-deep">
+                  <Disc3 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {MOMDAERO_CHANNEL.eyebrow}
+                </p>
+                <h3
+                  id="momdaero-channel-heading"
+                  className="mt-3 text-[1.5rem] leading-snug font-bold text-ink sm:text-[1.7rem]"
+                >
+                  {MOMDAERO_CHANNEL.name}
+                </h3>
+                <p className="mt-3 max-w-xl text-[13.5px] leading-[1.9] text-ink-soft">
+                  {MOMDAERO_CHANNEL.tagline}
+                </p>
+
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a
+                    href={MOMDAERO_CHANNEL.youtube.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-lilac inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+                  >
+                    <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{MOMDAERO_CHANNEL.youtube.label}</span>
+                  </a>
+                  <a
+                    href={MOMDAERO_CHANNEL.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-lilac-outline inline-flex items-center justify-center gap-1.5 rounded-full border border-violet-300 px-4 py-2.5 text-[13px] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+                  >
+                    <ExternalLink
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{MOMDAERO_CHANNEL.instagram.label}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
         </SectionCard>
 
         {/* 섹션 03: 김밥 극장 */}

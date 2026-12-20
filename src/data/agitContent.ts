@@ -175,6 +175,27 @@ export const GIMBAP_THEATER_CONTENT: GimbapTheaterContent = {
 };
 
 /**
+ * 맘대로(MomDaeRo) 공식 채널 홍보 카드 데이터입니다.
+ * 02 낭만 FM 하단에 놓여, 03 김밥 극장(피크닉 김밥패밀리)과 다른 색감으로 구분됩니다.
+ */
+export const MOMDAERO_CHANNEL = {
+  eyebrow: '공식 채널',
+  name: 'MomDaeRo (맘대로)',
+  tagline:
+    '장르의 틀 없이 내 마음대로, 일상의 작은 순간과 이야기를 노래하는 맘대로(MomDaeRo)의 공식 채널입니다.',
+  thumbnailSrc: '/assets/aistudio/momdaero_cover_neon.jpg',
+  thumbnailAlt: 'MomDaeRo (맘대로) 앨범 커버 — 네온 보라 유성',
+  youtube: {
+    label: '유튜브 MomDaeRo',
+    url: 'https://www.youtube.com/@momdaero_music',
+  },
+  instagram: {
+    label: '인스타그램 @momdaero.music',
+    url: 'https://www.instagram.com/momdaero.music/',
+  },
+} as const;
+
+/**
  * 낭만 FM(레트로 음악다방) 소개 데이터입니다.
  */
 export const ROMANTIC_FM_CONTENT: RomanticFmContent = {

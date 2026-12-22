@@ -361,11 +361,40 @@ export default function ColoringBookSection() {
     const scrollToCard = () => {
       const target = document.getElementById(`coloring-${label}`);
       if (!target) return;
-      target.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      const behavior = reduceMotion ? 'auto' : 'smooth';
+      target.scrollIntoView({ behavior, block: 'start' });
       window.history.replaceState(null, '', `#coloring-${label}`);
+      // 펼쳐지는 순간 미리보기 그림이 늦게 로드돼 위쪽 카드 높이가 바뀌면
+      // 도착 위치가 어긋날 수 있어, 사용자가 직접 스크롤하기 전까지 두 번 더 자리를 맞춥니다.
+      let cancelled = false;
+      const cancel = () => {
+        cancelled = true;
+      };
+      const cleanup = () => {
+        window.removeEventListener('wheel', cancel);
+        window.removeEventListener('touchstart', cancel);
+        window.removeEventListener('keydown', cancel);
+      };
+      window.addEventListener('wheel', cancel, { passive: true });
+      window.addEventListener('touchstart', cancel, { passive: true });
+      window.addEventListener('keydown', cancel);
+      const retryDelays = [450, 950];
+      retryDelays.forEach((delay, idx) => {
+        window.setTimeout(() => {
+          if (cancelled) {
+            cleanup();
+            return;
+          }
+          const el = document.getElementById(`coloring-${label}`);
+          if (el) {
+            const top = el.getBoundingClientRect().top;
+            if (top < 96 || top > 200) {
+              el.scrollIntoView({ behavior, block: 'start' });
+            }
+          }
+          if (idx === retryDelays.length - 1) cleanup();
+        }, delay);
+      });
     };
     window.requestAnimationFrame(() =>
       window.requestAnimationFrame(scrollToCard),

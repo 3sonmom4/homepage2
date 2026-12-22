@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   ChevronDown,
   Download,
@@ -132,25 +132,60 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
   );
 }
 
-/** 묶음 머리글 — `1묶음 · 01~04호` 와 그 안의 나라 이름들 */
-function BundleHeading({ bundle }: { bundle: ColoringBookBundle }) {
+/** 묶음 머리글 — `1묶음 · 01~04호`, 나라 이름들, 그리고 카드 4장 접기/펼치기 토글 */
+function BundleHeading({
+  bundle,
+  open,
+  onToggle,
+}: {
+  bundle: ColoringBookBundle;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const rangeLabel = `${coloringNumberLabel(bundle.startNumber)}~${coloringNumberLabel(bundle.endNumber)}호`;
   const slotCount = bundle.endNumber - bundle.startNumber + 1;
+  const cardsId = `coloring-bundle-${bundle.index}-cards`;
+  const toggleLabel = open ? '접어 두기' : '카드 4장 펼쳐 보기';
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-amber-200 srf-butter px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
-      <h3
-        id={`coloring-bundle-${bundle.index}-heading`}
-        className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[1.2rem] leading-tight font-bold text-ink sm:text-[1.35rem]"
-      >
-        <span className="inline-flex shrink-0 items-center rounded-full srf-butter-bright px-2.5 py-0.5 font-display text-[12px] font-bold text-ink tabular-nums shadow-[0_2px_0_#d9a400]">
-          {bundle.index}묶음
-        </span>
-        <span aria-hidden="true" className="text-ink-mute">
-          ·
-        </span>
-        <span className="tabular-nums">{rangeLabel}</span>
-      </h3>
+    <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 srf-butter px-4 py-3.5 sm:px-5">
+      <div className="flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <h3
+          id={`coloring-bundle-${bundle.index}-heading`}
+          className="min-w-0 text-[1.2rem] leading-tight font-bold text-ink sm:text-[1.35rem]"
+        >
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={cardsId}
+            className="inline-flex min-w-0 cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+          >
+            <span className="inline-flex shrink-0 items-center rounded-full srf-butter-bright px-2.5 py-0.5 font-display text-[12px] font-bold text-ink tabular-nums shadow-[0_2px_0_#d9a400]">
+              {bundle.index}묶음
+            </span>
+            <span aria-hidden="true" className="text-ink-mute">
+              ·
+            </span>
+            <span className="tabular-nums">{rangeLabel}</span>
+          </button>
+        </h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={cardsId}
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-amber-300 bg-white/70 px-4 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto"
+        >
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+              open ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
+          <span>{toggleLabel}</span>
+        </button>
+      </div>
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11.5px] leading-relaxed text-ink-soft">
         <span>{bundle.countries.map((country) => country.nameKo).join(' · ')}</span>
         <span className="text-ink-mute tabular-nums">
@@ -296,6 +331,46 @@ export default function ColoringBookSection() {
   // 묶음 안에서도 최신호가 카드 맨 위에 오도록 내림차순으로 늘어놓습니다.
   const bundles = [...buildColoringBundles()].reverse();
   const publishedCount = slots.filter((slot) => slot.country).length;
+  // 화면 길이를 줄이기 위해 4개국이 모두 모인 완성 묶음은 기본 접힘으로 두고,
+  // 아직 나라가 덜 모인 최신 묶음(isComplete === false)은 펼친 상태로 시작합니다.
+  const [openBundles, setOpenBundles] = useState<Record<number, boolean>>(() =>
+    Object.fromEntries(bundles.map((bundle) => [bundle.index, !bundle.isComplete])),
+  );
+  const isBundleOpen = (bundle: ColoringBookBundle) =>
+    openBundles[bundle.index] ?? !bundle.isComplete;
+  const setBundleOpen = (index: number, open: boolean) => {
+    setOpenBundles((prev) => ({ ...prev, [index]: open }));
+  };
+  // 여행 지도에서 번호를 누르면, 그 나라가 속한 묶음이 접혀 있어도 먼저 펼친 뒤
+  // 카드가 그려진 다음 프레임에 그 나라 카드로 부드럽게 스크롤합니다.
+  const handleMapJump = (
+    event: MouseEvent<HTMLAnchorElement>,
+    number: number,
+    label: string,
+  ) => {
+    event.preventDefault();
+    const bundle = bundles.find(
+      (item) => number >= item.startNumber && number <= item.endNumber,
+    );
+    if (bundle && !isBundleOpen(bundle)) {
+      setBundleOpen(bundle.index, true);
+    }
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const scrollToCard = () => {
+      const target = document.getElementById(`coloring-${label}`);
+      if (!target) return;
+      target.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      window.history.replaceState(null, '', `#coloring-${label}`);
+    };
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(scrollToCard),
+    );
+  };
 
   return (
     <SectionCard id={content.id} labelledBy="coloring-book-heading">
@@ -387,28 +462,41 @@ export default function ColoringBookSection() {
 
         {/* 4개국 묶음 — 데이터에 나라를 더하면 묶음과 정답 토글이 자동으로 늘어납니다 */}
         <div className="min-w-0 space-y-10">
-          {bundles.map((bundle) => (
-            <section
-              key={bundle.index}
-              id={`coloring-bundle-${bundle.index}`}
-              aria-labelledby={`coloring-bundle-${bundle.index}-heading`}
-              className="scroll-mt-28"
-            >
-              <BundleHeading bundle={bundle} />
+          {bundles.map((bundle) => {
+            const open = isBundleOpen(bundle);
 
-              <div className="mt-4 space-y-5">
-                {[...bundle.countries].reverse().map((country) => (
-                  <CountryCard key={country.slug} country={country} />
-                ))}
-              </div>
+            return (
+              <section
+                key={bundle.index}
+                id={`coloring-bundle-${bundle.index}`}
+                aria-labelledby={`coloring-bundle-${bundle.index}-heading`}
+                className="scroll-mt-28"
+              >
+                <BundleHeading
+                  bundle={bundle}
+                  open={open}
+                  onToggle={() => setBundleOpen(bundle.index, !open)}
+                />
 
-              {bundle.isComplete ? (
-                <BundleAnswers bundle={bundle} />
-              ) : (
-                <BundleAnswersPending bundle={bundle} />
-              )}
-            </section>
-          ))}
+                {open && (
+                  <div
+                    id={`coloring-bundle-${bundle.index}-cards`}
+                    className="animate-answer-reveal mt-4 space-y-5"
+                  >
+                    {[...bundle.countries].reverse().map((country) => (
+                      <CountryCard key={country.slug} country={country} />
+                    ))}
+                  </div>
+                )}
+
+                {bundle.isComplete ? (
+                  <BundleAnswers bundle={bundle} />
+                ) : (
+                  <BundleAnswersPending bundle={bundle} />
+                )}
+              </section>
+            );
+          })}
         </div>
       </div>
 
@@ -445,6 +533,9 @@ export default function ColoringBookSection() {
                 <a
                   href={`#coloring-${label}`}
                   aria-label={`${slot.number}번 ${slot.country.nameKo} 컬러링북 바로 보기`}
+                  onClick={(event) =>
+                    handleMapJump(event, slot.number, label)
+                  }
                   className="flex h-9 items-center justify-center rounded-lg srf-butter-bright text-[11px] font-semibold text-ink tabular-nums shadow-[0_2px_0_#d9a400] transition-[filter] duration-150 hover:brightness-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-mute"
                 >
                   {label}
@@ -455,7 +546,7 @@ export default function ColoringBookSection() {
         </ol>
 
         <p className="mt-3 text-[11px] leading-relaxed text-ink-mute">
-          여행 지도에서 버터색 번호를 누르면 그 나라 카드로 바로 이동합니다.
+          여행 지도에서 버터색 번호를 누르면 접힌 묶음은 펼쳐지며 그 나라 카드로 바로 이동합니다.
         </p>
       </div>
     </SectionCard>

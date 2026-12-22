@@ -441,6 +441,21 @@
   animation: wash-breathe 22s ease-in-out infinite;
 }
 
+@keyframes answer-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-answer-reveal {
+  animation: answer-reveal 0.26s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -448,6 +463,10 @@
 
   .animate-vinyl-spin,
   .animate-wash-breathe {
+    animation: none;
+  }
+
+  .animate-answer-reveal {
     animation: none;
   }
 }

@@ -3,12 +3,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Download, ExternalLink, Printer } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ChevronDown,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Lock,
+  Printer,
+} from 'lucide-react';
 import {
   COLORING_BOOK_CONTENT,
-  COLORING_BOOK_COUNTRIES,
+  buildColoringBundles,
   buildColoringSlots,
   coloringNumberLabel,
+  type ColoringBookBundle,
   type ColoringBookCountry,
 } from '../data/coloringBooks';
 import { trackColoringDownload } from '../lib/stats';
@@ -122,14 +132,169 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
   );
 }
 
+/** 묶음 머리글 — `1묶음 · 01~04호` 와 그 안의 나라 이름들 */
+function BundleHeading({ bundle }: { bundle: ColoringBookBundle }) {
+  const rangeLabel = `${coloringNumberLabel(bundle.startNumber)}~${coloringNumberLabel(bundle.endNumber)}호`;
+  const slotCount = bundle.endNumber - bundle.startNumber + 1;
+
+  return (
+    <div className="flex flex-col gap-2 rounded-2xl border border-amber-200 srf-butter px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
+      <h3
+        id={`coloring-bundle-${bundle.index}-heading`}
+        className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[1.2rem] leading-tight font-bold text-ink sm:text-[1.35rem]"
+      >
+        <span className="inline-flex shrink-0 items-center rounded-full srf-butter-bright px-2.5 py-0.5 font-display text-[12px] font-bold text-ink tabular-nums shadow-[0_2px_0_#d9a400]">
+          {bundle.index}묶음
+        </span>
+        <span aria-hidden="true" className="text-ink-mute">
+          ·
+        </span>
+        <span className="tabular-nums">{rangeLabel}</span>
+      </h3>
+      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11.5px] leading-relaxed text-ink-soft">
+        <span>{bundle.countries.map((country) => country.nameKo).join(' · ')}</span>
+        <span className="text-ink-mute tabular-nums">
+          {bundle.countries.length} / {slotCount}개국
+        </span>
+      </p>
+    </div>
+  );
+}
+
+/** 정답 카드 한 장 — 나라 하나의 1~4번 정답 */
+function AnswerCard({ country }: { country: ColoringBookCountry }) {
+  if (!country.answers || country.answers.length === 0) return null;
+  const numberLabel = coloringNumberLabel(country.number);
+
+  return (
+    <section className="rounded-xl border border-amber-200 srf-white p-3.5 sm:p-4">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="font-display text-[12px] tabular-nums text-ink-mute">
+          {numberLabel}호
+        </span>
+        <h4 className="font-display text-[1.05rem] leading-tight font-bold text-ink">
+          {country.nameKo}
+        </h4>
+        {country.nameEn && (
+          <span className="text-[9.5px] font-medium tracking-[0.2em] text-ink-mute">
+            {country.nameEn}
+          </span>
+        )}
+      </div>
+
+      <ol className="mt-3 space-y-2.5">
+        {country.answers.map((answer, idx) => {
+          const mission = country.missions?.[idx];
+
+          return (
+            <li key={`${country.slug}-answer-${idx + 1}`} className="flex gap-2.5">
+              <span className="mt-[1px] inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full srf-butter-bright text-[11px] font-bold text-ink tabular-nums">
+                {idx + 1}
+              </span>
+              <div className="min-w-0">
+                {mission && (
+                  <p className="text-[11px] leading-snug text-ink-mute">
+                    {mission}
+                  </p>
+                )}
+                <p className="mt-0.5 text-[13px] leading-snug font-semibold text-ink">
+                  {answer}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+/** 4개국이 모두 모인 묶음의 '정답 슬쩍 보기' 토글 (기본 접힘) */
+function BundleAnswers({ bundle }: { bundle: ColoringBookBundle }) {
+  const [open, setOpen] = useState(false);
+  const panelId = `coloring-bundle-${bundle.index}-answers`;
+  const rangeLabel = `${coloringNumberLabel(bundle.startNumber)}~${coloringNumberLabel(bundle.endNumber)}호`;
+  const answerCount = bundle.countries.reduce(
+    (sum, country) => sum + (country.answers?.length ?? 0),
+    0,
+  );
+
+  return (
+    <div className="mt-5 rounded-2xl border border-amber-200 srf-cream p-4 sm:p-5">
+      <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((prev) => !prev)}
+          className="cta-butter inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-[13px] font-semibold whitespace-nowrap text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto"
+        >
+          {open ? (
+            <EyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
+          <span>정답 슬쩍 보기</span>
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+              open ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+        <p className="text-[11.5px] leading-relaxed text-ink-mute">
+          {open
+            ? '다시 누르면 정답을 접어요.'
+            : `${rangeLabel} 보물찾기 정답 ${answerCount}개가 기다리고 있어요.`}
+        </p>
+      </div>
+
+      {open && (
+        <div
+          id={panelId}
+          className="animate-answer-reveal mt-4 border-t border-amber-200 pt-4"
+        >
+          <p className="text-[11px] font-medium tracking-[0.18em] text-ink-mute">
+            정답지 · {rangeLabel}
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {bundle.countries.map((country) => (
+              <AnswerCard key={country.slug} country={country} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** 4개가 다 모이지 않은 묶음에 보이는 짧은 안내 */
+function BundleAnswersPending({ bundle }: { bundle: ColoringBookBundle }) {
+  return (
+    <div className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed border-amber-300/80 srf-cream px-4 py-3.5 sm:px-5">
+      <span
+        aria-hidden="true"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full srf-butter text-ink-mute"
+      >
+        <Lock className="h-4 w-4" />
+      </span>
+      <p className="text-[12.5px] leading-relaxed text-ink-soft">
+        <span className="font-semibold text-ink">
+          4개가 모두 모이면 정답이 공개돼요.
+        </span>{' '}
+        지금 {bundle.countries.length} / 4개국 · {bundle.remainingCount}개국이
+        더 모이면 정답 슬쩍 보기가 열려요.
+      </p>
+    </div>
+  );
+}
+
 export default function ColoringBookSection() {
   const { totalCountries, ...content } = COLORING_BOOK_CONTENT;
   const slots = buildColoringSlots(totalCountries);
-  // 가장 최근에 올린 나라(번호가 큰 쪽)가 맨 위에 오도록 내림차순으로 늘어놓습니다.
-  // 새 나라를 데이터에 추가하면 자동으로 맨 위에 쌓입니다.
-  const countries = [...COLORING_BOOK_COUNTRIES].sort(
-    (a, b) => b.number - a.number,
-  );
+  // 공개된 나라는 4개씩 한 묶음으로 묶고, 최신 묶음(번호가 큰 쪽)이 위에 오도록 뒤집습니다.
+  // 묶음 안에서도 최신호가 카드 맨 위에 오도록 내림차순으로 늘어놓습니다.
+  const bundles = [...buildColoringBundles()].reverse();
   const publishedCount = slots.filter((slot) => slot.country).length;
 
   return (
@@ -220,10 +385,29 @@ export default function ColoringBookSection() {
           </div>
         </div>
 
-        {/* 나라 카드 (데이터에 항목을 더하면 최신호가 맨 위에 자동으로 쌓입니다) */}
-        <div className="space-y-5">
-          {countries.map((country) => (
-            <CountryCard key={country.slug} country={country} />
+        {/* 4개국 묶음 — 데이터에 나라를 더하면 묶음과 정답 토글이 자동으로 늘어납니다 */}
+        <div className="min-w-0 space-y-10">
+          {bundles.map((bundle) => (
+            <section
+              key={bundle.index}
+              id={`coloring-bundle-${bundle.index}`}
+              aria-labelledby={`coloring-bundle-${bundle.index}-heading`}
+              className="scroll-mt-28"
+            >
+              <BundleHeading bundle={bundle} />
+
+              <div className="mt-4 space-y-5">
+                {[...bundle.countries].reverse().map((country) => (
+                  <CountryCard key={country.slug} country={country} />
+                ))}
+              </div>
+
+              {bundle.isComplete ? (
+                <BundleAnswers bundle={bundle} />
+              ) : (
+                <BundleAnswersPending bundle={bundle} />
+              )}
+            </section>
           ))}
         </div>
       </div>

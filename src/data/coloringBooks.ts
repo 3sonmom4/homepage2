@@ -14,9 +14,15 @@
  *   3) 아래 COLORING_BOOK_COUNTRIES 배열에 항목 하나를 추가합니다.
  *      (번호가 큰 최신호가 카드 목록 맨 위에 오도록 내림차순으로 늘어놓습니다.
  *       카드와 여행 지도는 저절로 늘어나고, 여행 지도는 01번부터 차례대로 채워집니다.)
+ *   4) 정답도 함께 적어 둡니다. (answers — 1쪽 보물찾기 미션 번호와 같은 순서)
  *
  *   downloadFileName 에 한글 파일명을 적으면, 버튼을 눌렀을 때
  *   `02_브라질_세계여행_컬러링북.pdf` 처럼 한글 이름으로 저장됩니다.
+ * *
+ * ■ 4개국 묶음 안내
+ *   공개된 나라는 4개씩 한 묶음(1묶음 · 01~04호, 2묶음 · 05~08호 …)으로 보입니다.
+ *   4개국이 모두 모인 묶음에만 '정답 슬쩍 보기' 토글이 생기고,
+ *   아직 4개가 다 차지 않은 묶음에는 `4개가 모두 모이면 정답이 공개돼요` 안내가 보입니다.
  */
 
 export interface ColoringBookPagePreview {
@@ -41,6 +47,8 @@ export interface ColoringBookCountry {
   subtitle?: string;
   /** 1쪽 보물찾기 미션 문항 */
   missions?: string[];
+  /** 1쪽 보물찾기 정답 (missions 와 같은 순서 · 원문 그대로) */
+  answers?: string[];
   /** public 폴더 기준 PDF 경로 */
   pdfPath: string;
   /** 다운로드 버튼을 눌렀을 때 저장되는 파일 이름 */
@@ -100,6 +108,12 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
       '코알라가 좋아하는 나뭇잎의 이름은?',
       '호주에서는 ‘얼마예요?’를 어떻게 말할까요?',
     ],
+    answers: [
+      '시드니 오페라 하우스',
+      '하버 브리지',
+      '유칼립투스 잎',
+      '하우 머치? (How much? · 화폐: 달러)',
+    ],
     pdfPath: '/coloring/01_australia_coloring_book.pdf',
     downloadFileName: '01_호주_세계여행_컬러링북.pdf',
     pdfSizeLabel: '약 1.4MB',
@@ -127,6 +141,12 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
       '빨간색과 흰색으로 이루어진 유명한 탑의 이름은?',
       '봄에 분홍빛으로 피어나는 꽃의 이름은?',
       '일본에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    answers: [
+      '후지산',
+      '도쿄 타워',
+      '벚꽃',
+      '이쿠라데스카? (화폐: 엔)',
     ],
     pdfPath: '/coloring/02_japan_coloring_book.pdf',
     downloadFileName: '02_일본_세계여행_컬러링북.pdf',
@@ -156,6 +176,12 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
       '등에 혹이 있고 사막을 잘 걸어 다니는 동물의 이름은?',
       '이집트에서는 ‘얼마예요?’를 어떻게 말할까요?',
     ],
+    answers: [
+      '피라미드',
+      '스핑크스',
+      '낙타',
+      '비캄? (화폐: 파운드)',
+    ],
     pdfPath: '/coloring/03_egypt_coloring_book.pdf',
     downloadFileName: '03_이집트_세계여행_컬러링북.pdf',
     pdfSizeLabel: '약 1.1MB',
@@ -183,6 +209,12 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
       '스위스 국기에는 어떤 색깔의 십자가가 그려져 있을까요?',
       '스위스에서는 소의 위치를 알기 위해 목에 무엇을 달아 줄까요?',
       '스위스에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    answers: [
+      '마터호른',
+      '흰색',
+      '방울 (카우벨)',
+      '비 필 코스텟 다스? (화폐: 프랑)',
     ],
     pdfPath: '/coloring/04_switzerland_coloring_book.pdf',
     downloadFileName: '04_스위스_세계여행_컬러링북.pdf',
@@ -220,6 +252,65 @@ export function buildColoringSlots(
     const number = index + 1;
     return { number, country: byNumber.get(number) };
   });
+}
+
+/** 한 묶음에 모이는 나라 수 (01~04호가 1묶음, 05~08호가 2묶음 …) */
+export const COLORING_BOOK_BUNDLE_SIZE = 4;
+
+export interface ColoringBookBundle {
+  /** 묶음 번호 (1묶음 = 01~04호, 2묶음 = 05~08호 …) */
+  index: number;
+  /** 묶음의 첫 번호 (1묶음이면 1) */
+  startNumber: number;
+  /** 묶음의 끝 번호 (1묶음이면 4) */
+  endNumber: number;
+  /** 공개된 나라 (번호 오름차순 · 정답 공개 순서) */
+  countries: ColoringBookCountry[];
+  /** 4개국이 모두 모여 정답을 공개할 수 있는 묶음인지 */
+  isComplete: boolean;
+  /** 아직 공개되지 않은 나라 수 */
+  remainingCount: number;
+}
+
+/**
+ * 공개된 나라를 4개씩 묶음으로 나눕니다.
+ * 아직 공개된 나라가 하나도 없는 묶음은 만들지 않습니다.
+ * (묶음 번호 오름차순으로 돌려주며, 화면에는 최신 묶음이 위에 오도록 뒤집어 보여 줍니다.)
+ */
+export function buildColoringBundles(
+  countries: ColoringBookCountry[] = COLORING_BOOK_COUNTRIES,
+  total: number = COLORING_BOOK_CONTENT.totalCountries,
+): ColoringBookBundle[] {
+  const byNumber = new Map(countries.map((country) => [country.number, country]));
+  const bundleCount = Math.ceil(total / COLORING_BOOK_BUNDLE_SIZE);
+  const bundles: ColoringBookBundle[] = [];
+
+  for (let bundleIndex = 0; bundleIndex < bundleCount; bundleIndex += 1) {
+    const startNumber = bundleIndex * COLORING_BOOK_BUNDLE_SIZE + 1;
+    const endNumber = Math.min(
+      startNumber + COLORING_BOOK_BUNDLE_SIZE - 1,
+      total,
+    );
+    const bundleCountries: ColoringBookCountry[] = [];
+
+    for (let number = startNumber; number <= endNumber; number += 1) {
+      const country = byNumber.get(number);
+      if (country) bundleCountries.push(country);
+    }
+
+    if (bundleCountries.length === 0) continue;
+
+    bundles.push({
+      index: bundleIndex + 1,
+      startNumber,
+      endNumber,
+      countries: bundleCountries,
+      isComplete: bundleCountries.length === COLORING_BOOK_BUNDLE_SIZE,
+      remainingCount: endNumber - startNumber + 1 - bundleCountries.length,
+    });
+  }
+
+  return bundles;
 }
 
 /** 두 자리 번호 문자열 (1 → '01') */

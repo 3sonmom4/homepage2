@@ -132,7 +132,7 @@ function CountryCard({ country }: { country: ColoringBookCountry }) {
   );
 }
 
-/** 묶음 머리글 — `1묶음 · 01~04호`, 나라 이름들, 그리고 카드 4장 접기/펼치기 토글 */
+/** 묶음 머리글 — `1묶음 · 01~04호`, 나라 이름들, 그리고 카드·정답 접기/펼치기 토글 */
 function BundleHeading({
   bundle,
   open,
@@ -145,7 +145,11 @@ function BundleHeading({
   const rangeLabel = `${coloringNumberLabel(bundle.startNumber)}~${coloringNumberLabel(bundle.endNumber)}호`;
   const slotCount = bundle.endNumber - bundle.startNumber + 1;
   const cardsId = `coloring-bundle-${bundle.index}-cards`;
-  const toggleLabel = open ? '접어 두기' : '카드 4장 펼쳐 보기';
+  const toggleLabel = open
+    ? '접어 두기'
+    : bundle.isComplete
+      ? '카드·정답 펼쳐 보기'
+      : '카드 펼쳐 보기';
 
   return (
     <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 srf-butter px-4 py-3.5 sm:px-5">
@@ -255,7 +259,7 @@ function BundleAnswers({ bundle }: { bundle: ColoringBookBundle }) {
   );
 
   return (
-    <div className="mt-5 rounded-2xl border border-amber-200 srf-cream p-4 sm:p-5">
+    <div className="rounded-2xl border border-amber-200 srf-cream p-4 sm:p-5">
       <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <button
           type="button"
@@ -306,7 +310,7 @@ function BundleAnswers({ bundle }: { bundle: ColoringBookBundle }) {
 /** 4개가 다 모이지 않은 묶음에 보이는 짧은 안내 */
 function BundleAnswersPending({ bundle }: { bundle: ColoringBookBundle }) {
   return (
-    <div className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed border-amber-300/80 srf-cream px-4 py-3.5 sm:px-5">
+    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-amber-300/80 srf-cream px-4 py-3.5 sm:px-5">
       <span
         aria-hidden="true"
         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full srf-butter text-ink-mute"
@@ -515,13 +519,12 @@ export default function ColoringBookSection() {
                     {[...bundle.countries].reverse().map((country) => (
                       <CountryCard key={country.slug} country={country} />
                     ))}
+                    {bundle.isComplete ? (
+                      <BundleAnswers bundle={bundle} />
+                    ) : (
+                      <BundleAnswersPending bundle={bundle} />
+                    )}
                   </div>
-                )}
-
-                {bundle.isComplete ? (
-                  <BundleAnswers bundle={bundle} />
-                ) : (
-                  <BundleAnswersPending bundle={bundle} />
                 )}
               </section>
             );

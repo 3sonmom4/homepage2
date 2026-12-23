@@ -87,7 +87,7 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
   coverImageAlt:
     '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
   printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
-  upcomingNote: '매주 월·목 오전 6시 컬러링북 공개 · 05 ~ 24 준비 중',
+  upcomingNote: '매주 월·목 오전 6시 컬러링북 공개 · 06 ~ 24 준비 중',
 };
 
 /**
@@ -229,6 +229,40 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
         label: '2쪽 · 색칠공부',
         imageUrl: '/coloring/04_switzerland_page2_preview.webp',
         alt: '스위스 색칠공부 2쪽. 마터호른과 스위스 국기, 빨간 기차와 젖소 흑백 도안',
+      },
+    ],
+  },
+  {
+    number: 5,
+    slug: 'brazil',
+    nameKo: '브라질',
+    nameEn: 'BRAZIL',
+    subtitle: '브라질의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '두 팔을 펼친 거대한 예수상의 이름은?',
+      '케이블카로 오르는 리우의 유명한 산은?',
+      '파란색과 노란색 깃털을 가진 앵무새는?',
+      '브라질에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    answers: [
+      '그리스도상',
+      '팡 드 아수카르',
+      '청금강앵무',
+      '콴투 쿠스타? (화폐: 헤알)',
+    ],
+    pdfPath: '/coloring/05_brazil_coloring_book.pdf',
+    downloadFileName: '05_브라질_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.4MB',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/05_brazil_page1_preview.webp',
+        alt: '브라질 보물찾기 1쪽. 리우데자네이루 그리스도상과 팡 드 아수카르 케이블카, 브라질 국기와 청금강앵무, 삼바 북과 카니발 가면 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/05_brazil_page2_preview.webp',
+        alt: '브라질 색칠공부 2쪽. 리우데자네이루 그리스도상과 팡 드 아수카르 케이블카, 브라질 국기와 청금강앵무, 삼바 북과 카니발 가면 흑백 도안',
       },
     ],
   },

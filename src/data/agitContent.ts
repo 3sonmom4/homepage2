@@ -217,6 +217,12 @@ export const ROMANTIC_FM_CONTENT: RomanticFmContent = {
       note: '레트로 팝 · Groovy',
       audioUrl: '/assets/aistudio/kakikaki.mp3',
     },
+    {
+      id: 'an-christmas-gold',
+      title: '안크리스마스..금덩이',
+      note: '팝 · 크리스마스 캐럴',
+      audioUrl: '/assets/aistudio/an_christmas_gold.mp3',
+    },
   ],
 };
 

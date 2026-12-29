@@ -155,21 +155,21 @@ export const GIMBAP_THEATER_CONTENT: GimbapTheaterContent = {
   videos: [
     {
       slotNumber: '상영작 01',
-      title: '세계 어디서든 얼마예요?',
-      description:
-        '24개국 화폐 단위와 그 나라 말로 묻는 \'얼마예요?\'를 신나게 따라 부르는 세계 여행 암기송입니다.',
-      thumbnailUrl: '/assets/aistudio/howmuch_cover.jpg',
-      youtubeUrl: 'https://youtube.com/shorts/_qxK44Q6OcU',
-      instagramUrl: 'https://www.instagram.com/p/DgqWFvpBDiT/',
-    },
-    {
-      slotNumber: '상영작 02',
       title: '엄빠 뽀나스 · 남편 강제 절전모드',
       description:
         '여섯 팔로 집안일하는 엄마 옆에서 소파에 누워 팝콘 먹다 눈빛 레이저 맞은 김밥 아빠의 보너스 개그 쇼츠입니다.',
       thumbnailUrl: '/assets/aistudio/bonus_laser_thumb.jpg',
       youtubeUrl: 'https://youtube.com/shorts/qWWqnobOe2I',
       instagramUrl: 'https://www.instagram.com/p/Dg90kbRgQIK/',
+    },
+    {
+      slotNumber: '상영작 02',
+      title: '엄빠 뽀나스 · 출발역보다 무서운 마누라',
+      description:
+        '12월, 회식이 잦은 연말입니다. 막차는 사수하시고, 가정의 평화는 지키십시오.',
+      thumbnailUrl: '/assets/aistudio/bonus_departure_thumb.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/1C2S8JyXdMk',
+      instagramUrl: 'https://www.instagram.com/reel/DhROlp0gJ_y/',
     },
   ],
 };

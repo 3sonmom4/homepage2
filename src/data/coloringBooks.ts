@@ -87,7 +87,7 @@ export const COLORING_BOOK_CONTENT: ColoringBookContent = {
   coverImageAlt:
     '여행 가방을 끄는 김밥 패밀리 다섯 캐릭터와 세계여행 컬러링북 표지 그림',
   printTip: '인쇄는 A4 용지에 100% 비율(맞춤 없음)로 하면 가장 예쁘게 나옵니다.',
-  upcomingNote: '매주 월·목 자정(00:00) 컬러링북 공개 · 07 ~ 24 준비 중',
+  upcomingNote: '매주 월·목 자정(00:00) 컬러링북 공개 · 08 ~ 24 준비 중',
 };
 
 /**
@@ -297,6 +297,40 @@ export const COLORING_BOOK_COUNTRIES: ColoringBookCountry[] = [
         label: '2쪽 · 색칠공부',
         imageUrl: '/coloring/06_turkiye_page2_preview.webp',
         alt: '튀르키예 색칠공부 2쪽. 튀르키예 국기와 카파도키아 열기구, 하기아 소피아와 보스포루스 페리, 버섯바위와 모자이크 램프, 차이 튤립잔과 로쿰, 튤립, 나자르 본주 파란 눈 부적 흑백 도안',
+      },
+    ],
+  },
+  {
+    number: 7,
+    slug: 'mexico',
+    nameKo: '멕시코',
+    nameEn: 'MEXICO',
+    subtitle: '멕시코의 숨은 보물 네 가지를 찾아보세요!',
+    missions: [
+      '치첸이트사의 유명한 피라미드 이름은?',
+      '챙이 넓은 멕시코 전통 모자의 이름은?',
+      '흔들어서 소리를 내는 그림 속 악기는?',
+      '멕시코에서는 ‘얼마예요?’를 어떻게 말할까요?',
+    ],
+    answers: [
+      '엘 카스티요 (쿠쿨칸 피라미드)',
+      '솜브레로',
+      '마라카스',
+      '꾸안또 꾸에스따? (화폐: 페소)',
+    ],
+    pdfPath: '/coloring/07_mexico_coloring_book.pdf',
+    downloadFileName: '07_멕시코_세계여행_컬러링북.pdf',
+    pdfSizeLabel: '약 1.6MB',
+    previews: [
+      {
+        label: '1쪽 · 보물찾기',
+        imageUrl: '/coloring/07_mexico_page1_preview.webp',
+        alt: '멕시코 보물찾기 1쪽. 멕시코 국기와 치첸이트사 피라미드, 기둥선인장과 선인장 패드, 슈가 스컬, 파펠 피카도, 기타와 솜브레로, 마라카스, 마리골드 그림과 미션 네 문항',
+      },
+      {
+        label: '2쪽 · 색칠공부',
+        imageUrl: '/coloring/07_mexico_page2_preview.webp',
+        alt: '멕시코 색칠공부 2쪽. 멕시코 국기와 치첸이트사 피라미드, 기둥선인장과 선인장 패드, 슈가 스컬, 파펠 피카도, 기타와 솜브레로, 마라카스, 마리골드 흑백 도안',
       },
     ],
   },
